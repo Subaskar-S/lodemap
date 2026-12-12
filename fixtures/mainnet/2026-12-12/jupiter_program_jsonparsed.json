@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "cluster": "mainnet-beta",
+    "commitment": "finalized",
+    "recorded_at_utc": "2026-12-12T06:40:44+00:00",
+    "recorder": "phase-0 one-off script",
+    "rpc_endpoint_class": "public (api.mainnet-beta.solana.com)"
+  },
+  "request": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "getAccountInfo",
+    "params": [
+      "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      {
+        "commitment": "finalized",
+        "encoding": "jsonParsed"
+      }
+    ]
+  },
+  "response": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 480507919
+      },
+      "value": {
+        "data": {
+          "parsed": {
+            "info": {
+              "programData": "4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT"
+            },
+            "type": "program"
+          },
+          "program": "bpf-upgradeable-loader",
+          "space": 36
+        },
+        "executable": true,
+        "lamports": 7039267256,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 36
+      }
+    }
+  }
+}
