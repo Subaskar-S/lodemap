@@ -1,0 +1,40 @@
+pre-commit:
+  parallel: true
+  commands:
+    rustfmt:
+      glob: "*.rs"
+      run: cargo fmt --all --check
+    taplo:
+      glob: "*.toml"
+      run: taplo fmt --check
+    typos:
+      run: typos --force-exclude {staged_files}
+    actionlint:
+      glob: ".github/workflows/*.yml"
+      run: actionlint
+    web-format:
+      root: "web/"
+      glob: "web/**/*.{ts,tsx,js,mjs,json,css,md}"
+      run: pnpm format:check
+
+pre-push:
+  commands:
+    clippy:
+      glob: "*.rs"
+      run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+    test:
+      glob: "*.rs"
+      run: cargo nextest run --workspace
+    web-checks:
+      root: "web/"
+      glob: "web/**/*"
+      run: pnpm lint && pnpm typecheck && pnpm test
+
+commit-msg:
+  commands:
+    conventional:
+      run: |
+        head -1 {1} | grep -Eq '^(feat|fix|docs|test|chore|refactor|perf|build|ci)(\([a-z0-9-]+\))?!?: .+' || {
+          echo "Commit message must follow Conventional Commits, for example: feat(scan): add program scanner" >&2
+          exit 1
+        }

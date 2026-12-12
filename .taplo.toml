@@ -1,0 +1,9 @@
+include = ["Cargo.toml", "**/Cargo.toml", "*.toml", "crates/**/*.toml"]
+exclude = ["**/target/**", "**/node_modules/**"]
+
+[formatting]
+align_entries = false
+column_width = 100
+indent_string = "    "
+reorder_keys = false
+trailing_newline = true

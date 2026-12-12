@@ -1,0 +1,11 @@
+[package]
+name = "lodemap-report"
+description = "Report rendering for Lodemap: JSON, CycloneDX CBOM, SARIF, Markdown and HTML."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

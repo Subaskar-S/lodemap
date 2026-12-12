@@ -1,0 +1,49 @@
+# Lodemap
+
+Open, verifiable post-quantum key inventory for Solana.
+
+> Status: Phase 0 (setup). No scanner exists yet. Nothing here is a security product.
+
+## What it will do
+Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, CycloneDX CBOM and SARIF.
+
+It also includes a lab that measures real post-quantum signature sizes (ML-DSA-44, SLH-DSA-128s, Falcon-512) and checks them against Solana's transaction limits (1,232 bytes legacy, 4,096 bytes v1), under clearly labelled modelling assumptions.
+
+## What it is not
+- Not a wallet, vault or custody product.
+- Not an implementation of any Solana PQ Key Registry. That specification is not final, and Lodemap makes no compatibility claim.
+- Not a statement that today's quantum computers can break Ed25519.
+- Not a source of financial advice.
+
+## Why a new tool
+Solana's Phase 1 post-quantum protection is opt-in ([Anza](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era)). Teams need to know which keys matter first. A Solana address is already a public key, so "is this key exposed?" is the wrong question. Lodemap asks what a key controls and how it is protected.
+
+## Repository layout
+```
+crates/    Rust workspace (core, pq, report, cli)
+fixtures/  Recorded mainnet RPC responses used by tests
+docs/      Sources, decisions, methodology
+web/       Next.js frontend (added in a later phase)
+.kiro/     Specs (requirements, design, tasks) and engineering standards
+```
+
+## Development
+Requires the pinned Rust toolchain (installed automatically by `rustup` from `rust-toolchain.toml`) and `cargo-nextest`, `cargo-deny`, `cargo-audit`, `taplo`, `typos`.
+
+```
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo nextest run --workspace
+cargo deny check
+```
+
+## Documentation
+- Plan: `.kiro/specs/lodemap/` (requirements, design, tasks, frontend)
+- Verified sources: `docs/sources.md`
+- Decisions: `docs/decisions/`
+
+## Honesty
+Unverified claims are marked `[VERIFY]` in the docs. `ml-dsa` (RustCrypto) states it has not been independently audited. Falcon (FN-DSA) is a draft standard.
+
+## Licence
+Apache-2.0. See `LICENSE` and `NOTICE`.

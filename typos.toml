@@ -1,0 +1,7 @@
+[default.extend-words]
+# Domain terms that are not typos.
+Falcon = "Falcon"
+Lodemap = "Lodemap"
+
+[files]
+extend-exclude = ["fixtures/**", "pnpm-lock.yaml", "Cargo.lock", "LICENSE"]

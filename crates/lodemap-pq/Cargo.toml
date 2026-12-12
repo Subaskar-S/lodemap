@@ -1,0 +1,11 @@
+[package]
+name = "lodemap-pq"
+description = "Post-quantum signature sizes, transaction-fit analysis and benchmarks. Independent of Solana RPC."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

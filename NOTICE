@@ -1,0 +1,14 @@
+Lodemap
+Copyright 2026 Subaskar S
+
+This product includes software developed by third parties. Direct dependencies and
+their licences are listed in the lock files and verified by `cargo deny` and, for the
+web app, `pnpm licenses`. A generated third-party licence file will be added before the
+first release.
+
+Open-source components used or planned (see docs/decisions/):
+- ml-dsa, slh-dsa (RustCrypto), Apache-2.0 OR MIT
+- fn-dsa, Unlicense
+- libcrux-ml-dsa (Cryspen), Apache-2.0, test use only
+- ed25519-dalek, BSD-3-Clause
+- solana-pubkey, solana-sdk-ids, solana-ed25519-program (Anza), Apache-2.0

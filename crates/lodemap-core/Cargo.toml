@@ -1,0 +1,11 @@
+[package]
+name = "lodemap-core"
+description = "Domain model, RPC abstraction, scanners, scoring and migration plan for Lodemap."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
