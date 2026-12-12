@@ -1,0 +1,114 @@
+# Tasks: Lodemap
+
+Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a clear message. Do not start the next phase until the current phase's exit criteria pass. No task adds fabricated data.
+
+## Phase 0: Verify and set up
+- [x] 0.1 Record primary-source answers for every **[VERIFY]** item in `docs/sources.md`.
+- [x] 0.2 Choose PQ crates (ADR 0001). Spike: sizes match the standards, two ML-DSA implementations agree.
+- [x] 0.3 Choose Solana crates and RPC approach (ADR 0002). Spike: on-curve check and layouts decoded from real accounts.
+- [x] 0.4 Cargo workspace, toolchain pin, `rustfmt.toml`, `deny.toml`, `LICENSE`, `SECURITY.md`, `README.md`, `ROADMAP.md`.
+- [x] 0.5 CI workflow: format, clippy `-D warnings`, test, doc, `cargo deny`, `cargo audit`, web gates, and `actionlint`. All jobs green on GitHub.
+- [ ] 0.6 Probe RPC feasibility and record fixtures. Done: program, programdata, authority owner, USDC and PYUSD mints, SPL multisig. **Still missing:** a stake account, a wallet with token holdings, a Squads multisig (needed in Phase 3).
+- [x] 0.7 Tooling config: workspace lints, `taplo`, `.editorconfig`, `typos`, `markdownlint`, `lefthook`, PR template, CODEOWNERS, Conventional Commits check.
+- [x] 0.8 Web tooling: pinned Node and pnpm, strict `tsconfig`, ESLint flat config, Prettier, Vitest. Playwright, axe and Lighthouse CI are added in Phase 8.
+- [ ] 0.9 Contract pipeline: JSON Schema and OpenAPI generated from Rust; TypeScript client generated; CI drift check. Start of Phase 1, once domain types exist.
+- [x] 0.10 Editor hooks for format and lint on save (local configuration, not committed).
+- [x] 0.11 Colour contrast checked for light and dark tokens (three tokens changed); fonts are SIL OFL.
+- [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005).
+- **Exit:** workspace builds, CI green, all VERIFY items answered or explicitly parked, a trivial change passes every gate locally and in CI.
+
+## Phase 1: PQ core (`lodemap-pq`, `lodemap-model`)
+- [ ] 1.1 `lodemap-model` domain types with serde and JSON schema generation.
+- [ ] 1.2 Scheme registry with standard sizes.
+- [ ] 1.3 ML-DSA-44 keygen, sign, verify. Round-trip and tamper tests.
+- [ ] 1.4 Falcon-512 and SLH-DSA-128s likewise.
+- [ ] 1.5 Ed25519 baseline.
+- [ ] 1.6 Size assertion tests against the standards.
+- [ ] 1.7 Known-answer tests where vectors are available.
+- [ ] 1.8 Criterion benchmarks for keygen, sign, verify. Record hardware and versions.
+- [ ] 1.9 CLI: `lodemap pq sizes`, `lodemap pq bench`.
+- **Exit:** all PQ tests pass. Measured sizes match the standards. Bench output reproducible.
+
+## Phase 2: Transaction-fit analyzer
+- [ ] 2.1 Transaction template format (JSON): instructions, accounts, data bytes.
+- [ ] 2.2 Serialize with Solana SDK; compare against SDK output in tests.
+- [ ] 2.3 Fit calculation per scheme against legacy and v1 limits, with headroom.
+- [ ] 2.4 State modelling assumptions in the output.
+- [ ] 2.5 CLI: `lodemap pq fit`.
+- **Exit:** fit table is correct for at least three templates, verified by tests.
+
+## Phase 3: RPC and scanners
+- [ ] 3.1 `RpcClient` trait, `HttpRpc` with retry, backoff and rate limit.
+- [ ] 3.2 `FixtureRpc` and `fixtures record` command.
+- [ ] 3.3 Target resolver (R1).
+- [ ] 3.4 ProgramScanner (upgrade authority, immutable).
+- [ ] 3.5 MintScanner (Token and Token-2022 authorities).
+- [ ] 3.6 StakeScanner.
+- [ ] 3.7 WalletScanner (SOL and token balances).
+- [ ] 3.8 MultisigScanner for the first chosen layout.
+- [ ] 3.9 Decoder fuzz targets.
+- [ ] 3.10 Evidence attached to every finding.
+- **Exit:** scanners pass fixture tests for real accounts. Unknown or malformed accounts produce clear errors.
+
+## Phase 4: Scoring and plan
+- [ ] 4.1 Scoring crate, formula `v0.1`, property tests.
+- [ ] 4.2 `docs/methodology.md` with each weight and its rationale.
+- [ ] 4.3 Migration planner with neutral registry language and source citations.
+- [ ] 4.4 Limitations generator.
+- **Exit:** same input gives same score. A reviewer can trace every score to its factors.
+
+## Phase 5: Reporting and CLI
+- [ ] 5.1 JSON report with schema version.
+- [ ] 5.2 Markdown and HTML reports.
+- [ ] 5.3 SARIF 2.1.0 report; validate against the schema.
+- [ ] 5.4 `lodemap scan` with `--fail-on` and exit codes.
+- [ ] 5.5 Batch mode with concurrency.
+- [ ] 5.6 Snapshot tests for CLI output.
+- **Exit:** one command produces a full report for a real mainnet program.
+
+## Phase 6: Signature-dependency scanner
+- [ ] 6.1 Sample recent transactions for the Ed25519 precompile (observed).
+- [ ] 6.2 Program binary reference check (heuristic, labelled).
+- [ ] 6.3 Bounds on sample size and time.
+- [ ] 6.4 Tests with fixtures containing and not containing the precompile.
+- **Exit:** results labelled correctly; no false claim of confirmation for heuristics.
+
+## Phase 7: Integration and packaging
+- [ ] 7.1 GitHub Action wrapper and example workflow.
+- [ ] 7.2 `docs/architecture.md` with diagram, `docs/threat-model.md`, `docs/limitations.md`.
+- [ ] 7.3 Scan a curated set of well-known public targets. Publish only aggregate or consented results.
+- [ ] 7.4 Demo script and recorded fixtures for offline demo.
+- [ ] 7.5 Short technical write-up (problem, method, results, limits).
+- [ ] 7.6 Demo video, 3 minutes, one real scan, PQ fit table, plan.
+- **Exit:** a stranger can clone, build, and reproduce the demo from the README in under 10 minutes.
+
+## Phase 8: API and web dashboard (follows `frontend.md` build order; starts after Phase 5 passes, in parallel with Phase 6 and 7 if time allows)
+- [ ] 8.1 `lodemap-api` (axum): endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI.
+- [ ] 8.2 Generate TypeScript client; contract drift check in CI.
+- [ ] 8.3 Tokens, type scale, layout, `AddressInput`, badges.
+- [ ] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`.
+- [ ] 8.5 `AuthorityMap` with table alternative and keyboard support.
+- [ ] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page.
+- [ ] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited).
+- [ ] 8.8 Export, print stylesheet, permalinks.
+- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines.
+- **Exit:** acceptance criteria in `frontend.md` section 9 pass.
+
+## Phase 8b: Deployment
+- [ ] 8b.1 Preview deploys per pull request; staging on merge; production on signed tag.
+- [ ] 8b.2 Release workflow: binaries, SBOM, build attestations, checksums, crates.io dry run.
+- [ ] 8b.3 Publish through trusted publishing (no stored registry tokens) after the first manual publish.
+- [ ] 8b.4 Observability: logs, metrics, uptime and synthetic checks, alerts.
+- [ ] 8b.5 `docs/operations.md` runbook; rehearse rollback.
+- [ ] 8b.6 Container image (distroless, non-root) only if a container host is needed.
+- **Exit:** public site and release artifacts reachable; rollback rehearsed; replay fallback verified.
+
+## Phase 9: Growth after the first release
+- [ ] 9.1 Open issues for registry integration once the specification is public.
+- [ ] 9.2 More multisig layouts and Token-2022 extensions.
+- [ ] 9.3 Share the write-up with the Solana community and request technical feedback.
+- [ ] 9.4 Add Ed25519-PoKoS awareness if and when a specification and verifier are published.
+- [ ] 9.5 Release v0.1.0 on crates.io with signed tags and changelog.
+
+## Out of scope (parked)
+C++ wrapper, WASM build, ML-KEM, custom vault or wallet, any registry transaction builder, any cryptographic primitive implementation.
