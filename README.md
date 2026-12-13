@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: Phase 0 (setup). No scanner exists yet. Nothing here is a security product.
+> Status: Phase 1 (PQ core and domain model). No scanner exists yet. Nothing here is a security product.
 
 ## What it will do
 Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, CycloneDX CBOM and SARIF.
@@ -37,7 +37,15 @@ cargo nextest run --workspace
 cargo deny check
 ```
 
+## Try it
+```
+cargo run -p lodemap-cli -- pq sizes
+cargo run --release -p lodemap-cli -- pq bench --iterations 20
+```
+`pq sizes` generates real keys and signatures and prints the measured sizes. `pq bench` prints wall-clock medians with the machine and library versions.
+
 ## Documentation
+- Report schema: `docs/schema/report.schema.json` (generated from Rust, checked in CI)
 - Plan: `.kiro/specs/lodemap/` (requirements, design, tasks, frontend)
 - Verified sources: `docs/sources.md`
 - Decisions: `docs/decisions/`

@@ -22,3 +22,6 @@ Recorded on 12 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized
 | `pyusd_token2022_mint_*.json` | PYUSD mint `2b1kV6Dk...4GXo` | Token-2022 mint with many extension authorities |
 
 Not yet recorded: a stake account, a wallet with token holdings, and a Squads multisig. They are needed in Phase 3.
+
+## `kat/`
+`acvp-keygen.json`: known-answer vectors for key generation, copied unmodified from the NIST ACVP-Server repository (`gen-val/json-files`, commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`). Contains 25 ML-DSA-44 vectors (seed to public key) and 10 SLH-DSA-SHA2-128s vectors (seeds to public key). Falcon-512 has no vectors here: FN-DSA is a draft and no final vectors exist. Ed25519 uses RFC 8032 test vector 1, written in the test source.

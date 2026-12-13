@@ -34,3 +34,6 @@ Lodemap never implements cryptographic primitives. It needs real key generation,
 - Dependency feature selection must avoid pulling old `rand_core` versions twice: `fn-dsa` uses `rand_core` 0.6, the RustCrypto crates use 0.10. Expect duplicate versions; `cargo deny` warns, not denies.
 - The unaudited status of `ml-dsa` is stated in the README and reports.
 - SLH-DSA stack usage must be tested in the serverless environment.
+## Phase 1 notes (13 Dec 2026)
+- Known-answer tests: ML-DSA-44 key generation (25 vectors) and SLH-DSA-SHA2-128s key generation (10 vectors) from NIST ACVP-Server, plus RFC 8032 test 1 for Ed25519. Vectors are in `fixtures/kat/`. Falcon-512 has no known-answer test because FN-DSA is a draft with no final vectors.
+- `cargo audit` reports `proc-macro-error2` as unmaintained (RUSTSEC-2026-0173). It comes only through the dev-dependency `libcrux-ml-dsa`, so it is not in the `lodemap` binary. Revisit when `libcrux-ml-dsa` drops it.
