@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report",
+  "description": "A complete scan result.",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "description": "Findings, one per authority.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    },
+    "formula_version": {
+      "description": "Version of the scoring formula.",
+      "type": "string"
+    },
+    "limitations": {
+      "description": "Stated limits of this report.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "plan": {
+      "description": "Ordered migration plan.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      }
+    },
+    "schema_version": {
+      "description": "Version of this schema.",
+      "type": "string"
+    },
+    "slot": {
+      "description": "Slot the scan read from.",
+      "$ref": "#/$defs/Slot"
+    },
+    "target": {
+      "description": "What was scanned.",
+      "$ref": "#/$defs/Target"
+    },
+    "tool_version": {
+      "description": "Version of the tool that produced the report.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool_version",
+    "formula_version",
+    "target",
+    "slot",
+    "findings",
+    "plan",
+    "limitations"
+  ],
+  "$defs": {
+    "Address": {
+      "description": "Solana address: 32 bytes in base58",
+      "type": "string",
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+    },
+    "Authority": {
+      "description": "A key or structure that can act on a target.",
+      "type": "object",
+      "properties": {
+        "control": {
+          "description": "How it is controlled.",
+          "$ref": "#/$defs/ControlStructure"
+        },
+        "evidence": {
+          "description": "Evidence. Every authority has at least one entry in a real report.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "key": {
+          "description": "Authority address. Absent when the authority is immutable.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Address"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "description": "What the authority can do.",
+          "$ref": "#/$defs/AuthorityRole"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "control",
+        "evidence"
+      ]
+    },
+    "AuthorityClass": {
+      "description": "Authority classes defined in ADR 0003.",
+      "oneOf": [
+        {
+          "description": "One Ed25519 private key controls it.",
+          "type": "string",
+          "const": "direct-key"
+        },
+        {
+          "description": "SPL Token multisig of Ed25519 signers.",
+          "type": "string",
+          "const": "spl-multisig"
+        },
+        {
+          "description": "Off-curve address. Control passes to a program. Never treated as safe.",
+          "type": "string",
+          "const": "pda"
+        },
+        {
+          "description": "Executable account.",
+          "type": "string",
+          "const": "program"
+        },
+        {
+          "description": "Authority option is `None`; nobody can use it.",
+          "type": "string",
+          "const": "immutable"
+        },
+        {
+          "description": "Anything else. Reported, never guessed.",
+          "type": "string",
+          "const": "unknown"
+        }
+      ]
+    },
+    "AuthorityRole": {
+      "description": "What a key is allowed to do.",
+      "oneOf": [
+        {
+          "description": "Can replace a program's code.",
+          "type": "string",
+          "const": "upgrade-authority"
+        },
+        {
+          "description": "Can mint new tokens.",
+          "type": "string",
+          "const": "mint-authority"
+        },
+        {
+          "description": "Can freeze token accounts.",
+          "type": "string",
+          "const": "freeze-authority"
+        },
+        {
+          "description": "Can delegate and manage a stake account.",
+          "type": "string",
+          "const": "staker"
+        },
+        {
+          "description": "Can withdraw from a stake account.",
+          "type": "string",
+          "const": "withdrawer"
+        },
+        {
+          "description": "Owns a token account.",
+          "type": "string",
+          "const": "token-owner"
+        },
+        {
+          "description": "Holds a Token-2022 extension authority. The extension is named in the evidence note.",
+          "type": "string",
+          "const": "extension-authority"
+        }
+      ]
+    },
+    "Basis": {
+      "description": "Whether a finding was seen on-chain or inferred.",
+      "oneOf": [
+        {
+          "description": "Read directly from on-chain data.",
+          "type": "string",
+          "const": "observed"
+        },
+        {
+          "description": "Inferred. Never presented as confirmed.",
+          "type": "string",
+          "const": "heuristic"
+        }
+      ]
+    },
+    "BasisPoints": {
+      "description": "A score or factor in basis points, from 0 to 10,000.",
+      "type": "integer",
+      "format": "uint16",
+      "maximum": 10000,
+      "minimum": 0
+    },
+    "Cluster": {
+      "description": "Solana cluster a scan ran against.",
+      "oneOf": [
+        {
+          "description": "Mainnet-beta.",
+          "type": "string",
+          "const": "mainnet-beta"
+        },
+        {
+          "description": "Devnet.",
+          "type": "string",
+          "const": "devnet"
+        },
+        {
+          "description": "A user-supplied RPC endpoint.",
+          "type": "string",
+          "const": "custom"
+        }
+      ]
+    },
+    "ControlStructure": {
+      "description": "How an authority is controlled.",
+      "oneOf": [
+        {
+          "description": "One Ed25519 private key.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "direct-key"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class"
+          ]
+        },
+        {
+          "description": "m-of-n SPL Token multisig. Still Ed25519; not quantum-safe.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "spl-multisig"
+            },
+            "members": {
+              "description": "Signers.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MultisigMember"
+              }
+            },
+            "threshold": {
+              "description": "Signatures required.",
+              "type": "integer",
+              "format": "uint8",
+              "maximum": 255,
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "threshold",
+            "members"
+          ]
+        },
+        {
+          "description": "Off-curve address. `unresolved` stays true until the controlling program is identified.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "pda"
+            },
+            "unresolved": {
+              "description": "True when the controlling program is not identified.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "unresolved"
+          ]
+        },
+        {
+          "description": "Executable account.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "program"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class"
+          ]
+        },
+        {
+          "description": "No authority is set.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "immutable"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class"
+          ]
+        },
+        {
+          "description": "Not recognised.",
+          "type": "object",
+          "properties": {
+            "class": {
+              "type": "string",
+              "const": "unknown"
+            },
+            "reason": {
+              "description": "Why the account could not be classified.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "reason"
+          ]
+        }
+      ]
+    },
+    "Evidence": {
+      "description": "One piece of on-chain evidence for a finding.",
+      "type": "object",
+      "properties": {
+        "account": {
+          "description": "Account that was read.",
+          "$ref": "#/$defs/Address"
+        },
+        "note": {
+          "description": "What this evidence shows.",
+          "type": "string"
+        },
+        "rpc_method": {
+          "description": "JSON-RPC method used, such as `getAccountInfo`.",
+          "type": "string"
+        },
+        "slot": {
+          "description": "Slot of the response.",
+          "$ref": "#/$defs/Slot"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rpc_method",
+        "account",
+        "slot",
+        "note"
+      ]
+    },
+    "Finding": {
+      "description": "One authority with its value, basis and score.",
+      "type": "object",
+      "properties": {
+        "authority": {
+          "description": "The authority this finding is about.",
+          "$ref": "#/$defs/Authority"
+        },
+        "basis": {
+          "description": "Observed or heuristic.",
+          "$ref": "#/$defs/Basis"
+        },
+        "id": {
+          "description": "Stable identifier, such as `LODE-UPG-001`.",
+          "type": "string"
+        },
+        "score": {
+          "description": "Risk score in basis points.",
+          "$ref": "#/$defs/BasisPoints"
+        },
+        "value": {
+          "description": "Value the authority can reach, if known.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueExposure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "authority",
+        "basis",
+        "score"
+      ]
+    },
+    "Lamports": {
+      "description": "lamports as a decimal string (unsigned 64-bit)",
+      "type": "string",
+      "pattern": "^[0-9]{1,20}$"
+    },
+    "MultisigMember": {
+      "description": "A signer of a multisig and how that signer is itself classified.",
+      "type": "object",
+      "properties": {
+        "class": {
+          "description": "Classification of the signer.",
+          "$ref": "#/$defs/AuthorityClass"
+        },
+        "key": {
+          "description": "Signer address.",
+          "$ref": "#/$defs/Address"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "class"
+      ]
+    },
+    "PlanStep": {
+      "description": "One ordered migration action.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "description": "What to do.",
+          "type": "string"
+        },
+        "finding_id": {
+          "description": "Finding this step addresses.",
+          "type": "string"
+        },
+        "order": {
+          "description": "Position in the plan, starting at 1.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "rationale": {
+          "description": "Why, with a reference to the evidence.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "finding_id",
+        "action",
+        "rationale"
+      ]
+    },
+    "RawAmount": {
+      "description": "raw token amount as a decimal string (unsigned 64-bit)",
+      "type": "string",
+      "pattern": "^[0-9]{1,20}$"
+    },
+    "Slot": {
+      "description": "A Solana slot number. Serialised as a JSON number (slots stay far below 2^53).",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "Target": {
+      "description": "The address a report is about.",
+      "type": "object",
+      "properties": {
+        "address": {
+          "description": "Scanned address.",
+          "$ref": "#/$defs/Address"
+        },
+        "cluster": {
+          "description": "Cluster scanned.",
+          "$ref": "#/$defs/Cluster"
+        },
+        "kind": {
+          "description": "Kind of account found at the address.",
+          "$ref": "#/$defs/TargetKind"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "address",
+        "kind",
+        "cluster"
+      ]
+    },
+    "TargetKind": {
+      "description": "What kind of account the scanned address is.",
+      "oneOf": [
+        {
+          "description": "System-owned wallet.",
+          "type": "string",
+          "const": "system-wallet"
+        },
+        {
+          "description": "Upgradeable program.",
+          "type": "string",
+          "const": "upgradeable-program"
+        },
+        {
+          "description": "Token or Token-2022 mint.",
+          "type": "string",
+          "const": "token-mint"
+        },
+        {
+          "description": "Stake account.",
+          "type": "string",
+          "const": "stake-account"
+        },
+        {
+          "description": "Multisig account.",
+          "type": "string",
+          "const": "multisig"
+        },
+        {
+          "description": "Not recognised. Never guessed.",
+          "type": "string",
+          "const": "unknown"
+        }
+      ]
+    },
+    "TokenAmount": {
+      "description": "Token holding of one mint.",
+      "type": "object",
+      "properties": {
+        "decimals": {
+          "description": "Decimals of the mint.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mint": {
+          "description": "Token mint.",
+          "$ref": "#/$defs/Address"
+        },
+        "raw_amount": {
+          "description": "Amount in the mint's smallest unit.",
+          "$ref": "#/$defs/RawAmount"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mint",
+        "raw_amount",
+        "decimals"
+      ]
+    },
+    "ValueExposure": {
+      "description": "Value an authority can reach, in raw units. No price is ever assumed.",
+      "type": "object",
+      "properties": {
+        "lamports": {
+          "description": "SOL balance, if read.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Lamports"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "description": "Token holdings, if read.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TokenAmount"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tokens"
+      ]
+    }
+  }
+}

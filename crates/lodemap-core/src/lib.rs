@@ -3,6 +3,8 @@
 //! This crate is a placeholder created in Phase 0 so that every quality gate has
 //! something real to check. Functionality arrives in later phases.
 
+pub mod model;
+
 /// Returns the version of this crate as set in `Cargo.toml`.
 #[must_use]
 pub const fn version() -> &'static str {

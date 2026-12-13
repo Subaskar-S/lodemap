@@ -12,7 +12,9 @@ name = "lodemap"
 path = "src/main.rs"
 
 [dependencies]
-lodemap-core.workspace = true
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+lodemap-pq.workspace = true
 
 [lints]
 workspace = true

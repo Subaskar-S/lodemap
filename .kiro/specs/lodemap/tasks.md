@@ -11,22 +11,22 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [ ] 0.6 Probe RPC feasibility and record fixtures. Done: program, programdata, authority owner, USDC and PYUSD mints, SPL multisig. **Still missing:** a stake account, a wallet with token holdings, a Squads multisig (needed in Phase 3).
 - [x] 0.7 Tooling config: workspace lints, `taplo`, `.editorconfig`, `typos`, `markdownlint`, `lefthook`, PR template, CODEOWNERS, Conventional Commits check.
 - [x] 0.8 Web tooling: pinned Node and pnpm, strict `tsconfig`, ESLint flat config, Prettier, Vitest. Playwright, axe and Lighthouse CI are added in Phase 8.
-- [ ] 0.9 Contract pipeline: JSON Schema and OpenAPI generated from Rust; TypeScript client generated; CI drift check. Start of Phase 1, once domain types exist.
+- [~] 0.9 Contract pipeline. Done: JSON Schema generated from Rust (`docs/schema/report.schema.json`, drift test), TypeScript types generated from it (`web/lib/generated/report.ts`, `pnpm gen:types:check` in CI). Open: OpenAPI (`utoipa`) when the API exists in Phase 8.
 - [x] 0.10 Editor hooks for format and lint on save (local configuration, not committed).
 - [x] 0.11 Colour contrast checked for light and dark tokens (three tokens changed); fonts are SIL OFL.
 - [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005).
 - **Exit:** workspace builds, CI green, all VERIFY items answered or explicitly parked, a trivial change passes every gate locally and in CI.
 
 ## Phase 1: PQ core (`lodemap-pq`, `lodemap-model`)
-- [ ] 1.1 `lodemap-model` domain types with serde and JSON schema generation.
-- [ ] 1.2 Scheme registry with standard sizes.
-- [ ] 1.3 ML-DSA-44 keygen, sign, verify. Round-trip and tamper tests.
-- [ ] 1.4 Falcon-512 and SLH-DSA-128s likewise.
-- [ ] 1.5 Ed25519 baseline.
-- [ ] 1.6 Size assertion tests against the standards.
-- [ ] 1.7 Known-answer tests where vectors are available.
-- [ ] 1.8 Criterion benchmarks for keygen, sign, verify. Record hardware and versions.
-- [ ] 1.9 CLI: `lodemap pq sizes`, `lodemap pq bench`.
+- [x] 1.1 Domain types with serde and JSON Schema generation. Placed in `lodemap-core::model` (solo-developer layout); split into `lodemap-model` only if needed.
+- [x] 1.2 Scheme registry with standard sizes.
+- [x] 1.3 ML-DSA-44 keygen, sign, verify. Round-trip and tamper tests.
+- [x] 1.4 Falcon-512 and SLH-DSA-128s likewise.
+- [x] 1.5 Ed25519 baseline.
+- [x] 1.6 Size assertion tests against the standards.
+- [x] 1.7 Known-answer tests where vectors are available.
+- [x] 1.8 Criterion benchmarks for keygen, sign, verify. Record hardware and versions.
+- [x] 1.9 CLI: `lodemap pq sizes`, `lodemap pq bench` (quick wall-clock timing; Criterion is `cargo bench -p lodemap-pq`).
 - **Exit:** all PQ tests pass. Measured sizes match the standards. Bench output reproducible.
 
 ## Phase 2: Transaction-fit analyzer
