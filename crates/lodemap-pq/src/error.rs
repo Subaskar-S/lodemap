@@ -25,4 +25,7 @@ pub enum Error {
         /// What went wrong.
         reason: &'static str,
     },
+    /// A transaction template is malformed or outside protocol limits.
+    #[error("invalid transaction template: {0}")]
+    InvalidTemplate(String),
 }
