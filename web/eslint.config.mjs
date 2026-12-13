@@ -11,6 +11,7 @@ export default tseslint.config(
       'coverage/**',
       'playwright-report/**',
       'next-env.d.ts',
+      'lib/generated/**',
     ],
   },
   js.configs.recommended,
@@ -40,5 +41,13 @@ export default tseslint.config(
   {
     files: ['**/*.mjs', '**/*.js'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    // Node scripts run outside the browser and may use Node globals and the console.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { URL: 'readonly', process: 'readonly', console: 'readonly' },
+    },
+    rules: { 'no-console': 'off' },
   },
 );
