@@ -1,0 +1,56 @@
+//! End-to-end checks of the `lodemap pq` commands through the real binary.
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
+use std::process::{Command, Output};
+
+fn run(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_lodemap")).args(args).output().unwrap()
+}
+
+fn stdout(out: &Output) -> String {
+    String::from_utf8(out.stdout.clone()).unwrap()
+}
+
+#[test]
+fn pq_sizes_prints_standard_sizes() {
+    let out = run(&["pq", "sizes"]);
+    assert!(out.status.success());
+    let text = stdout(&out);
+    for expected in ["ML-DSA-44", "2420", "1312", "7856", "Falcon-512 (draft)", "666", "897"] {
+        assert!(text.contains(expected), "missing {expected}");
+    }
+}
+
+#[test]
+fn pq_fit_example_shows_models_and_the_notice() {
+    let out = run(&["pq", "fit", "--example", "sol-transfer"]);
+    assert!(out.status.success());
+    let text = stdout(&out);
+    assert!(text.contains("2576"), "ML-DSA-44 model A v1 size");
+    assert!(text.contains("not a Solana specification"));
+}
+
+#[test]
+fn pq_fit_json_is_valid_and_carries_the_notice() {
+    let out = run(&["pq", "fit", "--example", "sol-transfer", "--json"]);
+    assert!(out.status.success());
+    let value: serde_json::Value = serde_json::from_str(&stdout(&out)).unwrap();
+    let table = value.as_array().unwrap().first().unwrap();
+    assert!(table["notice"].as_str().unwrap().contains("not a Solana specification"));
+    assert_eq!(table["rows"].as_array().unwrap().len(), 10);
+}
+
+#[test]
+fn pq_fit_unknown_example_fails_and_lists_names() {
+    let out = run(&["pq", "fit", "--example", "nope"]);
+    assert!(!out.status.success());
+    let err = String::from_utf8(out.stderr).unwrap();
+    assert!(err.contains("sol-transfer"), "error should list available examples: {err}");
+}
+
+#[test]
+fn pq_fit_missing_template_file_fails_with_path() {
+    let out = run(&["pq", "fit", "--template", "/nonexistent/template.json"]);
+    assert!(!out.status.success());
+    assert!(String::from_utf8(out.stderr).unwrap().contains("/nonexistent/template.json"));
+}

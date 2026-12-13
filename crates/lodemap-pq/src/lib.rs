@@ -8,11 +8,16 @@
 
 mod bench;
 mod error;
+mod fit;
 mod registry;
 mod schemes;
 
 pub use bench::{BenchResult, LIBRARIES, Timing, bench};
 pub use error::Error;
+pub use fit::{
+    FitModel, FitRow, FitTable, FormatFit, InstructionTemplate, LEGACY_LIMIT, LookupTemplate,
+    NOTICE, Template, V1_LIMIT, analyze, examples,
+};
 pub use registry::{Scheme, SchemeInfo, Status};
 pub use schemes::{Keypair, Measurement, measure, verify};
 

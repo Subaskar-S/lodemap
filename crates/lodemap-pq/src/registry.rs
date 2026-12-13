@@ -1,7 +1,10 @@
 //! Scheme registry with the sizes fixed by each standard.
 
+use serde::Serialize;
+
 /// Standardisation status of a scheme.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum Status {
     /// Final standard.
@@ -11,7 +14,8 @@ pub enum Status {
 }
 
 /// A signature scheme Lodemap measures.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
+#[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum Scheme {
     /// Ed25519 (RFC 8032). Solana's current scheme, used as the baseline.

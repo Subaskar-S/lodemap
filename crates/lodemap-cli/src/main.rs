@@ -5,7 +5,10 @@
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use lodemap_pq::{LIBRARIES, Scheme, Status, bench, measure};
+use lodemap_pq::{
+    FitTable, FormatFit, LIBRARIES, Scheme, Status, Template, analyze, bench, examples, measure,
+};
+use std::path::PathBuf;
 
 /// Open, verifiable post-quantum key inventory for Solana.
 #[derive(Debug, Parser)]
@@ -26,6 +29,18 @@ enum Command {
 enum Pq {
     /// Generate real keys and signatures and print the measured sizes.
     Sizes,
+    /// Check whether PQ signatures fit a transaction template, under labelled models.
+    Fit {
+        /// JSON template file (counts only: signers, addresses, instructions).
+        #[arg(long, conflicts_with = "example")]
+        template: Option<PathBuf>,
+        /// Name of a built-in illustrative template. Default: all of them.
+        #[arg(long)]
+        example: Option<String>,
+        /// Print JSON instead of a table.
+        #[arg(long)]
+        json: bool,
+    },
     /// Time keygen, sign and verify and print the machine and library versions.
     Bench {
         /// Runs per operation (1 to 1000). Medians are reported.
@@ -38,6 +53,7 @@ fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Pq(Pq::Sizes) => sizes(),
         Command::Pq(Pq::Bench { iterations }) => run_bench(iterations),
+        Command::Pq(Pq::Fit { template, example, json }) => run_fit(template, example, json),
     }
 }
 
@@ -117,4 +133,76 @@ fn cpu_model() -> Option<String> {
     let info = std::fs::read_to_string("/proc/cpuinfo").ok()?;
     let line = info.lines().find(|l| l.starts_with("model name"))?;
     Some(line.split_once(':')?.1.trim().to_owned())
+}
+
+fn run_fit(template: Option<PathBuf>, example: Option<String>, json: bool) -> Result<()> {
+    let templates = match (template, example) {
+        (Some(path), _) => {
+            let text = std::fs::read_to_string(&path)
+                .with_context(|| format!("reading template {}", path.display()))?;
+            vec![Template::from_json(&text).context("parsing template")?]
+        }
+        (None, Some(name)) => {
+            let found = examples().into_iter().find(|t| t.name == name);
+            vec![found.with_context(|| {
+                let names: Vec<String> = examples().into_iter().map(|t| t.name).collect();
+                format!("unknown example {name:?}; available: {}", names.join(", "))
+            })?]
+        }
+        (None, None) => examples(),
+    };
+    let tables: Vec<FitTable> =
+        templates.iter().map(analyze).collect::<Result<_, _>>().context("analysing template")?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&tables).context("encoding JSON")?);
+        return Ok(());
+    }
+    for table in &tables {
+        print_fit(table);
+    }
+    if let Some(table) = tables.first() {
+        println!("{}", table.notice);
+    }
+    Ok(())
+}
+
+fn cell(f: &FormatFit) -> String {
+    let verdict = if f.fits { "fits" } else { "NO" };
+    let flag = if f.violation.is_some() { "*" } else { " " };
+    format!("{:>6} {:<4}{} {:>+7}", f.size, verdict, flag, f.headroom)
+}
+
+fn print_fit(table: &FitTable) {
+    let t = &table.template;
+    println!(
+        "template {}: {} signer(s), {} addresses, {} instruction(s)",
+        t.name,
+        t.signers,
+        t.addresses,
+        t.instructions.len()
+    );
+    println!(
+        "{:<20} {:<5} {:>6} {:>6} | {:^19} | {:^19} | {:^19}",
+        "scheme", "model", "sig B", "key B", "legacy (1232)", "v0 (1232)", "v1 (4096)"
+    );
+    for r in &table.rows {
+        let model = r.model.map_or_else(|| "real".to_owned(), |m| m.letter().to_string());
+        println!(
+            "{:<20} {:<5} {:>6} {:>6} | {} | {} | {}",
+            r.scheme.info().name,
+            model,
+            r.signature_len,
+            r.public_key_len,
+            cell(&r.legacy),
+            cell(&r.v0),
+            cell(&r.v1)
+        );
+        if let Some(reason) = &r.v1.violation {
+            println!("  * {reason}");
+        }
+    }
+    println!(
+        "models: A signature only; B signature and key replace the address; C signature and key in addition"
+    );
+    println!();
 }

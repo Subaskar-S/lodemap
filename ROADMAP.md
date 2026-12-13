@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 1 complete (PQ core and domain model); Phase 2 next
+## Current phase: 2 complete (transaction-fit analyzer); Phase 3 next
 
 Done:
 - Specification and engineering standards.
@@ -29,5 +29,9 @@ Open:
 - `lodemap-core::model`: domain types, integer-only scores, JSON Schema committed and drift-tested, TypeScript types generated.
 - Still open from Phase 0: fixtures for a stake account, a token wallet and a Squads multisig (needed in Phase 3); OpenAPI in Phase 8.
 
+## Phase 2 (done)
+- `lodemap pq fit`: legacy, v0 and v1 sizes for a template, then with each PQ scheme under models A, B and C (ADR 0004). Method in `docs/pq-fit.md`.
+- Legacy and v0 sizes match SDK serialization on eleven templates. v1 follows SIMD-0385 and v1 constraints (12 signatures, 64 addresses, 64 instructions) are reported.
+
 ## Next
-Phase 2: transaction-fit analyzer.
+Phase 3: RPC client, fixtures recorder and scanners. First record the missing fixtures (stake account, token wallet, Squads multisig).

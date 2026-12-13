@@ -30,11 +30,11 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** all PQ tests pass. Measured sizes match the standards. Bench output reproducible.
 
 ## Phase 2: Transaction-fit analyzer
-- [ ] 2.1 Transaction template format (JSON): instructions, accounts, data bytes.
-- [ ] 2.2 Serialize with Solana SDK; compare against SDK output in tests.
-- [ ] 2.3 Fit calculation per scheme against legacy and v1 limits, with headroom.
-- [ ] 2.4 State modelling assumptions in the output.
-- [ ] 2.5 CLI: `lodemap pq fit`.
+- [x] 2.1 Transaction template format (JSON): instructions, accounts, data bytes.
+- [x] 2.2 Legacy and v0 sizes computed by Lodemap and compared against SDK (bincode) serialization in tests; v1 from the SIMD-0385 layout (no SDK type).
+- [x] 2.3 Fit calculation per scheme against legacy and v1 limits, with headroom.
+- [x] 2.4 State modelling assumptions in the output.
+- [x] 2.5 CLI: `lodemap pq fit`.
 - **Exit:** fit table is correct for at least three templates, verified by tests.
 
 ## Phase 3: RPC and scanners
