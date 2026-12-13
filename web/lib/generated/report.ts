@@ -1,0 +1,220 @@
+/* eslint-disable */
+// Generated from docs/schema/report.schema.json. Do not edit.
+// Regenerate with `pnpm gen:types`.
+
+/**
+ * Solana address: 32 bytes in base58
+ */
+export type Address = string
+/**
+ * lamports as a decimal string (unsigned 64-bit)
+ */
+export type Lamports = string
+
+/**
+ * A complete scan result.
+ */
+export interface Report {
+/**
+ * Findings, one per authority.
+ */
+findings: Finding[]
+/**
+ * Version of the scoring formula.
+ */
+formula_version: string
+/**
+ * Stated limits of this report.
+ */
+limitations: string[]
+/**
+ * Ordered migration plan.
+ */
+plan: PlanStep[]
+/**
+ * Version of this schema.
+ */
+schema_version: string
+/**
+ * Slot the scan read from.
+ */
+slot: number
+target: Target
+/**
+ * Version of the tool that produced the report.
+ */
+tool_version: string
+}
+/**
+ * One authority with its value, basis and score.
+ */
+export interface Finding {
+authority: Authority
+/**
+ * Observed or heuristic.
+ */
+basis: ("observed" | "heuristic")
+/**
+ * Stable identifier, such as `LODE-UPG-001`.
+ */
+id: string
+/**
+ * Risk score in basis points.
+ */
+score: number
+/**
+ * Value the authority can reach, if known.
+ */
+value?: (ValueExposure | null)
+}
+/**
+ * The authority this finding is about.
+ */
+export interface Authority {
+/**
+ * How it is controlled.
+ */
+control: ({
+class: "direct-key"
+} | {
+class: "spl-multisig"
+/**
+ * Signers.
+ */
+members: MultisigMember[]
+/**
+ * Signatures required.
+ */
+threshold: number
+} | {
+class: "pda"
+/**
+ * True when the controlling program is not identified.
+ */
+unresolved: boolean
+} | {
+class: "program"
+} | {
+class: "immutable"
+} | {
+class: "unknown"
+/**
+ * Why the account could not be classified.
+ */
+reason: string
+})
+/**
+ * Evidence. Every authority has at least one entry in a real report.
+ */
+evidence: Evidence[]
+/**
+ * Authority address. Absent when the authority is immutable.
+ */
+key?: (Address | null)
+/**
+ * What the authority can do.
+ */
+role: ("upgrade-authority" | "mint-authority" | "freeze-authority" | "staker" | "withdrawer" | "token-owner" | "extension-authority")
+}
+/**
+ * A signer of a multisig and how that signer is itself classified.
+ */
+export interface MultisigMember {
+/**
+ * Classification of the signer.
+ */
+class: ("direct-key" | "spl-multisig" | "pda" | "program" | "immutable" | "unknown")
+/**
+ * Signer address.
+ */
+key: string
+}
+/**
+ * One piece of on-chain evidence for a finding.
+ */
+export interface Evidence {
+/**
+ * Account that was read.
+ */
+account: string
+/**
+ * What this evidence shows.
+ */
+note: string
+/**
+ * JSON-RPC method used, such as `getAccountInfo`.
+ */
+rpc_method: string
+/**
+ * Slot of the response.
+ */
+slot: number
+}
+/**
+ * Value an authority can reach, in raw units. No price is ever assumed.
+ */
+export interface ValueExposure {
+/**
+ * SOL balance, if read.
+ */
+lamports?: (Lamports | null)
+/**
+ * Token holdings, if read.
+ */
+tokens: TokenAmount[]
+}
+/**
+ * Token holding of one mint.
+ */
+export interface TokenAmount {
+/**
+ * Decimals of the mint.
+ */
+decimals: number
+/**
+ * Solana address: 32 bytes in base58
+ */
+mint: string
+/**
+ * Amount in the mint's smallest unit.
+ */
+raw_amount: string
+}
+/**
+ * One ordered migration action.
+ */
+export interface PlanStep {
+/**
+ * What to do.
+ */
+action: string
+/**
+ * Finding this step addresses.
+ */
+finding_id: string
+/**
+ * Position in the plan, starting at 1.
+ */
+order: number
+/**
+ * Why, with a reference to the evidence.
+ */
+rationale: string
+}
+/**
+ * What was scanned.
+ */
+export interface Target {
+/**
+ * Solana address: 32 bytes in base58
+ */
+address: string
+/**
+ * Cluster scanned.
+ */
+cluster: ("mainnet-beta" | "devnet" | "custom")
+/**
+ * Kind of account found at the address.
+ */
+kind: ("system-wallet" | "upgradeable-program" | "token-mint" | "stake-account" | "multisig" | "unknown")
+}

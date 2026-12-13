@@ -83,6 +83,8 @@ jobs:
         run: pnpm format:check
       - name: Lint
         run: pnpm lint
+      - name: Generated types are current
+        run: pnpm gen:types:check
       - name: Types
         run: pnpm typecheck
       - name: Unit tests
