@@ -51,10 +51,10 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** scanners pass fixture tests for real accounts. Unknown or malformed accounts produce clear errors.
 
 ## Phase 4: Scoring and plan
-- [ ] 4.1 Scoring crate, formula `v0.1`, property tests.
-- [ ] 4.2 `docs/methodology.md` with each weight and its rationale.
-- [ ] 4.3 Migration planner with neutral registry language and source citations.
-- [ ] 4.4 Limitations generator.
+- [x] 4.1 Scoring crate, formula `v0.1`, property tests.
+- [x] 4.2 `docs/methodology.md` with each weight and its rationale.
+- [x] 4.3 Migration planner with neutral registry language and source citations.
+- [x] 4.4 Limitations generator.
 - **Exit:** same input gives same score. A reviewer can trace every score to its factors.
 
 ## Phase 5: Reporting and CLI

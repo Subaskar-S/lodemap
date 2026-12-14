@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 3 complete (RPC and scanners); Phase 4 next
+## Current phase: 4 complete (scoring and plan); Phase 5 next
 
 Done:
 - Specification and engineering standards.
@@ -41,5 +41,12 @@ Open:
 - New fixtures in `fixtures/mainnet/2026-12-13/`.
 - Changes of direction: `AuthorityRole` gained `wallet-key` and `multisig-signer`; token `decimals` is optional because it is not read yet; the report schema and TypeScript types were regenerated.
 
+## Phase 4 (done)
+- `lodemap-core::score`: formula `v0.1`, integer basis points, one weight table. Each finding carries its factors so the score can be recomputed by hand. Method and rationale in `docs/methodology.md`, decision in ADR 0006.
+- `lodemap-core::analyze`: findings with stable `LODE-<AREA>-<NNN>` ids, sorted by score, and `build_report`.
+- `lodemap-core::plan`: one plan step per scored finding, neutral registry wording with source and date.
+- `lodemap-core::limitations`: scanner limitations plus gaps that apply to the findings present.
+- Property tests: score bounded, monotonic in value, deterministic, never above any single factor.
+- Change of direction: `Finding` gained `factors` (schema and TypeScript types regenerated; schema version unchanged because nothing is released).
 ## Next
-Phase 4: scoring formula `v0.1`, `docs/methodology.md`, migration planner and limitations generator.
+Phase 5: JSON, Markdown, HTML and SARIF reports, and `lodemap scan`.
