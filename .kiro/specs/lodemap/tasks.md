@@ -85,13 +85,13 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 ## Phase 8: API and web dashboard (follows `frontend.md` build order; starts after Phase 5 passes, in parallel with Phase 6 and 7 if time allows)
 - [ ] 8.1 `lodemap-api` (axum): endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI.
 - [ ] 8.2 Generate TypeScript client; contract drift check in CI.
-- [ ] 8.3 Tokens, type scale, layout, `AddressInput`, badges.
-- [ ] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`.
-- [ ] 8.5 `AuthorityMap` with table alternative and keyboard support.
-- [ ] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page.
+- [x] 8.3 Tokens, type scale, layout, `AddressInput`, badges. Also theme toggle, CSP with nonces, `/method` and `/about`.
+- [x] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`. Five recorded reports; signature-dependency section for programs.
+- [x] 8.5 `AuthorityMap` with table alternative and keyboard support. Signer dots for multisigs.
+- [x] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page. Data from `lodemap pq lab`, with a committed JSON Schema.
 - [ ] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited).
-- [ ] 8.8 Export, print stylesheet, permalinks.
-- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines.
+- [ ] 8.8 Export, print stylesheet, permalinks. Open: only the base print rule (light tokens, no chrome) exists; no export menu, no finding deep links.
+- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Open: no Playwright, axe or Lighthouse yet; 104 Vitest tests and manual screenshots only.
 - **Exit:** acceptance criteria in `frontend.md` section 9 pass.
 
 ## Phase 8b: Deployment
