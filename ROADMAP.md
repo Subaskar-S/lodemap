@@ -97,6 +97,7 @@ Done (recorded data only, nothing is fetched live):
 - `web/scripts/dev-live-adapter.mjs` runs the real `lodemap scan` CLI behind the ADR 0009 contract for local use. Checked on 14 Dec 2026 against mainnet-beta: a wallet scan in about 3 s and an upgradeable program scan in about 30 s, both shown as live data. One scan at a time, so it is not for production.
 - Playwright with axe on a production build: 46 browser tests. The light `--risk-elevated` token was darkened because axe found 4.11:1 on the page background.
 - CycloneDX 1.6 CBOM export in `lodemap-report` and `lodemap scan --format cbom` (ADR 0005, implementation notes). Output is validated against the official schema, committed under `fixtures/schemas/`.
+- Quality gates run on 14 Dec 2026: `markdownlint` (now a CI job) and coverage with `cargo llvm-cov nextest` (needs the `llvm-tools-preview` component). Line coverage is 89.7% for `lodemap-core` and 91.4% for `lodemap-pq`, above the 80% target. The lowest file is `rpc/fixture.rs` at 73%. Coverage is not a CI job yet.
 Changes of direction:
 - Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
