@@ -384,6 +384,10 @@
           "description": "Observed or heuristic.",
           "$ref": "#/$defs/Basis"
         },
+        "factors": {
+          "description": "The factors that produce `score`.",
+          "$ref": "#/$defs/ScoreFactors"
+        },
         "id": {
           "description": "Stable identifier, such as `LODE-UPG-001`.",
           "type": "string"
@@ -409,7 +413,8 @@
         "id",
         "authority",
         "basis",
-        "score"
+        "score",
+        "factors"
       ]
     },
     "Lamports": {
@@ -471,6 +476,35 @@
       "description": "raw token amount as a decimal string (unsigned 64-bit)",
       "type": "string",
       "pattern": "^[0-9]{1,20}$"
+    },
+    "ScoreFactors": {
+      "description": "The three factors behind a score, in basis points (see `docs/methodology.md`).\n\n`score = role_weight * control_factor * value_factor / 10_000^2`, rounded down.",
+      "type": "object",
+      "properties": {
+        "control_factor": {
+          "description": "How directly one Ed25519 key controls the authority.",
+          "$ref": "#/$defs/BasisPoints"
+        },
+        "role_weight": {
+          "description": "Weight of the authority role.",
+          "$ref": "#/$defs/BasisPoints"
+        },
+        "value_factor": {
+          "description": "Factor from the value the authority can reach.",
+          "$ref": "#/$defs/BasisPoints"
+        },
+        "value_input": {
+          "description": "Where the value factor came from.",
+          "$ref": "#/$defs/ValueInput"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "role_weight",
+        "control_factor",
+        "value_factor",
+        "value_input"
+      ]
     },
     "Slot": {
       "description": "A Solana slot number. Serialised as a JSON number (slots stay far below 2^53).",
@@ -592,6 +626,26 @@
       "additionalProperties": false,
       "required": [
         "tokens"
+      ]
+    },
+    "ValueInput": {
+      "description": "How the value factor of a score was obtained.",
+      "oneOf": [
+        {
+          "description": "The role does not depend on a balance, so the factor is fixed at full weight.",
+          "type": "string",
+          "const": "not-applicable"
+        },
+        {
+          "description": "A balance was read and the factor follows from it.",
+          "type": "string",
+          "const": "measured"
+        },
+        {
+          "description": "The role depends on a balance that was not read. A neutral factor is used.",
+          "type": "string",
+          "const": "unavailable"
+        }
       ]
     }
   }

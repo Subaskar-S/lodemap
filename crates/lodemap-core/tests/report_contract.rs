@@ -6,8 +6,8 @@
 
 use lodemap_core::model::{
     Address, Authority, AuthorityClass, AuthorityRole, Basis, BasisPoints, Cluster,
-    ControlStructure, Evidence, Finding, MultisigMember, PlanStep, Report, SCHEMA_VERSION, Slot,
-    Target, TargetKind,
+    ControlStructure, Evidence, Finding, MultisigMember, PlanStep, Report, SCHEMA_VERSION,
+    ScoreFactors, Slot, Target, TargetKind, ValueInput,
 };
 use serde_json::Value;
 
@@ -62,7 +62,13 @@ fn sample_report() -> Report {
             },
             value: None,
             basis: Basis::Observed,
-            score: BasisPoints::new(4_000).unwrap(),
+            score: BasisPoints::new(7_650).unwrap(),
+            factors: ScoreFactors {
+                role_weight: BasisPoints::new(9_000).unwrap(),
+                control_factor: BasisPoints::new(8_500).unwrap(),
+                value_factor: BasisPoints::new(10_000).unwrap(),
+                value_input: ValueInput::NotApplicable,
+            },
         }],
         plan: vec![PlanStep {
             order: 1,

@@ -7,6 +7,35 @@ use serde::{Deserialize, Serialize};
 /// Version of the JSON report schema. Bump on any breaking change.
 pub const SCHEMA_VERSION: &str = "0.1.0";
 
+/// How the value factor of a score was obtained.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "kebab-case")]
+#[non_exhaustive]
+pub enum ValueInput {
+    /// The role does not depend on a balance, so the factor is fixed at full weight.
+    NotApplicable,
+    /// A balance was read and the factor follows from it.
+    Measured,
+    /// The role depends on a balance that was not read. A neutral factor is used.
+    Unavailable,
+}
+
+/// The three factors behind a score, in basis points (see `docs/methodology.md`).
+///
+/// `score = role_weight * control_factor * value_factor / 10_000^2`, rounded down.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ScoreFactors {
+    /// Weight of the authority role.
+    pub role_weight: BasisPoints,
+    /// How directly one Ed25519 key controls the authority.
+    pub control_factor: BasisPoints,
+    /// Factor from the value the authority can reach.
+    pub value_factor: BasisPoints,
+    /// Where the value factor came from.
+    pub value_input: ValueInput,
+}
+
 /// One authority with its value, basis and score.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -21,6 +50,8 @@ pub struct Finding {
     pub basis: Basis,
     /// Risk score in basis points.
     pub score: BasisPoints,
+    /// The factors that produce `score`.
+    pub factors: ScoreFactors,
 }
 
 /// One ordered migration action.
