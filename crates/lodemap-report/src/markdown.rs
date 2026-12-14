@@ -1,7 +1,7 @@
 //! Markdown renderer.
 use crate::text::{
-    authority_key_text, basis_text, control_text, factors_text, role_summary, score_text,
-    target_kind_text, value_lines,
+    authority_key_text, basis_text, control_text, dependency_lines, factors_text, role_summary,
+    score_text, target_kind_text, value_lines,
 };
 use lodemap_core::model::{Finding, Report};
 
@@ -82,6 +82,18 @@ fn section(report: &Report) -> String {
         }
     }
     lines.push(String::new());
+    if !report.signature_dependencies.is_empty() {
+        lines.push("## Signature dependencies".to_owned());
+        lines.push(String::new());
+        for dependency in &report.signature_dependencies {
+            lines.push(format!("### {}", dependency.id));
+            lines.push(String::new());
+            for line in dependency_lines(dependency) {
+                lines.push(format!("- {}", cell(&line)));
+            }
+            lines.push(String::new());
+        }
+    }
     lines.push("## Limitations".to_owned());
     lines.push(String::new());
     for limitation in &report.limitations {

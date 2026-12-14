@@ -1,7 +1,7 @@
 //! HTML renderer: one static file, inline CSS, no JavaScript, no external requests.
 use crate::text::{
-    authority_key_text, basis_text, control_text, factors_text, kebab, role_summary, score_text,
-    target_kind_text, value_lines,
+    authority_key_text, basis_text, control_text, dependency_lines, factors_text, kebab,
+    role_summary, score_text, target_kind_text, value_lines,
 };
 use lodemap_core::model::{Finding, Report};
 
@@ -120,6 +120,17 @@ fn section(report: &Report, index: usize) -> Vec<String> {
             ));
         }
         lines.push("</ol>".to_owned());
+    }
+    if !report.signature_dependencies.is_empty() {
+        lines.push("<h2>Signature dependencies</h2>".to_owned());
+        for dependency in &report.signature_dependencies {
+            lines.push(format!("<h3>{}</h3>", esc(&dependency.id)));
+            lines.push("<ul>".to_owned());
+            for line in dependency_lines(dependency) {
+                lines.push(format!("<li>{}</li>", esc(&line)));
+            }
+            lines.push("</ul>".to_owned());
+        }
     }
     lines.push("<h2>Limitations</h2>".to_owned());
     lines.push("<ul>".to_owned());

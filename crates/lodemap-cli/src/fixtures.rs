@@ -4,7 +4,7 @@ use crate::cluster::ClusterArg;
 use anyhow::{Context, Result};
 use lodemap_core::model::Address;
 use lodemap_core::rpc::{HttpConfig, HttpTransport, RecordMeta, RecordingTransport, Rpc};
-use lodemap_core::scan::scan;
+use lodemap_core::scan::{SignatureScanOptions, scan, scan_signature_dependencies};
 use std::path::Path;
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
@@ -28,9 +28,16 @@ pub fn record(address: &str, out: &Path, cluster: ClusterArg, rpc_url: Option<&s
         .enable_all()
         .build()
         .context("starting the async runtime")?;
-    let result = runtime
-        .block_on(scan(&Rpc::new(&transport), &address, cluster.cluster()))
+    let rpc = Rpc::new(&transport);
+    let mut result = runtime
+        .block_on(scan(&rpc, &address, cluster.cluster()))
         .context("scanning the address")?;
+    // Programs also need the signature-dependency requests, so a replay finds them.
+    runtime.block_on(scan_signature_dependencies(
+        &rpc,
+        &mut result,
+        &SignatureScanOptions::default(),
+    ));
     let meta = RecordMeta {
         cluster: cluster.cluster().as_str().to_owned(),
         recorded_at_utc: OffsetDateTime::now_utc()
@@ -54,5 +61,6 @@ pub fn record(address: &str, out: &Path, cluster: ClusterArg, rpc_url: Option<&s
         println!("  {}", path.display());
     }
     println!("authorities found: {}", result.scanned.authorities.len());
+    println!("signature-dependency results: {}", result.dependencies.len());
     Ok(())
 }

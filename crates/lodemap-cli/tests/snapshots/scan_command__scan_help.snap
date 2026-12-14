@@ -55,6 +55,14 @@ Options:
           
           [default: 4]
 
+      --sample <SAMPLE>
+          Recent transactions to sample for Ed25519 precompile use when scanning a program (1 to 100)
+          
+          [default: 20]
+
+      --no-signature-scan
+          Do not run the signature-dependency checks (transaction sample and program binary)
+
       --sarif-artifact <SARIF_ARTIFACT>
           SARIF only: repository file to attach to every result, for example the address list
 

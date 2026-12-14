@@ -8,7 +8,7 @@ use lodemap_core::model::{
     Finding, Report, SCHEMA_VERSION, ScoreFactors, Slot, Target, TargetKind, ValueInput,
 };
 use lodemap_core::rpc::{FixtureTransport, Rpc};
-use lodemap_core::scan::scan;
+use lodemap_core::scan::{SignatureScanOptions, scan, scan_signature_dependencies};
 use lodemap_report::{Format, RenderOptions, ReportError, max_score, render};
 use serde_json::Value;
 
@@ -19,6 +19,7 @@ const SARIF_SCHEMA: &str =
 const USDC: &str = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const JUPITER: &str = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4";
 const WALLET: &str = "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF";
+const PROGRAM_WITH_PRECOMPILE: &str = "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e";
 const STAKE: &str = "BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL";
 
 async fn report_for(address: &str) -> Report {
@@ -28,11 +29,21 @@ async fn report_for(address: &str) -> Report {
     build_report(&result, "0.0.0")
 }
 
+/// A program recorded on 14 Dec 2026 together with its signature-dependency requests.
+async fn program_report() -> Report {
+    let rpc = Rpc::new(FixtureTransport::from_dirs(&[format!("{FIXTURES}/2026-12-14")]).unwrap());
+    let mut result =
+        scan(&rpc, &PROGRAM_WITH_PRECOMPILE.parse().unwrap(), Cluster::MainnetBeta).await.unwrap();
+    scan_signature_dependencies(&rpc, &mut result, &SignatureScanOptions::default()).await;
+    build_report(&result, "0.0.0")
+}
+
 async fn all_reports() -> Vec<Report> {
     let mut reports = Vec::new();
     for address in [USDC, JUPITER, WALLET, STAKE] {
         reports.push(report_for(address).await);
     }
+    reports.push(program_report().await);
     reports
 }
 
@@ -72,6 +83,32 @@ async fn jupiter_markdown_snapshot_shows_unresolved_pda() {
 }
 
 #[tokio::test]
+async fn program_markdown_snapshot_shows_dependencies_with_their_basis() {
+    let out = render(&[program_report().await], Format::Markdown, &opts()).unwrap();
+    assert!(out.contains("## Signature dependencies"));
+    assert!(out.contains("Basis: observed") && out.contains("Basis: heuristic"));
+    insta::assert_snapshot!("program_markdown", out);
+}
+
+#[tokio::test]
+async fn program_html_and_sarif_include_the_dependencies() {
+    let report = program_report().await;
+    let html = render(std::slice::from_ref(&report), Format::Html, &opts()).unwrap();
+    assert!(html.contains("<h2>Signature dependencies</h2>"));
+    let sarif: Value = serde_json::from_str(
+        &render(std::slice::from_ref(&report), Format::Sarif, &opts()).unwrap(),
+    )
+    .unwrap();
+    let rule_ids: Vec<&str> = sarif["runs"][0]["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["ruleId"].as_str().unwrap())
+        .collect();
+    assert!(rule_ids.contains(&"LODE-DEP-PRECOMPILE") && rule_ids.contains(&"LODE-DEP-BINARY"));
+}
+
+#[tokio::test]
 async fn wallet_markdown_snapshot() {
     let out = render(&[report_for(WALLET).await], Format::Markdown, &opts()).unwrap();
     insta::assert_snapshot!("wallet_markdown", out);
@@ -95,7 +132,8 @@ async fn sarif_validates_against_the_official_schema() {
 #[tokio::test]
 async fn sarif_has_one_result_per_finding_and_a_rule_for_each() {
     let reports = all_reports().await;
-    let findings: usize = reports.iter().map(|r| r.findings.len()).sum();
+    let findings: usize =
+        reports.iter().map(|r| r.findings.len() + r.signature_dependencies.len()).sum();
     let doc: Value =
         serde_json::from_str(&render(&reports, Format::Sarif, &opts()).unwrap()).unwrap();
     let run = &doc["runs"][0];
@@ -109,7 +147,10 @@ async fn sarif_has_one_result_per_finding_and_a_rule_for_each() {
         .collect();
     for result in results {
         assert!(rules.contains(&result["ruleId"].as_str().unwrap()));
-        assert!(result["properties"]["evidence"].as_array().is_some_and(|e| !e.is_empty()));
+        let is_dependency = result["properties"]["findingId"].as_str().unwrap().contains("-DEP-");
+        if !is_dependency {
+            assert!(result["properties"]["evidence"].as_array().is_some_and(|e| !e.is_empty()));
+        }
     }
 }
 
@@ -233,6 +274,7 @@ fn hostile_report() -> Report {
             },
         }],
         plan: vec![],
+        signature_dependencies: vec![],
         limitations: vec![text.to_owned()],
     }
 }

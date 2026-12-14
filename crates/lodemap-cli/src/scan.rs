@@ -5,7 +5,7 @@ use clap::{Args, ValueEnum};
 use lodemap_core::analyze::build_report;
 use lodemap_core::model::{Address, Cluster, Report};
 use lodemap_core::rpc::{FixtureTransport, HttpConfig, HttpTransport, Rpc, Transport};
-use lodemap_core::scan::scan;
+use lodemap_core::scan::{SignatureScanOptions, scan, scan_signature_dependencies};
 use lodemap_report::{Format, RenderOptions, max_score, render};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -73,6 +73,12 @@ pub struct ScanArgs {
     /// Addresses scanned at the same time with `--list` (1 to 16). RPC calls are still rate limited.
     #[arg(long, default_value_t = 4, value_parser = clap::value_parser!(u8).range(1..=16))]
     concurrency: u8,
+    /// Recent transactions to sample for Ed25519 precompile use when scanning a program (1 to 100).
+    #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
+    sample: u32,
+    /// Do not run the signature-dependency checks (transaction sample and program binary).
+    #[arg(long)]
+    no_signature_scan: bool,
     /// SARIF only: repository file to attach to every result, for example the address list.
     #[arg(long)]
     sarif_artifact: Option<String>,
@@ -92,15 +98,29 @@ pub fn run(args: &ScanArgs) -> Result<ExitCode> {
         .build()
         .context("starting the async runtime")?;
     let cluster = args.cluster.cluster();
+    let signature_options =
+        (!args.no_signature_scan).then(|| SignatureScanOptions::default().with_sample(args.sample));
     let (mut reports, failures) = if args.fixtures.is_empty() {
         let url = args.rpc.as_deref().unwrap_or_else(|| args.cluster.public_url());
         let transport = HttpTransport::new(url, HttpConfig::default())
             .context("configuring the RPC endpoint")?;
-        runtime.block_on(scan_all(transport, &addresses, &cluster, args.concurrency))
+        runtime.block_on(scan_all(
+            transport,
+            &addresses,
+            &cluster,
+            args.concurrency,
+            signature_options.as_ref(),
+        ))
     } else {
         let transport = FixtureTransport::from_dirs(&args.fixtures)
             .context("reading the fixture directories")?;
-        runtime.block_on(scan_all(transport, &addresses, &cluster, args.concurrency))
+        runtime.block_on(scan_all(
+            transport,
+            &addresses,
+            &cluster,
+            args.concurrency,
+            signature_options.as_ref(),
+        ))
     };
     if !args.fixtures.is_empty() {
         let names: Vec<String> = args
@@ -188,6 +208,7 @@ async fn scan_all<T: Transport + 'static>(
     addresses: &[Address],
     cluster: &Cluster,
     concurrency: u8,
+    signature_options: Option<&SignatureScanOptions>,
 ) -> (Vec<Report>, Vec<(Address, String)>) {
     let rpc = Arc::new(Rpc::new(transport));
     let limit = Arc::new(tokio::sync::Semaphore::new(usize::from(concurrency)));
@@ -196,12 +217,18 @@ async fn scan_all<T: Transport + 'static>(
         let rpc = Arc::clone(&rpc);
         let limit = Arc::clone(&limit);
         let cluster = cluster.clone();
+        let signature_options = signature_options.cloned();
         tasks.spawn(async move {
             let outcome = match limit.acquire().await {
-                Ok(_permit) => scan(&*rpc, &address, cluster)
-                    .await
-                    .map(|result| build_report(&result, env!("CARGO_PKG_VERSION")))
-                    .map_err(|e| e.to_string()),
+                Ok(_permit) => match scan(&*rpc, &address, cluster).await {
+                    Ok(mut result) => {
+                        if let Some(options) = &signature_options {
+                            scan_signature_dependencies(&*rpc, &mut result, options).await;
+                        }
+                        Ok(build_report(&result, env!("CARGO_PKG_VERSION")))
+                    }
+                    Err(e) => Err(e.to_string()),
+                },
                 Err(e) => Err(e.to_string()),
             };
             (index, address, outcome)
