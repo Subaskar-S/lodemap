@@ -1,0 +1,41 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+# Lodemap report for `JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4`
+
+- Target kind: upgradeable-program
+- Cluster: mainnet-beta
+- Slot: 480507921
+- Tool version: 0.0.0
+- Formula version: v0.1
+- Schema version: 0.1.0
+
+## Findings
+
+| ID | Role | Authority | Control | Score | Basis |
+|---|---|---|---|---|---|
+| LODE-UPG-001 | upgrade-authority | `CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ` | PDA (off-curve), controlling program not identified | 40.0 of 100 | observed |
+
+### LODE-UPG-001
+
+- Can replace the code of a program.
+- Score: 40.0 of 100 (observed)
+- Factors: role weight 100.0%, control factor 40.0%, value factor 100.0% (not applicable to this role)
+- Evidence:
+  - `getAccountInfo` on `4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT` at slot 480507924: ProgramData header: upgrade authority field
+  - `getAccountInfo` on `CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ` at slot 481307170: system-owned account with no data; address is off the Ed25519 curve
+
+## Migration plan
+
+1. **LODE-UPG-001**: Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.
+   - Why: Finding LODE-UPG-001 scored 40.0 of 100 (upgrade authority). Evidence: getAccountInfo on 4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT at slot 480507924. Source for registry wording: Anza, "Solana's post-quantum path in the AI era", 3 December 2026.
+
+## Limitations
+
+- Authority classification uses the account owner, the account layout and the Ed25519 curve check only.
+- No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.
+- Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.
+- Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.
+- Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.
+- The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.

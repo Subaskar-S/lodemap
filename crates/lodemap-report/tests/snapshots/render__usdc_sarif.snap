@@ -1,0 +1,176 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "formulaVersion": "v0.1",
+        "reports": [
+          {
+            "cluster": "mainnet-beta",
+            "limitations": [
+              "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+              "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+              "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+              "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+              "A multisig of Ed25519 keys is still Ed25519. The multisig reduction reflects the risk of several keys being compromised together, not quantum immunity. Signer accounts were classified by the curve check only; their accounts were not read.",
+              "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+            ],
+            "slot": 480507928,
+            "target": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+          }
+        ]
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "solana:mainnet-beta:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/LODE-MINT-001",
+                  "kind": "member",
+                  "name": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG"
+                }
+              ]
+            }
+          ],
+          "message": {
+            "text": "The mint-authority of EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v is SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519). Score 76.5 of 100 (observed). role weight 90.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)."
+          },
+          "partialFingerprints": {
+            "lodemapFinding/v1": "mainnet-beta:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-MINT-001"
+          },
+          "properties": {
+            "authority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+            "basis": "observed",
+            "evidence": [
+              {
+                "account": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "note": "mint account: mint authority field",
+                "rpcMethod": "getAccountInfo",
+                "slot": 480507928
+              },
+              {
+                "account": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+                "note": "token multisig, 2 of 4 signers; signer classes use the curve check only",
+                "rpcMethod": "getAccountInfo",
+                "slot": 480507932
+              }
+            ],
+            "findingId": "LODE-MINT-001",
+            "role": "mint-authority",
+            "scoreBasisPoints": 7650
+          },
+          "ruleId": "LODE-MINT"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "solana:mainnet-beta:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/LODE-FRZ-001",
+                  "kind": "member",
+                  "name": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+                }
+              ]
+            }
+          ],
+          "message": {
+            "text": "The freeze-authority of EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v is SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519). Score 42.5 of 100 (observed). role weight 50.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)."
+          },
+          "partialFingerprints": {
+            "lodemapFinding/v1": "mainnet-beta:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-FRZ-001"
+          },
+          "properties": {
+            "authority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+            "basis": "observed",
+            "evidence": [
+              {
+                "account": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "note": "mint account: freeze authority field",
+                "rpcMethod": "getAccountInfo",
+                "slot": 480507928
+              },
+              {
+                "account": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+                "note": "token multisig, 2 of 4 signers; signer classes use the curve check only",
+                "rpcMethod": "getAccountInfo",
+                "slot": 480507934
+              }
+            ],
+            "findingId": "LODE-FRZ-001",
+            "role": "freeze-authority",
+            "scoreBasisPoints": 4250
+          },
+          "ruleId": "LODE-FRZ"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/Subaskar-S/lodemap",
+          "name": "lodemap",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Can freeze token accounts."
+              },
+              "help": {
+                "text": "Can freeze token accounts. A key that holds this role is an Ed25519 key unless it is a multisig or PDA. Review how it is protected and plan its migration. Method: docs/methodology.md."
+              },
+              "id": "LODE-FRZ",
+              "name": "freeze-authority",
+              "properties": {
+                "tags": [
+                  "solana",
+                  "post-quantum",
+                  "authority"
+                ]
+              },
+              "shortDescription": {
+                "text": "Authority with role freeze-authority"
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Can mint new tokens."
+              },
+              "help": {
+                "text": "Can mint new tokens. A key that holds this role is an Ed25519 key unless it is a multisig or PDA. Review how it is protected and plan its migration. Method: docs/methodology.md."
+              },
+              "id": "LODE-MINT",
+              "name": "mint-authority",
+              "properties": {
+                "tags": [
+                  "solana",
+                  "post-quantum",
+                  "authority"
+                ]
+              },
+              "shortDescription": {
+                "text": "Authority with role mint-authority"
+              }
+            }
+          ],
+          "version": "0.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,101 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+# Lodemap report for `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF`
+
+- Target kind: system-wallet
+- Cluster: mainnet-beta
+- Slot: 481303483
+- Tool version: 0.0.0
+- Formula version: v0.1
+- Schema version: 0.1.0
+
+## Findings
+
+| ID | Role | Authority | Control | Score | Basis |
+|---|---|---|---|---|---|
+| LODE-WLT-001 | wallet-key | `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF` | PDA (off-curve), controlling program not identified | 32.0 of 100 | observed |
+
+### LODE-WLT-001
+
+- Controls the SOL and token accounts of a wallet.
+- Score: 32.0 of 100 (observed)
+- Factors: role weight 80.0%, control factor 40.0%, value factor 100.0% (from a balance that was read)
+- Value: 12250575152900 lamports (USD value unavailable: prices are not read)
+- Value: token JvouX2KHLX8rLHBmmxDUiUqiJDEBaUK5zia1BAGJquM: 95162890252098 raw units (decimals not read)
+- Value: token MeTwNz4RedLKs4cZHuRqXR8mW7xxCsLD8rKwHkNpump: 7277249399000 raw units (decimals not read)
+- Value: token bzSoL4Ehh4AsaPdVD2ndkeHy9nmKnP8YRwVt3TfaJQq: 92926779523 raw units (decimals not read)
+- Value: token ezSoL6fY1PVdJcJsUpe5CM3xkfmy3zoVCABybm5WtiC: 745329645225 raw units (decimals not read)
+- Value: token ezjtoE6PYVnWkbJJYEsGHgR3rXgBydi9eeB1YHP8cVg: 2245406654445 raw units (decimals not read)
+- Value: token jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL: 210151536118962096 raw units (decimals not read)
+- Value: token kyJtowDDACsJDm2jr3VZdpCA6pZcKAaNftQwrJ8KBQP: 3145859598034 raw units (decimals not read)
+- Value: token kyKYFGGhy5YAg6Yotedj7ZtByUBepsraT4BFkF3Uxmk: 11863296896415 raw units (decimals not read)
+- Value: token kySo1nETpsZE2NWe5vj2C64mPSciH1SppmHb4XieQ7B: 235318490151 raw units (decimals not read)
+- Value: token motaFbDoUzAXP4K8Murs2pTkcPk7QmA6fRXnVBEHW7W: 420000000 raw units (decimals not read)
+- Value: token n54ZwXEcLnc3o7zK48nhrLV4KTU5wWD4iq7Gvdt5tik: 50000000000 raw units (decimals not read)
+- Value: token pnZRWY7XsUqAfBV7C7AQhuzj7at2xTBnm2Xpr5eDNdh: 5000000000 raw units (decimals not read)
+- Value: token sSdFNXz1bDx2pm7bip8CobgTcPcAuz3aXF6FbQD2CTF: 6104000 raw units (decimals not read)
+- Value: token 23TxmivN3E3GaUFG1wSyfnE8bqU8jfrZLLTrFZweam9v: 1000000000000 raw units (decimals not read)
+- Value: token 2DawS2kKqL18GMuNt58oj8HMvZ6P9XDDDs6j3Yof7xGv: 86000101 raw units (decimals not read)
+- Value: token 2UhdKHeQjNAijWJmxudAac8BNSJfWgDHXopbp1KvdSNX: 1 raw units (decimals not read)
+- Value: token 2gEVZRM4Uobtv381Uk5fZ8y1qLqqLVrWndr9e7XF1b1T: 4200000000 raw units (decimals not read)
+- Value: token 3qt8ZA5t3nBmi1BPcRJneQgHtCsrDmNxWcTHJvRkk42g: 10000000000000 raw units (decimals not read)
+- Value: token 4Wn4SjanYC9mJ5uqnjbjXsoWRWjgtFo6CUzDEme78dPD: 1314000000000 raw units (decimals not read)
+- Value: token 5YPJGYBu8ZSrQhKjLRxpz7Niwu5cfwZatXqsBu2ZM26T: 94000106 raw units (decimals not read)
+- Value: token 5g34UvBMNthptBXGhyaP5K8t58JG9o3BwJQADptfbonk: 8555000000 raw units (decimals not read)
+- Value: token 5hrT5zyNe9NDG3C1AvuxT3oAfhKNM6uSNQ3fRsxXpump: 1181127663 raw units (decimals not read)
+- Value: token 5rN9m6TkyPkzMGVpdmbRVYct1RKa7VssV1AwsHVPFaxJ: 1005 raw units (decimals not read)
+- Value: token 674fYBELAKFVbFGcjq7XVzyg8Lfbz43mSQbSye5woKux: 10000000 raw units (decimals not read)
+- Value: token 6tpAZGYGarFMZSBEp1JPRKAzA461PSDptwioQES7inQU: 1000000000000000 raw units (decimals not read)
+- Value: token 797W2Rtxn8nLJmJ6ucQC8M7BnqV6KnNrYQztKFa6ycUa: 42000000000 raw units (decimals not read)
+- Value: token 7JPMsaBhdVyDzhXp6sbpTk5bTiDKWXrYUjJrT5UzG3Ww: 649102390129000 raw units (decimals not read)
+- Value: token 7SjostN5HL5Q3pV3UmvfAgQzcPx1HzHBXLc3Lgkq4HsJ: 339466 raw units (decimals not read)
+- Value: token 7YQ522BZBA4gvdNmrQK9ZrkRr3wR1E9SHr4kCpAcaxqK: 1000000000 raw units (decimals not read)
+- Value: token 7qhJsFDPfx4v6eoo3461Um3oL4J8AE2hoB95aqMb7oxE: 12115966182 raw units (decimals not read)
+- Value: token 8SE6EiwLZ9BE6WUDSUdJ9qaYEEMrizkCoQVDi2u3EphA: 100000000 raw units (decimals not read)
+- Value: token 8VvdFnWyNEeWxhyVDLnQiSDBh5ptKxkarnZ3K8cugXjY: 133016523 raw units (decimals not read)
+- Value: token 8XzBYvmZB1EDNnUANAgPA8GHeHRf4qg76qdXT26jKdQx: 100000000000 raw units (decimals not read)
+- Value: token 8vM6eGMRrRdf8dJJonqnhbxgaeT4nqaMbF1qQUw2mjix: 70000000000 raw units (decimals not read)
+- Value: token 993dVFL2uXWYeoXuEBFXR4BijeXdTv4s6BzsCjJZuwqk: 4044581 raw units (decimals not read)
+- Value: token ASXPJSVBMBBmCMWkrssiaPNeCQst6mDDrnD4QF2xUaSX: 1900000000 raw units (decimals not read)
+- Value: token ArqHq38BiEuAfzduX6cSGZBUp3HDJtqmbwtQWKKDg9GF: 40022039012000 raw units (decimals not read)
+- Value: token BUhS5coXEt9hcxN3JSpGYUWSKbNo96RsKu52LcMo12rf: 2500000000 raw units (decimals not read)
+- Value: token CMQdDXbMq63Jv58dfzT27yhB1PZ27Z3yBmuDxVHSZ5tG: 224410069536 raw units (decimals not read)
+- Value: token CkXLPfDG3cDawtUvnztq99HdGoQWhJceBZxqKYL2TUrg: 2115547307389 raw units (decimals not read)
+- Value: token CtJcH6BeUPKEfBNaUoPjmEc88E4aLuEJZU4NkuSdnpZo: 3883071104 raw units (decimals not read)
+- Value: token DczqDmSZXFdURYMm6xBUwuFYeyrxzQnjqakyeouaZFVD: 13200000000000 raw units (decimals not read)
+- Value: token EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: 4000000 raw units (decimals not read)
+- Value: token EYwNqD3BrrmHYFC5xfEsELZmKapsQbjv3xHsNdg4pump: 100000000 raw units (decimals not read)
+- Value: token FRJtoBLuU72X3qgkVeBU1wXtmgQpWQmWptYsAdyyu3qT: 9408916286151 raw units (decimals not read)
+- Value: token GCq4JJwjEGbEzSBTT3YBdgHwi8hmZoEb5bRn5PbM2FUX: 100000000000000 raw units (decimals not read)
+- Value: token Gai7DvdBKfHX4Fy4qp1hi8zk9j91WWFNeqSxR6VLntyX: 1000000000 raw units (decimals not read)
+- Value: token GhRumxWvKcBjZaESnYP7MwMQvFVwU4aDMYqwu9uoyn1p: 1 raw units (decimals not read)
+- Value: token H19piF4SdPLe6gRBeQDaap8dYCQXqB3aPaK9YMGtpump: 1000000000000 raw units (decimals not read)
+- Value: token H2tKtUJBJJcfxYeRH7qMVbcCyYuykMYnxo289FHTpump: 5000000000000 raw units (decimals not read)
+- Value: token HPHau8yipXRgJShyhFxBpeaAfCc5rzkb3KduuRErzZPh: 11330000 raw units (decimals not read)
+- Value: token HzfjoMkBSEMhm1tNkzJ7xB6Tou1R8addATSJnqE6yNv5: 101000000 raw units (decimals not read)
+- Value: token J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn: 95176123886940 raw units (decimals not read)
+- Value: token JAygp3yffDSfn1XLJBqpjZ6x7CJrCS6PvjJv3mXa1SDM: 194340000 raw units (decimals not read)
+- Evidence:
+  - `getAccountInfo` on `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF` at slot 481303483: system-owned account with no data; address is off the Ed25519 curve
+  - `getTokenAccountsByOwner` on `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF` at slot 481303499: 58 accounts of program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+  - `getTokenAccountsByOwner` on `5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF` at slot 481303516: 1 accounts of program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+
+## Migration plan
+
+1. **LODE-WLT-001**: Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.
+   - Why: Finding LODE-WLT-001 scored 32.0 of 100 (wallet key). Evidence: getAccountInfo on 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF at slot 481303483. Source for registry wording: Anza, "Solana's post-quantum path in the AI era", 3 December 2026.
+
+## Limitations
+
+- 59 token accounts were read; accounts with a zero balance are omitted.
+- Token decimals were not read; token amounts are raw units.
+- USD value is unavailable: no price source is used.
+- Authority classification uses the account owner, the account layout and the Ed25519 curve check only.
+- No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.
+- Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.
+- Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.
+- Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.
+- Token decimals were not read, so token amounts are raw units.
+- The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.

@@ -40,3 +40,7 @@ The wallet and the multisig are real third-party accounts. Their addresses are p
 
 ## `kat/`
 `acvp-keygen.json`: known-answer vectors for key generation, copied unmodified from the NIST ACVP-Server repository (`gen-val/json-files`, commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`). Contains 25 ML-DSA-44 vectors (seed to public key) and 10 SLH-DSA-SHA2-128s vectors (seeds to public key). Falcon-512 has no vectors here: FN-DSA is a draft and no final vectors exist. Ed25519 uses RFC 8032 test vector 1, written in the test source.
+## `schemas/`
+| File | Source | Why it matters |
+|---|---|---|
+| `sarif-schema-2.1.0.json` | OASIS SARIF 2.1.0 JSON schema, downloaded from `https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json` on 14 Dec 2026, not edited | Tests validate every SARIF report against it |

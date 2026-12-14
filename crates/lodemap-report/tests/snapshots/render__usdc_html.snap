@@ -1,0 +1,71 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodemap report for EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</title>
+<style>:root{color-scheme:light dark;--fg:#16181d;--bg:#ffffff;--muted:#4a5060;--line:#c9ced8;--accent:#0b5cad}@media (prefers-color-scheme:dark){:root{--fg:#eef0f4;--bg:#14161b;--muted:#b4bac7;--line:#394050;--accent:#7db7f5}}body{font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:1.5rem}h1,h2,h3{line-height:1.25}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}caption{text-align:left;font-weight:600;padding:.4rem 0}code{font:0.9em ui-monospace,monospace;word-break:break-all}.muted{color:var(--muted)}a{color:var(--accent)}</style>
+</head>
+<body>
+<main>
+<section aria-labelledby="report-0">
+<h1 id="report-0">Lodemap report for <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code></h1>
+<ul>
+<li>Target kind: token-mint</li>
+<li>Cluster: mainnet-beta</li>
+<li>Slot: 480507928</li>
+<li>Tool version: 0.0.0</li>
+<li>Formula version: v0.1</li>
+<li>Schema version: 0.1.0</li>
+</ul>
+<h2>Findings</h2>
+<table>
+<caption>Authorities, highest score first</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Role</th><th scope="col">Authority</th><th scope="col">Control</th><th scope="col">Score</th><th scope="col">Basis</th></tr></thead>
+<tbody>
+<tr><th scope="row">LODE-MINT-001</th><td>mint-authority</td><td><code>BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG</code></td><td>SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519)</td><td>76.5 of 100</td><td>observed</td></tr>
+<tr><th scope="row">LODE-FRZ-001</th><td>freeze-authority</td><td><code>7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar</code></td><td>SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519)</td><td>42.5 of 100</td><td>observed</td></tr>
+</tbody>
+</table>
+<h3>LODE-MINT-001</h3>
+<ul>
+<li>Can mint new tokens.</li>
+<li>Score: 76.5 of 100 (observed)</li>
+<li>Factors: role weight 90.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)</li>
+<li>Evidence:<ul>
+<li><code>getAccountInfo</code> on <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code> at slot 480507928: mint account: mint authority field</li>
+<li><code>getAccountInfo</code> on <code>BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG</code> at slot 480507932: token multisig, 2 of 4 signers; signer classes use the curve check only</li>
+</ul></li>
+</ul>
+<h3>LODE-FRZ-001</h3>
+<ul>
+<li>Can freeze token accounts.</li>
+<li>Score: 42.5 of 100 (observed)</li>
+<li>Factors: role weight 50.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)</li>
+<li>Evidence:<ul>
+<li><code>getAccountInfo</code> on <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code> at slot 480507928: mint account: freeze authority field</li>
+<li><code>getAccountInfo</code> on <code>7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar</code> at slot 480507934: token multisig, 2 of 4 signers; signer classes use the curve check only</li>
+</ul></li>
+</ul>
+<h2>Migration plan</h2>
+<ol>
+<li><strong>LODE-MINT-001</strong>: Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.<br><span class="muted">Why: Finding LODE-MINT-001 scored 76.5 of 100 (mint authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, &quot;Solana&#39;s post-quantum path in the AI era&quot;, 3 December 2026.</span></li>
+<li><strong>LODE-FRZ-001</strong>: Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.<br><span class="muted">Why: Finding LODE-FRZ-001 scored 42.5 of 100 (freeze authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, &quot;Solana&#39;s post-quantum path in the AI era&quot;, 3 December 2026.</span></li>
+</ol>
+<h2>Limitations</h2>
+<ul>
+<li>Authority classification uses the account owner, the account layout and the Ed25519 curve check only.</li>
+<li>No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.</li>
+<li>Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.</li>
+<li>Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.</li>
+<li>A multisig of Ed25519 keys is still Ed25519. The multisig reduction reflects the risk of several keys being compromised together, not quantum immunity. Signer accounts were classified by the curve check only; their accounts were not read.</li>
+<li>The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
