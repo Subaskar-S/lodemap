@@ -38,16 +38,16 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** fit table is correct for at least three templates, verified by tests.
 
 ## Phase 3: RPC and scanners
-- [ ] 3.1 `RpcClient` trait, `HttpRpc` with retry, backoff and rate limit.
-- [ ] 3.2 `FixtureRpc` and `fixtures record` command.
-- [ ] 3.3 Target resolver (R1).
-- [ ] 3.4 ProgramScanner (upgrade authority, immutable).
-- [ ] 3.5 MintScanner (Token and Token-2022 authorities).
-- [ ] 3.6 StakeScanner.
-- [ ] 3.7 WalletScanner (SOL and token balances).
-- [ ] 3.8 MultisigScanner for the first chosen layout.
-- [ ] 3.9 Decoder fuzz targets.
-- [ ] 3.10 Evidence attached to every finding.
+- [x] 3.1 `RpcClient` trait, `HttpRpc` with retry, backoff and rate limit.
+- [x] 3.2 `FixtureRpc` and `fixtures record` command.
+- [x] 3.3 Target resolver (R1).
+- [x] 3.4 ProgramScanner (upgrade authority, immutable).
+- [x] 3.5 MintScanner (Token and Token-2022 authorities).
+- [x] 3.6 StakeScanner.
+- [x] 3.7 WalletScanner (SOL and token balances).
+- [x] 3.8 MultisigScanner for the first chosen layout.
+- [x] 3.9 Decoder fuzz targets.
+- [x] 3.10 Evidence attached to every finding.
 - **Exit:** scanners pass fixture tests for real accounts. Unknown or malformed accounts produce clear errors.
 
 ## Phase 4: Scoring and plan

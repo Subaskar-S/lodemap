@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 2 complete (transaction-fit analyzer); Phase 3 next
+## Current phase: 3 complete (RPC and scanners); Phase 4 next
 
 Done:
 - Specification and engineering standards.
@@ -27,11 +27,19 @@ Open:
 - Known-answer tests (NIST ACVP keygen, RFC 8032) and an `ml-dsa` against `libcrux-ml-dsa` cross-check.
 - Criterion benches and `lodemap pq sizes` / `lodemap pq bench`.
 - `lodemap-core::model`: domain types, integer-only scores, JSON Schema committed and drift-tested, TypeScript types generated.
-- Still open from Phase 0: fixtures for a stake account, a token wallet and a Squads multisig (needed in Phase 3); OpenAPI in Phase 8.
+- Still open from Phase 0: OpenAPI in Phase 8.
 
 ## Phase 2 (done)
 - `lodemap pq fit`: legacy, v0 and v1 sizes for a template, then with each PQ scheme under models A, B and C (ADR 0004). Method in `docs/pq-fit.md`.
 - Legacy and v0 sizes match SDK serialization on eleven templates. v1 follows SIMD-0385 and v1 constraints (12 signatures, 64 addresses, 64 instructions) are reported.
 
+## Phase 3 (done)
+- `lodemap-core::rpc`: `RpcClient` trait, HTTP transport (timeout, retry with backoff and jitter, rate limit, response size limit, https only), fixture transport and a recording transport.
+- `lodemap fixtures record`: scan a live address and save the RPC responses. Checked once against mainnet.
+- Scanners for upgradeable programs, Token and Token-2022 mints, stake accounts, SPL multisigs and wallets, with evidence on every authority. See `docs/scanners.md`.
+- Decoders checked by truncation tests, property tests and a `cargo fuzz` smoke run.
+- New fixtures in `fixtures/mainnet/2026-12-13/`.
+- Changes of direction: `AuthorityRole` gained `wallet-key` and `multisig-signer`; token `decimals` is optional because it is not read yet; the report schema and TypeScript types were regenerated.
+
 ## Next
-Phase 3: RPC client, fixtures recorder and scanners. The missing fixtures (stake account, token wallet, Squads multisig) are recorded in `fixtures/mainnet/2026-12-13/`.
+Phase 4: scoring formula `v0.1`, `docs/methodology.md`, migration planner and limitations generator.

@@ -3,6 +3,8 @@
 // The CLI is the only crate allowed to write to standard output.
 #![allow(clippy::print_stdout)]
 
+mod fixtures;
+
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use lodemap_pq::{
@@ -23,6 +25,27 @@ enum Command {
     /// Post-quantum signature tools.
     #[command(subcommand)]
     Pq(Pq),
+    /// Record real RPC responses as test fixtures.
+    #[command(subcommand)]
+    Fixtures(Fixtures),
+}
+
+#[derive(Debug, Subcommand)]
+enum Fixtures {
+    /// Scan an address on a live cluster and save the RPC responses it needed.
+    Record {
+        /// Address to scan.
+        address: String,
+        /// Directory to write fixtures into. Existing files are never overwritten.
+        #[arg(long)]
+        out: PathBuf,
+        /// Cluster to read from.
+        #[arg(long, value_enum, default_value = "mainnet-beta")]
+        cluster: fixtures::ClusterArg,
+        /// RPC endpoint URL. May contain an API key, so prefer the environment variable.
+        #[arg(long, env = "LODEMAP_RPC_URL", hide_env_values = true)]
+        rpc: Option<String>,
+    },
 }
 
 #[derive(Debug, Subcommand)]
@@ -51,6 +74,9 @@ enum Pq {
 
 fn main() -> Result<()> {
     match Cli::parse().command {
+        Command::Fixtures(Fixtures::Record { address, out, cluster, rpc }) => {
+            fixtures::record(&address, &out, cluster, rpc.as_deref())
+        }
         Command::Pq(Pq::Sizes) => sizes(),
         Command::Pq(Pq::Bench { iterations }) => run_bench(iterations),
         Command::Pq(Pq::Fit { template, example, json }) => run_fit(template, example, json),

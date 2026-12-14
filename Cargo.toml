@@ -12,6 +12,7 @@ publish = false
 
 [workspace.dependencies]
 # Internal crates
+lodemap-core = { path = "crates/lodemap-core", version = "0.0.0" }
 lodemap-pq = { path = "crates/lodemap-pq", version = "0.0.0" }
 
 [workspace.lints.rust]
