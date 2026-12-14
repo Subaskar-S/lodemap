@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 4 complete (scoring and plan); Phase 5 next
+## Current phase: 5 complete (reports and CLI); Phase 6 next
 
 Done:
 - Specification and engineering standards.
@@ -48,5 +48,10 @@ Open:
 - `lodemap-core::limitations`: scanner limitations plus gaps that apply to the findings present.
 - Property tests: score bounded, monotonic in value, deterministic, never above any single factor.
 - Change of direction: `Finding` gained `factors` (schema and TypeScript types regenerated; schema version unchanged because nothing is released).
+## Phase 5 (done)
+- `lodemap-report`: JSON, Markdown, HTML (static, no JavaScript, escaped) and SARIF 2.1.0. SARIF output is validated against the official schema in tests. Snapshot tests with `insta`.
+- `lodemap scan`: one address or `--list` with bounded concurrency, `--format`, `--out`, `--fail-on`, exit codes 0, 1, 2. A live scan of the Jupiter program matched the recorded fixture result. See `docs/cli.md`.
+- `--fixtures` replays recorded responses offline; reports say so in their limitations.
+- Open: CycloneDX CBOM export (ADR 0005) has no task in Phase 5 yet. Whether GitHub code scanning needs a SARIF physical location is `[VERIFY]` until Phase 7.
 ## Next
-Phase 5: JSON, Markdown, HTML and SARIF reports, and `lodemap scan`.
+Phase 6: signature-dependency scanner (Ed25519 precompile in sampled transactions, labelled observed; program binary check, labelled heuristic).

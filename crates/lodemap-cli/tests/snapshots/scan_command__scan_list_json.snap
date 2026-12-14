@@ -1,0 +1,210 @@
+---
+source: crates/lodemap-cli/tests/scan_command.rs
+expression: stdout(&out)
+---
+[
+  {
+    "schema_version": "0.1.0",
+    "tool_version": "0.0.0",
+    "formula_version": "v0.1",
+    "target": {
+      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "kind": "upgradeable-program",
+      "cluster": "mainnet-beta"
+    },
+    "slot": 480507921,
+    "findings": [
+      {
+        "id": "LODE-UPG-001",
+        "authority": {
+          "role": "upgrade-authority",
+          "key": "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ",
+          "control": {
+            "class": "pda",
+            "unresolved": true
+          },
+          "evidence": [
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT",
+              "slot": 480507924,
+              "note": "ProgramData header: upgrade authority field"
+            },
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ",
+              "slot": 481307170,
+              "note": "system-owned account with no data; address is off the Ed25519 curve"
+            }
+          ]
+        },
+        "value": null,
+        "basis": "observed",
+        "score": 4000,
+        "factors": {
+          "role_weight": 10000,
+          "control_factor": 4000,
+          "value_factor": 10000,
+          "value_input": "not-applicable"
+        }
+      }
+    ],
+    "plan": [
+      {
+        "order": 1,
+        "finding_id": "LODE-UPG-001",
+        "action": "Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.",
+        "rationale": "Finding LODE-UPG-001 scored 40.0 of 100 (upgrade authority). Evidence: getAccountInfo on 4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT at slot 480507924. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+      }
+    ],
+    "limitations": [
+      "Offline replay: this report was built from recorded RPC responses (2026-12-12, 2026-12-13), not from a live cluster.",
+      "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+      "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+      "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+      "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+      "Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.",
+      "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+    ]
+  },
+  {
+    "schema_version": "0.1.0",
+    "tool_version": "0.0.0",
+    "formula_version": "v0.1",
+    "target": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "kind": "token-mint",
+      "cluster": "mainnet-beta"
+    },
+    "slot": 480507928,
+    "findings": [
+      {
+        "id": "LODE-MINT-001",
+        "authority": {
+          "role": "mint-authority",
+          "key": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "control": {
+            "class": "spl-multisig",
+            "threshold": 2,
+            "members": [
+              {
+                "key": "42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb",
+                "class": "direct-key"
+              },
+              {
+                "key": "BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy",
+                "class": "direct-key"
+              },
+              {
+                "key": "Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd",
+                "class": "direct-key"
+              },
+              {
+                "key": "HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v",
+                "class": "direct-key"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "slot": 480507928,
+              "note": "mint account: mint authority field"
+            },
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+              "slot": 480507932,
+              "note": "token multisig, 2 of 4 signers; signer classes use the curve check only"
+            }
+          ]
+        },
+        "value": null,
+        "basis": "observed",
+        "score": 7650,
+        "factors": {
+          "role_weight": 9000,
+          "control_factor": 8500,
+          "value_factor": 10000,
+          "value_input": "not-applicable"
+        }
+      },
+      {
+        "id": "LODE-FRZ-001",
+        "authority": {
+          "role": "freeze-authority",
+          "key": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "control": {
+            "class": "spl-multisig",
+            "threshold": 2,
+            "members": [
+              {
+                "key": "Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM",
+                "class": "direct-key"
+              },
+              {
+                "key": "8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5",
+                "class": "direct-key"
+              },
+              {
+                "key": "FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk",
+                "class": "direct-key"
+              },
+              {
+                "key": "5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5",
+                "class": "direct-key"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "slot": 480507928,
+              "note": "mint account: freeze authority field"
+            },
+            {
+              "rpc_method": "getAccountInfo",
+              "account": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+              "slot": 480507934,
+              "note": "token multisig, 2 of 4 signers; signer classes use the curve check only"
+            }
+          ]
+        },
+        "value": null,
+        "basis": "observed",
+        "score": 4250,
+        "factors": {
+          "role_weight": 5000,
+          "control_factor": 8500,
+          "value_factor": 10000,
+          "value_input": "not-applicable"
+        }
+      }
+    ],
+    "plan": [
+      {
+        "order": 1,
+        "finding_id": "LODE-MINT-001",
+        "action": "Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+        "rationale": "Finding LODE-MINT-001 scored 76.5 of 100 (mint authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+      },
+      {
+        "order": 2,
+        "finding_id": "LODE-FRZ-001",
+        "action": "Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+        "rationale": "Finding LODE-FRZ-001 scored 42.5 of 100 (freeze authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+      }
+    ],
+    "limitations": [
+      "Offline replay: this report was built from recorded RPC responses (2026-12-12, 2026-12-13), not from a live cluster.",
+      "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+      "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+      "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+      "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+      "A multisig of Ed25519 keys is still Ed25519. The multisig reduction reflects the risk of several keys being compromised together, not quantum immunity. Signer accounts were classified by the curve check only; their accounts were not read.",
+      "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+    ]
+  }
+]

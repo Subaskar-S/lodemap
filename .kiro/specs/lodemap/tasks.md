@@ -58,12 +58,12 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** same input gives same score. A reviewer can trace every score to its factors.
 
 ## Phase 5: Reporting and CLI
-- [ ] 5.1 JSON report with schema version.
-- [ ] 5.2 Markdown and HTML reports.
-- [ ] 5.3 SARIF 2.1.0 report; validate against the schema.
-- [ ] 5.4 `lodemap scan` with `--fail-on` and exit codes.
-- [ ] 5.5 Batch mode with concurrency.
-- [ ] 5.6 Snapshot tests for CLI output.
+- [x] 5.1 JSON report with schema version.
+- [x] 5.2 Markdown and HTML reports.
+- [x] 5.3 SARIF 2.1.0 report; validate against the schema.
+- [x] 5.4 `lodemap scan` with `--fail-on` and exit codes.
+- [x] 5.5 Batch mode with concurrency.
+- [x] 5.6 Snapshot tests for CLI output.
 - **Exit:** one command produces a full report for a real mainnet program.
 
 ## Phase 6: Signature-dependency scanner

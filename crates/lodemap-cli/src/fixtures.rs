@@ -1,45 +1,13 @@
 //! `lodemap fixtures record`: scan an address live and save the RPC traffic as fixtures.
 
+use crate::cluster::ClusterArg;
 use anyhow::{Context, Result};
-use clap::ValueEnum;
-use lodemap_core::model::{Address, Cluster};
+use lodemap_core::model::Address;
 use lodemap_core::rpc::{HttpConfig, HttpTransport, RecordMeta, RecordingTransport, Rpc};
 use lodemap_core::scan::scan;
 use std::path::Path;
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
-
-/// Clusters with a built-in public endpoint.
-#[derive(Debug, Clone, Copy, ValueEnum)]
-pub enum ClusterArg {
-    /// Solana mainnet-beta.
-    MainnetBeta,
-    /// Solana devnet.
-    Devnet,
-}
-
-impl ClusterArg {
-    const fn cluster(self) -> Cluster {
-        match self {
-            Self::MainnetBeta => Cluster::MainnetBeta,
-            Self::Devnet => Cluster::Devnet,
-        }
-    }
-
-    const fn public_url(self) -> &'static str {
-        match self {
-            Self::MainnetBeta => "https://api.mainnet-beta.solana.com",
-            Self::Devnet => "https://api.devnet.solana.com",
-        }
-    }
-
-    const fn public_host(self) -> &'static str {
-        match self {
-            Self::MainnetBeta => "api.mainnet-beta.solana.com",
-            Self::Devnet => "api.devnet.solana.com",
-        }
-    }
-}
 
 /// Scans `address` over HTTP, writes every RPC exchange to `out`, and prints a summary.
 ///
