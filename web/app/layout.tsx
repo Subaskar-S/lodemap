@@ -1,17 +1,57 @@
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { connection } from 'next/server';
+import Script from 'next/script';
+import { SiteHeader } from '@/components/domain/SiteHeader';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-
 import './globals.css';
 
+const grotesk = Schibsted_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-grotesk',
+  display: 'swap',
+});
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'Lodemap',
-  description: 'Open, verifiable post-quantum key inventory for Solana.',
+  title: { default: 'Lodemap', template: '%s | Lodemap' },
+  description:
+    'Open, verifiable post-quantum key inventory for Solana. Read-only. Every number links to evidence.',
 };
 
-export default function RootLayout({ children }: { readonly children: ReactNode }) {
+export default async function RootLayout({ children }: { readonly children: ReactNode }) {
+  // Render per request so Next.js can apply the CSP nonce from proxy.ts to its scripts.
+  await connection();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${grotesk.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="bg-primary text-on-primary fixed top-2 left-2 z-50 -translate-y-20 rounded px-4 py-2 focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        {children}
+        <footer className="border-line text-muted no-print mt-24 border-t py-8 text-sm">
+          <p className="mx-auto max-w-6xl px-6">
+            Lodemap is open source (Apache-2.0), read-only, and never asks for a private key. A
+            score describes how an authority is controlled. It does not claim that any quantum
+            computer can break Ed25519 today.
+          </p>
+        </footer>
+      </body>
     </html>
   );
 }
