@@ -74,7 +74,11 @@ Done (recorded data only, nothing is fetched live):
 - Pages: home with an authority-map preview, five recorded reports (`/scan/[id]`), PQ lab (`/lab`), method, about.
 - Report page: summary with distinct Ed25519 key count, findings table with filters and sort, evidence drawer with a recomputed score, authority map (keyboard operable, signer dots, text summary), signature dependencies for programs, migration plan, limitations.
 - PQ lab: measured sizes against the standards, byte budget per template and model with a table, release timings with machine and library versions.
-- Tests: 104 Vitest tests including Testing Library component tests.
+- Tests: 137 Vitest tests including Testing Library component tests.
+- Live scan path on the web server (ADR 0009): `/scan/live`, typed errors for unconfigured, not found, rate limited, timeout, unreachable and invalid answers; loading state; cluster choice. Needs the API to run for real.
+- Export menu (JSON download, print, CLI commands for other formats) and finding pages `/scan/[id]/finding/[findingId]` for recorded reports.
+- `web/scripts/dev-live-adapter.mjs` runs the real `lodemap scan` CLI behind the ADR 0009 contract for local use. Checked on 14 Dec 2026 against mainnet-beta: a wallet scan in about 3 s and an upgradeable program scan in about 30 s, both shown as live data. One scan at a time, so it is not for production.
+- Playwright with axe on a production build: 46 browser tests. The light `--risk-elevated` token was darkened because axe found 4.11:1 on the page background.
 Changes of direction:
 - Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.

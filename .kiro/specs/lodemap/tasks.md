@@ -89,9 +89,9 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [x] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`. Five recorded reports; signature-dependency section for programs.
 - [x] 8.5 `AuthorityMap` with table alternative and keyboard support. Signer dots for multisigs.
 - [x] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page. Data from `lodemap pq lab`, with a committed JSON Schema.
-- [ ] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited).
-- [ ] 8.8 Export, print stylesheet, permalinks. Open: only the base print rule (light tokens, no chrome) exists; no export menu, no finding deep links.
-- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Open: no Playwright, axe or Lighthouse yet; 104 Vitest tests and manual screenshots only.
+- [ ] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited). Web side done against ADR 0009 and tested with a fake API; open: the real API (8.1), `ScanProgress` and partial results (one request today).
+- [ ] 8.8 Export, print stylesheet, permalinks. Done: JSON download, print button, CLI commands for Markdown, HTML and SARIF, finding pages for recorded reports. Open: Markdown and SARIF downloads from the site (need the API), permalinks for live scans (need stored snapshots).
+- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Done: Playwright on a production build with axe (WCAG A and AA, 10 routes, light and dark), no sideways scroll at 360, 768 and 1440 px, clean console. Open: manual screen reader pass, Lighthouse budgets, pixel baselines, e2e in CI.
 - **Exit:** acceptance criteria in `frontend.md` section 9 pass.
 
 ## Phase 8b: Deployment
