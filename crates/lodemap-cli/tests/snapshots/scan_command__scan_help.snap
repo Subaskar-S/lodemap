@@ -41,6 +41,7 @@ Options:
           - md:    Markdown
           - html:  One static HTML file
           - sarif: SARIF 2.1.0
+          - cbom:  Cryptographic bill of materials (CBOM) in CycloneDX 1.6
           
           [default: md]
 

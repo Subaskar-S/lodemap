@@ -1,0 +1,309 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "lodemap:algorithm:ed25519",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "curve": "ed25519",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "Ed25519",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-FRZ-001",
+      "name": "LODE-FRZ-001",
+      "properties": [
+        {
+          "name": "lodemap:role",
+          "value": "freeze-authority"
+        },
+        {
+          "name": "lodemap:class",
+          "value": "spl-multisig"
+        },
+        {
+          "name": "lodemap:authority",
+          "value": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+        },
+        {
+          "name": "lodemap:control",
+          "value": "SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519)"
+        },
+        {
+          "name": "lodemap:basis",
+          "value": "observed"
+        },
+        {
+          "name": "lodemap:score",
+          "value": "42.5"
+        },
+        {
+          "name": "lodemap:score-basis-points",
+          "value": "4250"
+        },
+        {
+          "name": "lodemap:factors",
+          "value": "role weight 50.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)"
+        },
+        {
+          "name": "lodemap:formula-version",
+          "value": "v0.1"
+        },
+        {
+          "name": "lodemap:threshold",
+          "value": "2 of 4"
+        },
+        {
+          "name": "lodemap:evidence",
+          "value": "getAccountInfo account=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v slot=480507928: mint account: freeze authority field"
+        },
+        {
+          "name": "lodemap:evidence",
+          "value": "getAccountInfo account=7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar slot=480507934: token multisig, 2 of 4 signers; signer classes use the curve check only"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-MINT-001",
+      "name": "LODE-MINT-001",
+      "properties": [
+        {
+          "name": "lodemap:role",
+          "value": "mint-authority"
+        },
+        {
+          "name": "lodemap:class",
+          "value": "spl-multisig"
+        },
+        {
+          "name": "lodemap:authority",
+          "value": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG"
+        },
+        {
+          "name": "lodemap:control",
+          "value": "SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519)"
+        },
+        {
+          "name": "lodemap:basis",
+          "value": "observed"
+        },
+        {
+          "name": "lodemap:score",
+          "value": "76.5"
+        },
+        {
+          "name": "lodemap:score-basis-points",
+          "value": "7650"
+        },
+        {
+          "name": "lodemap:factors",
+          "value": "role weight 90.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)"
+        },
+        {
+          "name": "lodemap:formula-version",
+          "value": "v0.1"
+        },
+        {
+          "name": "lodemap:threshold",
+          "value": "2 of 4"
+        },
+        {
+          "name": "lodemap:evidence",
+          "value": "getAccountInfo account=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v slot=480507928: mint account: mint authority field"
+        },
+        {
+          "name": "lodemap:evidence",
+          "value": "getAccountInfo account=BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG slot=480507932: token multisig, 2 of 4 signers; signer classes use the curve check only"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "lodemap:key:42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:key:HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "lodemap:algorithm:ed25519",
+          "size": 256,
+          "state": "active",
+          "type": "public-key"
+        }
+      },
+      "name": "HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v",
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "lodemap:target:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "properties": [
+        {
+          "name": "lodemap:target-kind",
+          "value": "token-mint"
+        },
+        {
+          "name": "lodemap:cluster",
+          "value": "mainnet-beta"
+        },
+        {
+          "name": "lodemap:slot",
+          "value": "480507928"
+        },
+        {
+          "name": "lodemap:report-schema-version",
+          "value": "0.1.0"
+        }
+      ],
+      "type": "data"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "lodemap:key:5nbc9tTyc2Kw9rynSfB4mhGMhRtbAE8juucm4TEkzDy5",
+        "lodemap:key:8xZVZQV3yb1kqzwX5Zdte4yuFncWcEn6A1GjjF7oL1M5",
+        "lodemap:key:Af4XfMtaHRR68pfHFoDGVP7nKmywrAuDQWjhHpbbtFjM",
+        "lodemap:key:FAAQopHzHu7WG4QAij7w9QVjAp33dQDfK73AGhKhpbFk"
+      ],
+      "ref": "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-FRZ-001"
+    },
+    {
+      "dependsOn": [
+        "lodemap:key:42XHrxUX5skic589HER817BWiJ5xvhJurrFVKjYCPwnb",
+        "lodemap:key:BwdZnHHaC7Ho7xAAirLqWVLa9m7iWMkUN7PiZknActzy",
+        "lodemap:key:Cf4s35LcAf9YC7wpdXTSxFg3i3GrvSYMavCVVefw3jd",
+        "lodemap:key:HvhFE75zWkXvL7gAyjvatQcNrPA99ttFEz78kAgPF31v"
+      ],
+      "ref": "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-MINT-001"
+    },
+    {
+      "dependsOn": [
+        "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-FRZ-001",
+        "lodemap:finding:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v:LODE-MINT-001"
+      ],
+      "ref": "lodemap:target:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    }
+  ],
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "name": "lodemap",
+          "type": "application",
+          "version": "0.0.0"
+        }
+      ]
+    }
+  },
+  "specVersion": "1.6",
+  "version": 1
+}

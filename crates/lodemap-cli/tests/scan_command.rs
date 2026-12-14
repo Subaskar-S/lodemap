@@ -84,6 +84,14 @@ fn scan_sarif_has_the_sarif_version() {
 }
 
 #[test]
+fn scan_cbom_is_a_cyclonedx_document() {
+    let out = scan(&[USDC, "--format", "cbom"]);
+    assert_eq!(code(&out), 0);
+    let doc: Value = serde_json::from_str(&stdout(&out)).unwrap();
+    assert_eq!(doc["bomFormat"], "CycloneDX");
+    assert_eq!(doc["specVersion"], "1.6");
+}
+#[test]
 fn fail_on_sets_exit_code_one_only_when_a_finding_reaches_the_threshold() {
     // The highest USDC score is 76.5.
     assert_eq!(code(&scan(&[USDC, "--fail-on", "76"])), 1);

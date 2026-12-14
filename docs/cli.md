@@ -3,7 +3,7 @@
 ## Usage
 
 ```text
-lodemap scan <ADDRESS> [--cluster mainnet-beta|devnet] [--rpc URL] [--format json|md|html|sarif]
+lodemap scan <ADDRESS> [--cluster mainnet-beta|devnet] [--rpc URL] [--format json|md|html|sarif|cbom]
                        [--out FILE] [--fail-on 1-100] [--sample 1-100] [--no-signature-scan]
 lodemap scan --list addresses.txt [--concurrency 1-16] [...]
 ```
@@ -36,6 +36,8 @@ lodemap scan --list addresses.txt [--concurrency 1-16] [...]
 - **Markdown**: for pull requests and issues. One section per address.
 - **HTML**: one static file with inline CSS. No JavaScript, no links, no external requests. Text from reports is escaped.
 - **SARIF 2.1.0**: one run for all addresses. Each authority role is a rule (`LODE-UPG`, `LODE-MINT`, ...). Each finding is a result with the finding id, score, basis and evidence in `properties`. Tests validate the output against the official SARIF schema.
+
+- **CBOM** (`--format cbom`): one CycloneDX 1.6 JSON document for all addresses (ADR 0005). Each distinct on-curve Ed25519 key is a `cryptographic-asset` that points to one Ed25519 algorithm asset (quantum security level 0, classical level 128, both from the standards). Each finding is a `data` component with `lodemap:*` properties (role, class, basis, score, factors, evidence) that depends on the key assets it involves. Program-derived addresses, programs and unset authorities are findings only, because they are not Ed25519 keys. No timestamp and no serial number, so the same scan gives the same bytes. The output is validated against the official 1.6 schema in tests. It covers on-chain authorities only and is not an inventory of an organisation.
 
 SARIF result levels follow the score: 70.0 or more is `error`, 40.0 or more is `warning`, above 0 is `note`, and 0 is `none`.
 

@@ -59,7 +59,7 @@ The full list is in `docs/limitations.md`. The threat model is in `docs/threat-m
 
 ## Open items
 
-- CycloneDX CBOM export (mapping in ADR 0005, not implemented).
+- CycloneDX CBOM export is implemented in the CLI (`--format cbom`, ADR 0005). The website does not offer it as a download yet.
 - Following PDAs and Squads multisigs.
 - Web dashboard.
 - Coverage measurement with `cargo llvm-cov` and `markdownlint`.

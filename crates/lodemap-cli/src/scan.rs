@@ -29,6 +29,12 @@ pub enum FormatArg {
     Html,
     /// SARIF 2.1.0.
     Sarif,
+    /// Cryptographic bill of materials (CBOM) in CycloneDX 1.6.
+    #[allow(
+        clippy::doc_markdown,
+        reason = "this text is shown in --help, where backticks would print literally"
+    )]
+    Cbom,
 }
 
 impl FormatArg {
@@ -38,6 +44,7 @@ impl FormatArg {
             Self::Md => Format::Markdown,
             Self::Html => Format::Html,
             Self::Sarif => Format::Sarif,
+            Self::Cbom => Format::Cbom,
         }
     }
 }
