@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 7 in progress (integration and packaging); Phase 8 next
+## Current phase: 8 in progress (web UI on recorded data); Phase 7 waits for the maintainer
 
 Done:
 - Specification and engineering standards.
@@ -67,5 +67,23 @@ Open (need the maintainer):
 - 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
 - 7.6 Demo video.
 - First run of the Action on GitHub, and a check that a stranger can reproduce the demo in under 10 minutes on a clean machine.
+## Phase 8 (in progress)
+Done (recorded data only, nothing is fetched live):
+- `lodemap pq lab` exports sizes, fit tables and optional release timings as one JSON document. Its JSON Schema is generated from the Rust types and committed (`docs/schema/pq-lab.schema.json`). TypeScript types are generated from it. The web app validates data against the schemas.
+- `web/`: design tokens (light and dark, contrast checked), theme toggle, skip link, strict Content-Security-Policy with nonces (ADR 0008).
+- Pages: home with an authority-map preview, five recorded reports (`/scan/[id]`), PQ lab (`/lab`), method, about.
+- Report page: summary with distinct Ed25519 key count, findings table with filters and sort, evidence drawer with a recomputed score, authority map (keyboard operable, signer dots, text summary), signature dependencies for programs, migration plan, limitations.
+- PQ lab: measured sizes against the standards, byte budget per template and model with a table, release timings with machine and library versions.
+- Tests: 104 Vitest tests including Testing Library component tests.
+Changes of direction:
+- Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
+- Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
+- Pages render per request (nonce CSP), so they are not static.
+Open:
+- 8.1 and 8.2: `lodemap-api` (axum), OpenAPI, generated TypeScript client. Live scans from the website depend on them.
+- 8.7: live integration and all states.
+- 8.8: export menu, print polish, permalinks, finding deep links.
+- 8.9: Playwright end-to-end tests, axe, Lighthouse budgets, visual baselines, `eslint-plugin-import` ordering.
+- Decide the risk label for scores from 70: the spec says "critical", the UI says "High".
 ## Next
-Phase 8: report API and web dashboard (read-only), then Phase 8b deployment.
+Phase 8: the report API and live scans (8.1, 8.2, 8.7), then end-to-end, accessibility and performance checks (8.9), then Phase 8b deployment. Phase 7 items that need the maintainer are listed above.

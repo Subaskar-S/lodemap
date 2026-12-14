@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: Phase 7 (scanners, scoring, reports, `lodemap scan`, signature-dependency checks and a GitHub Action). The web dashboard and the CBOM export are not built yet. Nothing here is a security product.
+> Status: phases 0 to 6 are done, phase 7 is partly done, and phase 8 is in progress. A web UI exists for recorded data (report pages, authority map, PQ lab). The hosted API, live scans from the website and the CBOM export are not built yet. Nothing here is a security product.
 
 ## What it will do
 Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, Markdown, HTML and SARIF. A CycloneDX CBOM export is planned.
