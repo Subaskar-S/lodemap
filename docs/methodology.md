@@ -18,7 +18,7 @@ score = role_weight * control_factor * value_factor / 10000^2
 One weight per authority role. The weight says how much damage a compromised key can do in that role, before control and value are considered.
 
 | Role | Weight | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | `upgrade-authority` | 10000 | Replaces program code. Can redirect every user of the program. |
 | `mint-authority` | 9000 | Creates new supply. Can dilute every holder. |
 | `withdrawer` | 8000 | Moves the funds out of a stake account. |
@@ -36,7 +36,7 @@ These weights are judgement calls, not measurements. They are fixed in one table
 How directly one Ed25519 key controls the authority.
 
 | Control | Factor | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | Direct key | 10000 | One key controls it. |
 | SPL multisig | 10000 minus reduction | See below. Still Ed25519. |
 | PDA, controller not identified | 4000 | No private key exists. Control passes to a program and its signers, which this scan did not identify. Never treated as safe (ADR 0003). |
@@ -58,7 +58,7 @@ Roles that do not depend on a balance get a fixed factor of 10000 and `value_inp
 Value-bound roles (`wallet-key`, `withdrawer`, `staker`, `token-owner`) use the SOL balance that was read, in whole SOL:
 
 | Balance | Factor |
-|---|---|
+| --- | --- |
 | under 1 SOL | 2500 |
 | 1 SOL or more | 4000 |
 | 10 SOL or more | 5500 |

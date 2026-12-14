@@ -5,7 +5,7 @@ Every claim the project relies on, with the evidence and date. Checked on 12 Dec
 ## Status of `[VERIFY]` items from the spec
 
 | # | Item | Result | Evidence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Transaction v1 size limit | **4,096 bytes** (legacy and v0 stay at 1,232) | [SIMD-0385](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md) (status: Activated), [SIMD-0296](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0296-larger-transactions.md) (file status: Review, may be stale), [Solana docs](https://solana.com/docs/core/transactions/transaction-structure), [Anza blog](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era) |
 | 2 | How a PQ signature or public key is carried in a transaction | **Not specified.** The v1 wire format carries signatures as `[[u8; 64]]` (Ed25519) and addresses as 32 bytes. Anza says Falcon, XMSS and the smallest ML-DSA signatures "now fit", and its private prototype cluster used Falcon-512 in transactions. No public wire format exists | SIMD-0385 text; Anza blog. Fit analysis therefore uses labelled **modelling assumptions** (see `docs/decisions/0004-pq-fit-model.md`) |
 | 3 | v1 constraints that affect fit | Max 12 signatures, 64 addresses, 64 instructions, 255 accounts per instruction | SIMD-0385 "Transaction Constraints" table |
@@ -22,7 +22,7 @@ Every claim the project relies on, with the evidence and date. Checked on 12 Dec
 ## Facts learned from real mainnet data (slot about 480,507,900)
 
 | Fact | Evidence (fixture in `fixtures/mainnet/2026-12-12/`) |
-|---|---|
+| --- | --- |
 | Jupiter v6 program is upgradeable; its upgrade authority is `CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ` | `jupiter_programdata_header_base64.json` |
 | That authority is owned by the System Program, has no data, and is **off the Ed25519 curve** (a program-derived address). It has no private key. Its security depends on whichever program can sign for it | `jupiter_upgrade_authority_owner.json` plus an `is_on_curve` check in a spike |
 | USDC mint authority and freeze authority are **SPL Token multisig accounts** (355 bytes), threshold 2 of 4 signers, all signers on-curve Ed25519 keys | `usdc_mint_authority_base64.json`, `usdc_freeze_authority_base64.json` |

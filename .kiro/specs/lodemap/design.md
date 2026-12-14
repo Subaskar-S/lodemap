@@ -24,7 +24,7 @@ flowchart LR
 
 > Solo-developer update: start with four crates (`lodemap-core`, `lodemap-pq`, `lodemap-report`, `lodemap-cli`) plus `api/` (serverless Rust functions) and `web/`. `lodemap-core` holds the model, RPC trait, scanners, scoring and plan. Split further only when a crate becomes hard to test. The nine-crate layout below is the long-term shape.
 
-```
+```text
 lodemap/
   Cargo.toml                 # workspace
   crates/
@@ -87,7 +87,7 @@ All types derive `Serialize`/`Deserialize`. The JSON schema is generated from th
 Each scanner implements `trait Scanner { fn applies_to(&Target) -> bool; async fn scan(&Ctx, &Target) -> Vec<Authority> }`.
 
 | Scanner | Reads | Output |
-|---|---|---|
+| --- | --- | --- |
 | ProgramScanner | Program account, ProgramData | Upgrade authority or immutable |
 | MintScanner | Mint account (Token, Token-2022) | Mint, freeze, extension authorities |
 | StakeScanner | Stake account | Staker, withdrawer |
@@ -101,7 +101,7 @@ Scanners never mutate state and never accept keys.
 
 Transparent, linear, versioned. Formula version `v0.1`.
 
-```
+```text
 score_bp = clamp( W_role * F_control * F_value / SCALE , 0, 10_000 )   // integer basis points
 score    = score_bp / 100                                               // display only, one decimal
 ```
@@ -109,12 +109,13 @@ score    = score_bp / 100                                               // displ
 All factors are integers (basis points). No floating point is used, so results are identical on every platform.
 
 | Factor | Definition |
-|---|---|
+| --- | --- |
 | W_role | Weight by authority type. Upgrade authority and mint authority high; freeze and staker medium; token owner scaled by balance. |
 | F_control | `DirectKey` = 1.0. `SplMultisig` = 1.0 minus a documented reduction by threshold and members. `Pda` = below a direct key but above zero and flagged `unresolved` (control passes to a program; see `docs/decisions/0003-authority-classification.md`). Timelock reduces further. `Immutable` = 0 for that role. |
 | F_value | Monotonic, saturating function of value controlled. Raw units are used when no price is available. |
 
 Rules:
+
 - Weights live in one reviewed table, with a rationale for each, in `docs/methodology.md`.
 - A multisig of Ed25519 keys is still Ed25519. The reduction reflects operational risk of simultaneous key compromise, not quantum immunity. The report states this.
 - Scoring is a pure function. Same input gives the same output.
@@ -129,7 +130,7 @@ Independent library crate. Provides:
 4. **Transaction-fit analyzer.** Build a message with the Solana SDK using a user-supplied template, add a signature slot of the chosen scheme size, serialize, and compare to both limits.
 5. **Benchmarks.** Criterion benches for keygen, sign, verify. Output includes hardware info and versions. No numbers appear in docs unless produced by these benches.
 
-```
+```text
 Template: 2 instructions, 6 accounts, 120 data bytes
 Scheme        sig B   pk B   total B   legacy 1232   v1 4096   headroom
 Ed25519          64     32       ...   pass          pass      ...
@@ -160,7 +161,7 @@ v1 size formula from SIMD-0385: 1 (version) + 3 (header) + 4 (config mask) + 32 
 
 ## 10. CLI (`lodemap-cli`)
 
-```
+```text
 lodemap scan <ADDRESS> [--cluster mainnet-beta|devnet] [--rpc URL] [--format json|md|html|sarif] [--out FILE] [--fail-on SCORE]
 lodemap scan --list addresses.txt --concurrency 4
 lodemap pq sizes
@@ -178,7 +179,7 @@ Full plan in `frontend.md`. Next.js and TypeScript, read-only, no wallet adapter
 ## 12. Security and threat model
 
 | Threat | Control |
-|---|---|
+| --- | --- |
 | Secret exposure | No code path accepts private keys. Lint check forbids reading keypair files. |
 | Malicious RPC returns crafted data | Strict decoding, bounds checks, fuzz tests on decoders, report records which RPC was used. |
 | Supply chain | `cargo deny`, `cargo audit`, lockfile committed, minimal dependencies, Dependabot. |
@@ -189,7 +190,7 @@ Full plan in `frontend.md`. Next.js and TypeScript, read-only, no wallet adapter
 ## 13. Testing strategy
 
 | Layer | Approach |
-|---|---|
+| --- | --- |
 | Decoders | Unit tests with real recorded account bytes. Fuzz with `cargo-fuzz`. |
 | Scanners | Fixture-driven integration tests using `FixtureRpc`. |
 | Scoring | Property tests: monotonic in value, deterministic, bounded 0..100. |

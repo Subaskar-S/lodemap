@@ -10,11 +10,13 @@
 ## 2. Design plan (reviewed against the brief)
 
 ### Direction
+
 A measuring instrument, not a crypto landing page. Light-first, because reports are read, printed and shared in security reviews. The signature feature is the **Authority Map**: the scanned target sits at the centre, each authority sits on a ring by criticality, and the size of its marker reflects value controlled. It answers "what matters most" at a glance and doubles as the product's memorable image.
 
 ### Color tokens (named, to be contrast-checked in Phase 0)
+
 | Token | Hex | Role |
-|---|---|---|
+| --- | --- | --- |
 | `fog` | `#EEF2F3` | Page background |
 | `paper` | `#FBFCFC` | Panels and report sheets |
 | `kelp` | `#0E2B30` | Primary text, dark surfaces |
@@ -30,8 +32,9 @@ Contrast verified on 12 Dec 2026 with a WCAG 2.x script (relative luminance): `k
 Risk scale is a single ordered ramp (low to critical) paired with text labels and distinct marker shapes, so it works for colour-blind users and in grayscale print. No gradients as decoration. No Solana-brand gradient imitation.
 
 ### Dark theme (designed separately, not an inversion)
+
 | Token | Hex | Role |
-|---|---|---|
+| --- | --- | --- |
 | `abyss` | `#0A1B1F` | Page background |
 | `deck` | `#11292E` | Panels and report sheets |
 | `mist` | `#E4ECEE` | Primary text |
@@ -44,6 +47,7 @@ Risk scale is a single ordered ramp (low to critical) paired with text labels an
 Dark contrast verified on 12 Dec 2026: `mist` on `abyss` 14.74, on `deck` 12.70; `tide-lit` on `abyss` 7.39, on `deck` 6.36; `flare-lit` on `abyss` 6.95, on `deck` 5.99; `beacon` on `deck` 8.05; `line-strong-dark` on `deck` 3.59, on `abyss` 4.16; `abyss` on `tide-lit` 7.39 and on `beacon` 9.34. `line-dark` (1.44 on `deck`) is decorative only.
 
 Theme behaviour:
+
 - Follows the system setting by default, with a toggle (light, dark, system) saved in local storage.
 - Theme is applied before first paint to avoid a flash.
 - Both themes use the same semantic tokens (`--bg`, `--panel`, `--text`, `--primary`, `--risk-elevated`, `--risk-critical`, `--border`) defined once as CSS variables.
@@ -52,8 +56,9 @@ Theme behaviour:
 - All hex values here are proposals. Verify contrast and adjust in Phase 0.
 
 ### Typography
+
 | Role | Face (self-hosted) | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Interface and headings | Schibsted Grotesk (SIL OFL 1.1, verified in the google/fonts repository 12 Dec 2026) | Humanist grotesque, readable at small sizes, distinct from the usual defaults |
 | Addresses, hashes, byte counts | JetBrains Mono (SIL OFL 1.1, verified the same way) | Tabular figures, clear 0/O and 1/l/I |
 
@@ -62,9 +67,10 @@ Both licences permit self-hosting. Availability through `next/font/google` and T
 Scale (rem): 0.8125, 0.9375, 1, 1.25, 1.563, 2, 2.75. Body line length under 72 characters. Sentence case everywhere. No all-caps labels, no accenting a single headline word, no decorative numbering.
 
 ### Layout concept
+
 Left-aligned, asymmetric two-column workspace on desktop (content left, evidence and detail right), single column on mobile. Generous whitespace, thin `line` rules only where they separate meaning (for example between findings), no card grids of identical boxes.
 
-```
+```text
 Scan page (desktop)
 +--------------------------------------------------------------+
 | Lodemap                     Scan   PQ lab   Method    |
@@ -86,7 +92,7 @@ Scan page (desktop)
 +--------------------------------------------------------------+
 ```
 
-```
+```text
 PQ lab (desktop): Byte budget
 Legacy limit 1,232 B     |-----------|
 Transaction v1 4,096 B   |-----------------------------------|
@@ -98,6 +104,7 @@ SLH-DSA-128s [msg+sig+pk=============================================>] over lim
 ```
 
 ### Principles
+
 1. Show evidence next to every claim. A finding row opens an evidence drawer with RPC method, slot, account and raw value.
 2. One bold element only: the Authority Map. Everything else stays quiet.
 3. Say what is known and what is not: `observed` vs `heuristic` badges, `unavailable` instead of guesses, a limitations panel on every report.
@@ -105,12 +112,13 @@ SLH-DSA-128s [msg+sig+pk=============================================>] over lim
 5. Print and share are first-class: permalink to an immutable report snapshot, print stylesheet, JSON and SARIF download.
 
 ### Review against defaults
+
 Checked the plan against common templated outputs: not cream-and-terracotta, not near-black with acid accent, not broadsheet hairlines, not identical rounded cards, no tracked all-caps eyebrows. Change made after review: removed a dark hero with glow effect that was in the first sketch because it signals "crypto landing page" and weakens the audit-tool tone. Dark mode is supported as a full theme (see above), but the identity stays instrument-like in both themes.
 
 ## 3. Information architecture
 
 | Route | Purpose |
-|---|---|
+| --- | --- |
 | `/` | Scan input, one live example result, short statement of what the tool does and does not do |
 | `/scan/[id]` | Immutable report snapshot: summary, Authority Map, findings, plan, limitations |
 | `/scan/[id]/finding/[findingId]` | Deep link to a finding with evidence |
@@ -122,7 +130,7 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 ## 4. Key components
 
 | Component | Notes |
-|---|---|
+| --- | --- |
 | `AddressInput` | Validates base58 and 32-byte length as you type, paste-friendly, clear error text |
 | `ClusterBadge`, `DataModeBadge` | Always shows cluster and live vs recorded data |
 | `ScanProgress` | Per-scanner status (queued, running, done, failed) |
@@ -139,7 +147,7 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 ## 5. States
 
 | State | Behaviour |
-|---|---|
+| --- | --- |
 | Empty | Input focused, one example address that loads a recorded report |
 | Loading | Skeleton for summary, per-scanner progress, cancel button |
 | Partial | Show completed scanners, mark failed ones with reason and retry |
@@ -149,6 +157,7 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 | Rate limited | Explain, show retry time |
 
 ## 6. Copy rules
+
 - Say what happens: "Scan address", "Download SARIF", "Copy address".
 - Errors never apologise and are never vague.
 - Use the same words as the engine: authority, finding, evidence, scheme.
@@ -156,12 +165,14 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 - Registry copy is cautious: "Anza describes a PQ Key Registry planned for 31 March 2027. Its specification is not final."
 
 ## 7. Accessibility, performance, and quality targets
+
 - WCAG 2.2 AA. Keyboard, screen reader, zoom, reduced motion verified with axe and manual checks.
 - Responsive from 360 px to wide desktop; mobile gets list view first, map second.
 - Performance budgets and test tooling as in `.kiro/steering/frontend-standards.md`.
 - Motion: one short, purposeful animation when the Authority Map first draws after a scan. Everything else is state-change feedback only.
 
 ## 8. Build order
+
 1. Tokens, type scale, base layout, `AddressInput`, `ClusterBadge`.
 2. Static report page rendered from a recorded JSON fixture.
 3. `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`.
@@ -173,6 +184,7 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 9. Demo mode polish for the video.
 
 ## 9. Acceptance criteria
+
 - A new visitor can scan the example address and explain the top risk within 30 seconds.
 - Every number on screen links to evidence or a measured source.
 - Axe reports no serious or critical issues on all routes. Lighthouse budgets met.

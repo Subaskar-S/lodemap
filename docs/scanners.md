@@ -7,7 +7,7 @@
 The resolver reads the account once (`getAccountInfo`, base64, finalized) and decides the kind from the owner program and the data layout. Anything else is `unknown` with the reason, never a guess. A missing account is an error that names the cluster and the address.
 
 | Kind | Rule |
-|---|---|
+| --- | --- |
 | `upgradeable-program` | Owned by the upgradeable loader, executable, 36-byte state with tag 2 |
 | `multisig` | Owned by Token or Token-2022, 355 bytes |
 | `token-mint` | Owned by Token or Token-2022, decodes as a mint (82 bytes, or Token-2022 with extensions) |
@@ -17,7 +17,7 @@ The resolver reads the account once (`getAccountInfo`, base64, finalized) and de
 ## Authorities per kind
 
 | Kind | Authorities reported | Extra requests |
-|---|---|---|
+| --- | --- | --- |
 | Program | Upgrade authority from the `ProgramData` header (first 45 bytes), or immutable | `getAccountInfo` of `ProgramData` with a data slice |
 | Mint | Mint authority, freeze authority, Token-2022 extension authorities that are set | One `getAccountInfo` per distinct authority address |
 | Stake | Staker, withdrawer, and the account balance | One per distinct authority address |

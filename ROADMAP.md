@@ -5,6 +5,7 @@ Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records pro
 ## Current phase: 8 in progress (web UI on recorded data); Phase 7 waits for the maintainer
 
 Done:
+
 - Specification and engineering standards.
 - Workspace, toolchain pin, lint and format configuration, CI (all jobs green), git hooks.
 - Verified sources and decisions (`docs/sources.md`, `docs/decisions/`).
@@ -14,15 +15,17 @@ Done:
 - Colour contrast verified for light and dark themes; three tokens changed.
 
 Open:
+
 - Contract pipeline Rust to OpenAPI to TypeScript (0.9), at the start of Phase 1 once domain types exist.
 
-
 ## Changes of direction
+
 - PDA authorities are scored as indirect risk, not as safe (ADR 0003).
 - The first multisig layout is the SPL Token multisig, verified on real accounts (ADR 0003).
 - PQ transaction-fit results are reported under three modelling assumptions because no public PQ wire format exists (ADR 0004).
 
 ## Phase 1 (done)
+
 - `lodemap-pq`: real keygen, sign, verify for Ed25519, ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512 (draft). Measured sizes asserted against the standards.
 - Known-answer tests (NIST ACVP keygen, RFC 8032) and an `ml-dsa` against `libcrux-ml-dsa` cross-check.
 - Criterion benches and `lodemap pq sizes` / `lodemap pq bench`.
@@ -30,10 +33,12 @@ Open:
 - Still open from Phase 0: OpenAPI in Phase 8.
 
 ## Phase 2 (done)
+
 - `lodemap pq fit`: legacy, v0 and v1 sizes for a template, then with each PQ scheme under models A, B and C (ADR 0004). Method in `docs/pq-fit.md`.
 - Legacy and v0 sizes match SDK serialization on eleven templates. v1 follows SIMD-0385 and v1 constraints (12 signatures, 64 addresses, 64 instructions) are reported.
 
 ## Phase 3 (done)
+
 - `lodemap-core::rpc`: `RpcClient` trait, HTTP transport (timeout, retry with backoff and jitter, rate limit, response size limit, https only), fixture transport and a recording transport.
 - `lodemap fixtures record`: scan a live address and save the RPC responses. Checked once against mainnet.
 - Scanners for upgradeable programs, Token and Token-2022 mints, stake accounts, SPL multisigs and wallets, with evidence on every authority. See `docs/scanners.md`.
@@ -42,33 +47,44 @@ Open:
 - Changes of direction: `AuthorityRole` gained `wallet-key` and `multisig-signer`; token `decimals` is optional because it is not read yet; the report schema and TypeScript types were regenerated.
 
 ## Phase 4 (done)
+
 - `lodemap-core::score`: formula `v0.1`, integer basis points, one weight table. Each finding carries its factors so the score can be recomputed by hand. Method and rationale in `docs/methodology.md`, decision in ADR 0006.
 - `lodemap-core::analyze`: findings with stable `LODE-<AREA>-<NNN>` ids, sorted by score, and `build_report`.
 - `lodemap-core::plan`: one plan step per scored finding, neutral registry wording with source and date.
 - `lodemap-core::limitations`: scanner limitations plus gaps that apply to the findings present.
 - Property tests: score bounded, monotonic in value, deterministic, never above any single factor.
 - Change of direction: `Finding` gained `factors` (schema and TypeScript types regenerated; schema version unchanged because nothing is released).
+
 ## Phase 5 (done)
+
 - `lodemap-report`: JSON, Markdown, HTML (static, no JavaScript, escaped) and SARIF 2.1.0. SARIF output is validated against the official schema in tests. Snapshot tests with `insta`.
 - `lodemap scan`: one address or `--list` with bounded concurrency, `--format`, `--out`, `--fail-on`, exit codes 0, 1, 2. A live scan of the Jupiter program matched the recorded fixture result. See `docs/cli.md`.
 - `--fixtures` replays recorded responses offline; reports say so in their limitations.
 - Open: CycloneDX CBOM export (ADR 0005) has no task in Phase 5 yet. GitHub code scanning needs a SARIF physical location (verified against GitHub's SARIF documentation on 14 Dec 2026), so `--sarif-artifact` exists.
+
 ## Phase 6 (done)
+
 - `lodemap-core::scan::sigdep`: bounded sample of recent transactions for the Ed25519 precompile (`observed`, co-occurrence only) and a byte-pattern search of the program binary (`heuristic`). Neither is scored. Bounds: 1 to 100 transactions, 30 s, 10 MiB. Failures become limitations. See `docs/signature-dependencies.md` and ADR 0007.
 - `RpcClient` gained `getSignaturesForAddress` and `getTransaction` (reduced to program ids). `Report` gained `signature_dependencies`; schema and TypeScript types regenerated.
 - `lodemap scan` runs it for programs (`--sample`, `--no-signature-scan`); Markdown, HTML and SARIF show it.
 - New fixtures in `fixtures/mainnet/2026-12-14/` (one program, its transaction sample and binary).
 - Findings from real data: the binaries of two programs that use the precompile contain none of the text patterns, so the binary check often finds little. The report says so.
+
 ## Phase 7 (in progress)
+
 Done:
+
 - GitHub Action (`action.yml`, `action/run.sh`) that builds from source, scans a list, uploads SARIF and fails with the scan's exit code. The script was run locally against a live endpoint (exit codes 0 and 1, SARIF with a physical location). It has not yet run on GitHub. Example workflow `.github/workflows/lodemap-example.yml`. See `docs/github-action.md`.
 - `docs/architecture.md`, `docs/threat-model.md`, `docs/limitations.md`, `docs/writeup.md`, `docs/demo.md` and `scripts/demo.sh` (offline, reproducible from recorded fixtures).
 Open (need the maintainer):
 - 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
 - 7.6 Demo video.
 - First run of the Action on GitHub, and a check that a stranger can reproduce the demo in under 10 minutes on a clean machine.
+
 ## Phase 8 (in progress)
+
 Done (recorded data only, nothing is fetched live):
+
 - `lodemap pq lab` exports sizes, fit tables and optional release timings as one JSON document. Its JSON Schema is generated from the Rust types and committed (`docs/schema/pq-lab.schema.json`). TypeScript types are generated from it. The web app validates data against the schemas.
 - `web/`: design tokens (light and dark, contrast checked), theme toggle, skip link, strict Content-Security-Policy with nonces (ADR 0008).
 - Pages: home with an authority-map preview, five recorded reports (`/scan/[id]`), PQ lab (`/lab`), method, about.
@@ -90,5 +106,7 @@ Open:
 - 8.8: export menu, print polish, permalinks, finding deep links.
 - 8.9: Playwright end-to-end tests, axe, Lighthouse budgets, visual baselines, `eslint-plugin-import` ordering.
 - Decide the risk label for scores from 70: the spec says "critical", the UI says "High".
+
 ## Next
+
 Phase 8: the report API and live scans (8.1, 8.2, 8.7), then end-to-end, accessibility and performance checks (8.9), then Phase 8b deployment. Phase 7 items that need the maintainer are listed above.

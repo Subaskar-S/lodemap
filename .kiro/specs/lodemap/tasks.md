@@ -3,6 +3,7 @@
 Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a clear message. Do not start the next phase until the current phase's exit criteria pass. No task adds fabricated data.
 
 ## Phase 0: Verify and set up
+
 - [x] 0.1 Record primary-source answers for every **[VERIFY]** item in `docs/sources.md`.
 - [x] 0.2 Choose PQ crates (ADR 0001). Spike: sizes match the standards, two ML-DSA implementations agree.
 - [x] 0.3 Choose Solana crates and RPC approach (ADR 0002). Spike: on-curve check and layouts decoded from real accounts.
@@ -18,6 +19,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** workspace builds, CI green, all VERIFY items answered or explicitly parked, a trivial change passes every gate locally and in CI.
 
 ## Phase 1: PQ core (`lodemap-pq`, `lodemap-model`)
+
 - [x] 1.1 Domain types with serde and JSON Schema generation. Placed in `lodemap-core::model` (solo-developer layout); split into `lodemap-model` only if needed.
 - [x] 1.2 Scheme registry with standard sizes.
 - [x] 1.3 ML-DSA-44 keygen, sign, verify. Round-trip and tamper tests.
@@ -30,6 +32,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** all PQ tests pass. Measured sizes match the standards. Bench output reproducible.
 
 ## Phase 2: Transaction-fit analyzer
+
 - [x] 2.1 Transaction template format (JSON): instructions, accounts, data bytes.
 - [x] 2.2 Legacy and v0 sizes computed by Lodemap and compared against SDK (bincode) serialization in tests; v1 from the SIMD-0385 layout (no SDK type).
 - [x] 2.3 Fit calculation per scheme against legacy and v1 limits, with headroom.
@@ -38,6 +41,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** fit table is correct for at least three templates, verified by tests.
 
 ## Phase 3: RPC and scanners
+
 - [x] 3.1 `RpcClient` trait, `HttpRpc` with retry, backoff and rate limit.
 - [x] 3.2 `FixtureRpc` and `fixtures record` command.
 - [x] 3.3 Target resolver (R1).
@@ -51,6 +55,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** scanners pass fixture tests for real accounts. Unknown or malformed accounts produce clear errors.
 
 ## Phase 4: Scoring and plan
+
 - [x] 4.1 Scoring crate, formula `v0.1`, property tests.
 - [x] 4.2 `docs/methodology.md` with each weight and its rationale.
 - [x] 4.3 Migration planner with neutral registry language and source citations.
@@ -58,6 +63,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** same input gives same score. A reviewer can trace every score to its factors.
 
 ## Phase 5: Reporting and CLI
+
 - [x] 5.1 JSON report with schema version.
 - [x] 5.2 Markdown and HTML reports.
 - [x] 5.3 SARIF 2.1.0 report; validate against the schema.
@@ -67,6 +73,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** one command produces a full report for a real mainnet program.
 
 ## Phase 6: Signature-dependency scanner
+
 - [x] 6.1 Sample recent transactions for the Ed25519 precompile (observed).
 - [x] 6.2 Program binary reference check (heuristic, labelled).
 - [x] 6.3 Bounds on sample size and time.
@@ -74,6 +81,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** results labelled correctly; no false claim of confirmation for heuristics.
 
 ## Phase 7: Integration and packaging
+
 - [x] 7.1 GitHub Action wrapper and example workflow.
 - [x] 7.2 `docs/architecture.md` with diagram, `docs/threat-model.md`, `docs/limitations.md`.
 - [ ] 7.3 Scan a curated set of well-known public targets. Publish only aggregate or consented results.
@@ -83,6 +91,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** a stranger can clone, build, and reproduce the demo from the README in under 10 minutes.
 
 ## Phase 8: API and web dashboard (follows `frontend.md` build order; starts after Phase 5 passes, in parallel with Phase 6 and 7 if time allows)
+
 - [ ] 8.1 `lodemap-api`: endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI. Done (ADR 0010): `POST /scan` function with typed errors (400, 401, 404, 422, 429, 502, 503, 504), bearer token, 1 KiB body limit, server-chosen RPC endpoints, two scans at a time per instance, 55 s deadline, 15 offline tests. Open: per-visitor rate limit (belongs in the platform firewall), replay mode, OpenAPI document and generated client (8.2).
 - [ ] 8.2 Generate TypeScript client; contract drift check in CI.
 - [x] 8.3 Tokens, type scale, layout, `AddressInput`, badges. Also theme toggle, CSP with nonces, `/method` and `/about`.
@@ -95,6 +104,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** acceptance criteria in `frontend.md` section 9 pass.
 
 ## Phase 8b: Deployment
+
 - [ ] 8b.1 Preview deploys per pull request; staging on merge; production on signed tag.
 - [ ] 8b.2 Release workflow: binaries, SBOM, build attestations, checksums, crates.io dry run.
 - [ ] 8b.3 Publish through trusted publishing (no stored registry tokens) after the first manual publish.
@@ -104,6 +114,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** public site and release artifacts reachable; rollback rehearsed; replay fallback verified.
 
 ## Phase 9: Growth after the first release
+
 - [ ] 9.1 Open issues for registry integration once the specification is public.
 - [ ] 9.2 More multisig layouts and Token-2022 extensions.
 - [ ] 9.3 Share the write-up with the Solana community and request technical feedback.
@@ -111,4 +122,5 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [ ] 9.5 Release v0.1.0 on crates.io with signed tags and changelog.
 
 ## Out of scope (parked)
+
 C++ wrapper, WASM build, ML-KEM, custom vault or wallet, any registry transaction builder, any cryptographic primitive implementation.

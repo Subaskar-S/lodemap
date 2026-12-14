@@ -31,7 +31,7 @@ The built-in examples (`sol-transfer`, `spl-token-transfer`, `two-instructions`,
 Let `S` be signers, `A` addresses, and for each instruction `a` account indexes and `d` data bytes. `sv(n)` is the length of a Solana compact-u16: 1 byte below 128, 2 below 16,384, else 3.
 
 | Format | Bytes |
-|---|---|
+| --- | --- |
 | Legacy | `sv(S) + 64*S` + `3 + sv(A) + 32*A + 32 + sv(count)` + per instruction `1 + sv(a) + a + sv(d) + d` |
 | v0 | Legacy + `1` (version prefix) + `sv(lookups)` + per lookup `32 + sv(w) + w + sv(r) + r` |
 | v1 (SIMD-0385) | `1 + 3 + 4 + 32 + 1 + 1` + `32*A` + `4*config_bits` + per instruction `4 + a + d` + `64*S` |
@@ -45,7 +45,7 @@ Limits: 1,232 bytes for legacy and v0, 4,096 bytes for v1. v1 also allows at mos
 Per required signer, with `sig` and `key` the standard sizes of the scheme:
 
 | Model | Change per signer |
-|---|---|
+| --- | --- |
 | A. Signature only | `64` becomes `sig` |
 | B. Signature and key replace address | `64 + 32` becomes `sig + key` |
 | C. Signature and key in addition | `64` becomes `sig + key` (address unchanged) |
