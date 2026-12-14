@@ -1,0 +1,349 @@
+{
+  "schema_version": "0.1.0",
+  "tool_version": "0.0.0",
+  "formula_version": "v0.1",
+  "target": {
+    "address": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+    "kind": "system-wallet",
+    "cluster": "mainnet-beta"
+  },
+  "slot": 481303483,
+  "findings": [
+    {
+      "id": "LODE-WLT-001",
+      "authority": {
+        "role": "wallet-key",
+        "key": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+        "control": {
+          "class": "pda",
+          "unresolved": true
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+            "slot": 481303483,
+            "note": "system-owned account with no data; address is off the Ed25519 curve"
+          },
+          {
+            "rpc_method": "getTokenAccountsByOwner",
+            "account": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+            "slot": 481303499,
+            "note": "58 accounts of program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+          },
+          {
+            "rpc_method": "getTokenAccountsByOwner",
+            "account": "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+            "slot": 481303516,
+            "note": "1 accounts of program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+          }
+        ]
+      },
+      "value": {
+        "lamports": "12250575152900",
+        "tokens": [
+          {
+            "mint": "JvouX2KHLX8rLHBmmxDUiUqiJDEBaUK5zia1BAGJquM",
+            "raw_amount": "95162890252098",
+            "decimals": null
+          },
+          {
+            "mint": "MeTwNz4RedLKs4cZHuRqXR8mW7xxCsLD8rKwHkNpump",
+            "raw_amount": "7277249399000",
+            "decimals": null
+          },
+          {
+            "mint": "bzSoL4Ehh4AsaPdVD2ndkeHy9nmKnP8YRwVt3TfaJQq",
+            "raw_amount": "92926779523",
+            "decimals": null
+          },
+          {
+            "mint": "ezSoL6fY1PVdJcJsUpe5CM3xkfmy3zoVCABybm5WtiC",
+            "raw_amount": "745329645225",
+            "decimals": null
+          },
+          {
+            "mint": "ezjtoE6PYVnWkbJJYEsGHgR3rXgBydi9eeB1YHP8cVg",
+            "raw_amount": "2245406654445",
+            "decimals": null
+          },
+          {
+            "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+            "raw_amount": "210151536118962096",
+            "decimals": null
+          },
+          {
+            "mint": "kyJtowDDACsJDm2jr3VZdpCA6pZcKAaNftQwrJ8KBQP",
+            "raw_amount": "3145859598034",
+            "decimals": null
+          },
+          {
+            "mint": "kyKYFGGhy5YAg6Yotedj7ZtByUBepsraT4BFkF3Uxmk",
+            "raw_amount": "11863296896415",
+            "decimals": null
+          },
+          {
+            "mint": "kySo1nETpsZE2NWe5vj2C64mPSciH1SppmHb4XieQ7B",
+            "raw_amount": "235318490151",
+            "decimals": null
+          },
+          {
+            "mint": "motaFbDoUzAXP4K8Murs2pTkcPk7QmA6fRXnVBEHW7W",
+            "raw_amount": "420000000",
+            "decimals": null
+          },
+          {
+            "mint": "n54ZwXEcLnc3o7zK48nhrLV4KTU5wWD4iq7Gvdt5tik",
+            "raw_amount": "50000000000",
+            "decimals": null
+          },
+          {
+            "mint": "pnZRWY7XsUqAfBV7C7AQhuzj7at2xTBnm2Xpr5eDNdh",
+            "raw_amount": "5000000000",
+            "decimals": null
+          },
+          {
+            "mint": "sSdFNXz1bDx2pm7bip8CobgTcPcAuz3aXF6FbQD2CTF",
+            "raw_amount": "6104000",
+            "decimals": null
+          },
+          {
+            "mint": "23TxmivN3E3GaUFG1wSyfnE8bqU8jfrZLLTrFZweam9v",
+            "raw_amount": "1000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "2DawS2kKqL18GMuNt58oj8HMvZ6P9XDDDs6j3Yof7xGv",
+            "raw_amount": "86000101",
+            "decimals": null
+          },
+          {
+            "mint": "2UhdKHeQjNAijWJmxudAac8BNSJfWgDHXopbp1KvdSNX",
+            "raw_amount": "1",
+            "decimals": null
+          },
+          {
+            "mint": "2gEVZRM4Uobtv381Uk5fZ8y1qLqqLVrWndr9e7XF1b1T",
+            "raw_amount": "4200000000",
+            "decimals": null
+          },
+          {
+            "mint": "3qt8ZA5t3nBmi1BPcRJneQgHtCsrDmNxWcTHJvRkk42g",
+            "raw_amount": "10000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "4Wn4SjanYC9mJ5uqnjbjXsoWRWjgtFo6CUzDEme78dPD",
+            "raw_amount": "1314000000000",
+            "decimals": null
+          },
+          {
+            "mint": "5YPJGYBu8ZSrQhKjLRxpz7Niwu5cfwZatXqsBu2ZM26T",
+            "raw_amount": "94000106",
+            "decimals": null
+          },
+          {
+            "mint": "5g34UvBMNthptBXGhyaP5K8t58JG9o3BwJQADptfbonk",
+            "raw_amount": "8555000000",
+            "decimals": null
+          },
+          {
+            "mint": "5hrT5zyNe9NDG3C1AvuxT3oAfhKNM6uSNQ3fRsxXpump",
+            "raw_amount": "1181127663",
+            "decimals": null
+          },
+          {
+            "mint": "5rN9m6TkyPkzMGVpdmbRVYct1RKa7VssV1AwsHVPFaxJ",
+            "raw_amount": "1005",
+            "decimals": null
+          },
+          {
+            "mint": "674fYBELAKFVbFGcjq7XVzyg8Lfbz43mSQbSye5woKux",
+            "raw_amount": "10000000",
+            "decimals": null
+          },
+          {
+            "mint": "6tpAZGYGarFMZSBEp1JPRKAzA461PSDptwioQES7inQU",
+            "raw_amount": "1000000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "797W2Rtxn8nLJmJ6ucQC8M7BnqV6KnNrYQztKFa6ycUa",
+            "raw_amount": "42000000000",
+            "decimals": null
+          },
+          {
+            "mint": "7JPMsaBhdVyDzhXp6sbpTk5bTiDKWXrYUjJrT5UzG3Ww",
+            "raw_amount": "649102390129000",
+            "decimals": null
+          },
+          {
+            "mint": "7SjostN5HL5Q3pV3UmvfAgQzcPx1HzHBXLc3Lgkq4HsJ",
+            "raw_amount": "339466",
+            "decimals": null
+          },
+          {
+            "mint": "7YQ522BZBA4gvdNmrQK9ZrkRr3wR1E9SHr4kCpAcaxqK",
+            "raw_amount": "1000000000",
+            "decimals": null
+          },
+          {
+            "mint": "7qhJsFDPfx4v6eoo3461Um3oL4J8AE2hoB95aqMb7oxE",
+            "raw_amount": "12115966182",
+            "decimals": null
+          },
+          {
+            "mint": "8SE6EiwLZ9BE6WUDSUdJ9qaYEEMrizkCoQVDi2u3EphA",
+            "raw_amount": "100000000",
+            "decimals": null
+          },
+          {
+            "mint": "8VvdFnWyNEeWxhyVDLnQiSDBh5ptKxkarnZ3K8cugXjY",
+            "raw_amount": "133016523",
+            "decimals": null
+          },
+          {
+            "mint": "8XzBYvmZB1EDNnUANAgPA8GHeHRf4qg76qdXT26jKdQx",
+            "raw_amount": "100000000000",
+            "decimals": null
+          },
+          {
+            "mint": "8vM6eGMRrRdf8dJJonqnhbxgaeT4nqaMbF1qQUw2mjix",
+            "raw_amount": "70000000000",
+            "decimals": null
+          },
+          {
+            "mint": "993dVFL2uXWYeoXuEBFXR4BijeXdTv4s6BzsCjJZuwqk",
+            "raw_amount": "4044581",
+            "decimals": null
+          },
+          {
+            "mint": "ASXPJSVBMBBmCMWkrssiaPNeCQst6mDDrnD4QF2xUaSX",
+            "raw_amount": "1900000000",
+            "decimals": null
+          },
+          {
+            "mint": "ArqHq38BiEuAfzduX6cSGZBUp3HDJtqmbwtQWKKDg9GF",
+            "raw_amount": "40022039012000",
+            "decimals": null
+          },
+          {
+            "mint": "BUhS5coXEt9hcxN3JSpGYUWSKbNo96RsKu52LcMo12rf",
+            "raw_amount": "2500000000",
+            "decimals": null
+          },
+          {
+            "mint": "CMQdDXbMq63Jv58dfzT27yhB1PZ27Z3yBmuDxVHSZ5tG",
+            "raw_amount": "224410069536",
+            "decimals": null
+          },
+          {
+            "mint": "CkXLPfDG3cDawtUvnztq99HdGoQWhJceBZxqKYL2TUrg",
+            "raw_amount": "2115547307389",
+            "decimals": null
+          },
+          {
+            "mint": "CtJcH6BeUPKEfBNaUoPjmEc88E4aLuEJZU4NkuSdnpZo",
+            "raw_amount": "3883071104",
+            "decimals": null
+          },
+          {
+            "mint": "DczqDmSZXFdURYMm6xBUwuFYeyrxzQnjqakyeouaZFVD",
+            "raw_amount": "13200000000000",
+            "decimals": null
+          },
+          {
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "raw_amount": "4000000",
+            "decimals": null
+          },
+          {
+            "mint": "EYwNqD3BrrmHYFC5xfEsELZmKapsQbjv3xHsNdg4pump",
+            "raw_amount": "100000000",
+            "decimals": null
+          },
+          {
+            "mint": "FRJtoBLuU72X3qgkVeBU1wXtmgQpWQmWptYsAdyyu3qT",
+            "raw_amount": "9408916286151",
+            "decimals": null
+          },
+          {
+            "mint": "GCq4JJwjEGbEzSBTT3YBdgHwi8hmZoEb5bRn5PbM2FUX",
+            "raw_amount": "100000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "Gai7DvdBKfHX4Fy4qp1hi8zk9j91WWFNeqSxR6VLntyX",
+            "raw_amount": "1000000000",
+            "decimals": null
+          },
+          {
+            "mint": "GhRumxWvKcBjZaESnYP7MwMQvFVwU4aDMYqwu9uoyn1p",
+            "raw_amount": "1",
+            "decimals": null
+          },
+          {
+            "mint": "H19piF4SdPLe6gRBeQDaap8dYCQXqB3aPaK9YMGtpump",
+            "raw_amount": "1000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "H2tKtUJBJJcfxYeRH7qMVbcCyYuykMYnxo289FHTpump",
+            "raw_amount": "5000000000000",
+            "decimals": null
+          },
+          {
+            "mint": "HPHau8yipXRgJShyhFxBpeaAfCc5rzkb3KduuRErzZPh",
+            "raw_amount": "11330000",
+            "decimals": null
+          },
+          {
+            "mint": "HzfjoMkBSEMhm1tNkzJ7xB6Tou1R8addATSJnqE6yNv5",
+            "raw_amount": "101000000",
+            "decimals": null
+          },
+          {
+            "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+            "raw_amount": "95176123886940",
+            "decimals": null
+          },
+          {
+            "mint": "JAygp3yffDSfn1XLJBqpjZ6x7CJrCS6PvjJv3mXa1SDM",
+            "raw_amount": "194340000",
+            "decimals": null
+          }
+        ]
+      },
+      "basis": "observed",
+      "score": 3200,
+      "factors": {
+        "role_weight": 8000,
+        "control_factor": 4000,
+        "value_factor": 10000,
+        "value_input": "measured"
+      }
+    }
+  ],
+  "plan": [
+    {
+      "order": 1,
+      "finding_id": "LODE-WLT-001",
+      "action": "Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.",
+      "rationale": "Finding LODE-WLT-001 scored 32.0 of 100 (wallet key). Evidence: getAccountInfo on 5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF at slot 481303483. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    }
+  ],
+  "signature_dependencies": [],
+  "limitations": [
+    "Offline replay: this report was built from recorded RPC responses (2026-12-13), not from a live cluster.",
+    "59 token accounts were read; accounts with a zero balance are omitted.",
+    "Token decimals were not read; token amounts are raw units.",
+    "USD value is unavailable: no price source is used.",
+    "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+    "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+    "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+    "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+    "Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.",
+    "Token decimals were not read, so token amounts are raw units.",
+    "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+  ]
+}

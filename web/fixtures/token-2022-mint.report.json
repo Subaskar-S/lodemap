@@ -1,0 +1,481 @@
+{
+  "schema_version": "0.1.0",
+  "tool_version": "0.0.0",
+  "formula_version": "v0.1",
+  "target": {
+    "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+    "kind": "token-mint",
+    "cluster": "mainnet-beta"
+  },
+  "slot": 480507936,
+  "findings": [
+    {
+      "id": "LODE-MINT-001",
+      "authority": {
+        "role": "mint-authority",
+        "key": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+        "control": {
+          "class": "spl-multisig",
+          "threshold": 1,
+          "members": [
+            {
+              "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+              "class": "direct-key"
+            },
+            {
+              "key": "3QaqDJS5angcPhW1HsMbB74vJbzWNcy1r5bwtATUro7d",
+              "class": "pda"
+            },
+            {
+              "key": "BfWsvypxRvQ4KUhyJ2gLeFEkhRx3LgfkVahXMj6Kz3LN",
+              "class": "pda"
+            },
+            {
+              "key": "AuVW19qwit2bxZqcspGZLsbq2ZiqosvryTNXE8UZSeGh",
+              "class": "pda"
+            },
+            {
+              "key": "HVU44QhbeMGuMvmnqsjsoRmZiSB6iFp1z2rXEiJnpgEU",
+              "class": "pda"
+            },
+            {
+              "key": "8rjAiCX71uGK7FQLkfbMLvikLkB6HfNjnX81VnYY2Z3X",
+              "class": "pda"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "mint account: mint authority field"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+            "slot": 481307187,
+            "note": "token multisig, 1 of 6 signers; signer classes use the curve check only"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 9000,
+      "factors": {
+        "role_weight": 9000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-001",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension mintCloseAuthority: closeAuthority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-002",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension permanentDelegate: delegate"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-003",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension transferFeeConfig: transferFeeConfigAuthority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-004",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension transferFeeConfig: withdrawWithheldAuthority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-005",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension confidentialTransferMint: authority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-006",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension confidentialTransferFeeConfig: authority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-007",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension transferHook: authority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-008",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension metadataPointer: authority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-EXT-009",
+      "authority": {
+        "role": "extension-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "Token-2022 extension tokenMetadata: updateAuthority"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    },
+    {
+      "id": "LODE-FRZ-001",
+      "authority": {
+        "role": "freeze-authority",
+        "key": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+        "control": {
+          "class": "direct-key"
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+            "slot": 480507936,
+            "note": "mint account: freeze authority field"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+            "slot": 481307201,
+            "note": "system-owned account with no data; address is on the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 5000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 10000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    }
+  ],
+  "plan": [
+    {
+      "order": 1,
+      "finding_id": "LODE-MINT-001",
+      "action": "Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-MINT-001 scored 90.0 of 100 (mint authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 2,
+      "finding_id": "LODE-EXT-001",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-001 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 3,
+      "finding_id": "LODE-EXT-002",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-002 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 4,
+      "finding_id": "LODE-EXT-003",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-003 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 5,
+      "finding_id": "LODE-EXT-004",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-004 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 6,
+      "finding_id": "LODE-EXT-005",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-005 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 7,
+      "finding_id": "LODE-EXT-006",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-006 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 8,
+      "finding_id": "LODE-EXT-007",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-007 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 9,
+      "finding_id": "LODE-EXT-008",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-008 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 10,
+      "finding_id": "LODE-EXT-009",
+      "action": "Put the extension authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-EXT-009 scored 50.0 of 100 (extension authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 11,
+      "finding_id": "LODE-FRZ-001",
+      "action": "Put the freeze authority behind a multisig, with a timelock where the program supports one, to reduce single-key operational risk. Plan to register a PQ key for it once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.",
+      "rationale": "Finding LODE-FRZ-001 scored 50.0 of 100 (freeze authority). Evidence: getAccountInfo on 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo at slot 480507936. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    }
+  ],
+  "signature_dependencies": [],
+  "limitations": [
+    "Offline replay: this report was built from recorded RPC responses (2026-12-12, 2026-12-13), not from a live cluster.",
+    "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+    "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+    "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+    "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+    "A multisig of Ed25519 keys is still Ed25519. The multisig reduction reflects the risk of several keys being compromised together, not quantum immunity. Signer accounts were classified by the curve check only; their accounts were not read.",
+    "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+  ]
+}
