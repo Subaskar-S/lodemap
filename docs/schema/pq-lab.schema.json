@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LabData",
+  "description": "Everything the PQ lab page shows.",
+  "type": "object",
+  "properties": {
+    "bench": {
+      "description": "Timings, present only when they were requested.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BenchReport"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fits": {
+      "description": "Fit tables for the built-in illustrative templates.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FitTable"
+      }
+    },
+    "schema_version": {
+      "description": "Version of this document format.",
+      "type": "string"
+    },
+    "sizes": {
+      "description": "Measured sizes, one row per scheme.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SizeRow"
+      }
+    },
+    "tool_version": {
+      "description": "Version of the tool that produced it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool_version",
+    "sizes",
+    "fits"
+  ],
+  "$defs": {
+    "BenchReport": {
+      "description": "Timings with the context needed to read them.",
+      "type": "object",
+      "properties": {
+        "build": {
+          "description": "Build profile of the timed binary.",
+          "$ref": "#/$defs/BuildProfile"
+        },
+        "iterations": {
+          "description": "Runs behind each timing.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "libraries": {
+          "description": "Libraries timed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LibraryVersion"
+          }
+        },
+        "machine": {
+          "description": "Operating system, architecture, cores and CPU model of the machine.",
+          "type": "string"
+        },
+        "rows": {
+          "description": "One row per scheme.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BenchRow"
+          }
+        }
+      },
+      "required": [
+        "iterations",
+        "build",
+        "machine",
+        "libraries",
+        "rows"
+      ]
+    },
+    "BenchRow": {
+      "description": "Timings of one scheme.",
+      "type": "object",
+      "properties": {
+        "keygen": {
+          "description": "Key generation.",
+          "$ref": "#/$defs/TimingSummary"
+        },
+        "scheme": {
+          "description": "Scheme timed.",
+          "$ref": "#/$defs/Scheme"
+        },
+        "sign": {
+          "description": "Signing.",
+          "$ref": "#/$defs/TimingSummary"
+        },
+        "verify": {
+          "description": "Verification.",
+          "$ref": "#/$defs/TimingSummary"
+        }
+      },
+      "required": [
+        "scheme",
+        "keygen",
+        "sign",
+        "verify"
+      ]
+    },
+    "BuildProfile": {
+      "description": "Build profile of the binary that produced the timings.",
+      "oneOf": [
+        {
+          "description": "Unoptimised. Timings are not representative.",
+          "type": "string",
+          "const": "debug"
+        },
+        {
+          "description": "Optimised.",
+          "type": "string",
+          "const": "release"
+        }
+      ]
+    },
+    "FitModel": {
+      "description": "Modelling assumption for carrying a post-quantum signature (ADR 0004).",
+      "oneOf": [
+        {
+          "description": "A: the 64-byte signature is replaced by the PQ signature.",
+          "type": "string",
+          "const": "signature-only"
+        },
+        {
+          "description": "B: the signature and the signer's address are replaced by the PQ signature and PQ public key.",
+          "type": "string",
+          "const": "signature-and-key-replace-address"
+        },
+        {
+          "description": "C: the signature is replaced by the PQ signature and the PQ public key is carried in addition.",
+          "type": "string",
+          "const": "signature-and-key-in-addition"
+        }
+      ]
+    },
+    "FitRow": {
+      "description": "Result for one scheme under one model.",
+      "type": "object",
+      "properties": {
+        "legacy": {
+          "description": "Legacy format.",
+          "$ref": "#/$defs/FormatFit"
+        },
+        "model": {
+          "description": "Model. `None` for the Ed25519 baseline, which is the real format.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FitModel"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public_key_len": {
+          "description": "Public key length used, in bytes.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "scheme": {
+          "description": "Scheme.",
+          "$ref": "#/$defs/Scheme"
+        },
+        "signature_len": {
+          "description": "Signature length used, in bytes.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "v0": {
+          "description": "Version 0 format.",
+          "$ref": "#/$defs/FormatFit"
+        },
+        "v1": {
+          "description": "Version 1 format (SIMD-0385).",
+          "$ref": "#/$defs/FormatFit"
+        }
+      },
+      "required": [
+        "scheme",
+        "public_key_len",
+        "signature_len",
+        "legacy",
+        "v0",
+        "v1"
+      ]
+    },
+    "FitTable": {
+      "description": "Fit results for one template.",
+      "type": "object",
+      "properties": {
+        "notice": {
+          "description": "Modelling statement that must accompany any display of the rows.",
+          "type": "string"
+        },
+        "rows": {
+          "description": "Baseline first, then each PQ scheme under models A, B and C.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FitRow"
+          }
+        },
+        "template": {
+          "description": "Template analysed.",
+          "$ref": "#/$defs/Template"
+        }
+      },
+      "required": [
+        "template",
+        "notice",
+        "rows"
+      ]
+    },
+    "FormatFit": {
+      "description": "Size of a template in one format.",
+      "type": "object",
+      "properties": {
+        "fits": {
+          "description": "True when the size is within the limit and no protocol constraint is violated.",
+          "type": "boolean"
+        },
+        "headroom": {
+          "description": "`limit - size`. Negative when over the limit.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "limit": {
+          "description": "Limit of the format in bytes.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "size": {
+          "description": "Serialized size in bytes.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "violation": {
+          "description": "Protocol constraint the template violates in this format, if any.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "size",
+        "limit",
+        "fits",
+        "headroom"
+      ]
+    },
+    "InstructionTemplate": {
+      "description": "One instruction of a template.",
+      "type": "object",
+      "properties": {
+        "accounts": {
+          "description": "Number of account indexes the instruction lists.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "data_bytes": {
+          "description": "Length of the instruction data in bytes.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "accounts",
+        "data_bytes"
+      ]
+    },
+    "LibraryVersion": {
+      "description": "A library that was timed, with its version.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Crate name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Crate version.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "LookupTemplate": {
+      "description": "One v0 address table lookup of a template.",
+      "type": "object",
+      "properties": {
+        "readonly": {
+          "description": "Read-only indexes loaded from the table.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "writable": {
+          "description": "Writable indexes loaded from the table.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "writable",
+        "readonly"
+      ]
+    },
+    "Scheme": {
+      "description": "A signature scheme Lodemap measures.",
+      "oneOf": [
+        {
+          "description": "Ed25519 (RFC 8032). Solana's current scheme, used as the baseline.",
+          "type": "string",
+          "const": "ed25519"
+        },
+        {
+          "description": "ML-DSA-44 (FIPS 204).",
+          "type": "string",
+          "const": "ml-dsa44"
+        },
+        {
+          "description": "SLH-DSA-SHA2-128s (FIPS 205).",
+          "type": "string",
+          "const": "slh-dsa-sha2-128s"
+        },
+        {
+          "description": "Falcon-512 (FN-DSA, FIPS 206 draft).",
+          "type": "string",
+          "const": "falcon512"
+        }
+      ]
+    },
+    "SizeRow": {
+      "description": "Sizes of one scheme: measured from a real key and signature, next to the standard's values.",
+      "type": "object",
+      "properties": {
+        "expected_public_key_len": {
+          "description": "Public key length fixed by the standard, in bytes.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "expected_signature_len": {
+          "description": "Signature length fixed by the standard, in bytes. For Falcon-512 this is the padded maximum.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "matches_standard": {
+          "description": "True when both measured lengths equal the standard's lengths.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Display name.",
+          "type": "string"
+        },
+        "public_key_len": {
+          "description": "Public key length measured from a real key, in bytes.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "scheme": {
+          "description": "Scheme.",
+          "$ref": "#/$defs/Scheme"
+        },
+        "signature_len": {
+          "description": "Signature length measured from a real signature, in bytes.",
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "standard": {
+          "description": "Defining document.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Whether the standard is final.",
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "required": [
+        "scheme",
+        "name",
+        "standard",
+        "status",
+        "public_key_len",
+        "signature_len",
+        "expected_public_key_len",
+        "expected_signature_len",
+        "matches_standard"
+      ]
+    },
+    "Status": {
+      "description": "Standardisation status of a scheme.",
+      "oneOf": [
+        {
+          "description": "Final standard.",
+          "type": "string",
+          "const": "final"
+        },
+        {
+          "description": "Draft standard. Keys and signatures may change before it is final.",
+          "type": "string",
+          "const": "draft"
+        }
+      ]
+    },
+    "Template": {
+      "description": "A transaction shape: counts only, no real accounts or keys.",
+      "type": "object",
+      "properties": {
+        "addresses": {
+          "description": "Static addresses in the message, including signers and programs.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "config_bits": {
+          "description": "v1 configuration bits set in the mask (4 bytes each). Ignored by legacy and v0.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "instructions": {
+          "description": "Instructions in order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InstructionTemplate"
+          }
+        },
+        "lookups": {
+          "description": "v0 address table lookups. Ignored by legacy and v1.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LookupTemplate"
+          }
+        },
+        "name": {
+          "description": "Short name shown in output.",
+          "type": "string"
+        },
+        "signers": {
+          "description": "Required signatures (one per signing address).",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "signers",
+        "addresses",
+        "instructions"
+      ]
+    },
+    "TimingSummary": {
+      "description": "Fastest, median and slowest run of one operation, in nanoseconds.",
+      "type": "object",
+      "properties": {
+        "max_ns": {
+          "description": "Slowest run.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "median_ns": {
+          "description": "Median run.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "min_ns": {
+          "description": "Fastest run.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "min_ns",
+        "median_ns",
+        "max_ns"
+      ]
+    }
+  }
+}

@@ -44,3 +44,16 @@ For an upgradeable program the scan also samples recent transactions and searche
 
 ## What a report contains
 Target, cluster, slot, tool version, formula version and schema version. One finding per authority with its factors, evidence (RPC method, account, slot, note) and basis. An ordered migration plan. A limitations list. Method: `docs/methodology.md`.
+
+## PQ lab export
+
+`lodemap pq lab` prints one JSON document with everything the PQ lab page shows: measured sizes next to the standards, fit tables for the built-in templates, and optional timings.
+
+```text
+lodemap pq lab [--bench-iterations N] [--out FILE]
+```
+
+- Without `--bench-iterations` the document has no timings (`bench` is `null`).
+- With it, each operation runs N times (1 to 1000) and the document records the median, fastest and slowest run, the machine, the build profile and the library versions. Use a release build: a debug build is marked `debug` and the web app warns that its timings are not representative.
+- The document follows `docs/schema/pq-lab.schema.json`, generated from the Rust types. A test fails if the committed schema is out of date. Regenerate it with `LODEMAP_UPDATE_SCHEMA=1 cargo test -p lodemap-pq --test lab_contract`.
+- The web app reads a recorded copy, `web/fixtures/pq-lab.json`, made with `cargo run --release -p lodemap-cli -- pq lab --bench-iterations 20 --out web/fixtures/pq-lab.json`.
