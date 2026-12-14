@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.1.0",
+  "tool_version": "0.0.0",
+  "formula_version": "v0.1",
+  "target": {
+    "address": "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e",
+    "kind": "upgradeable-program",
+    "cluster": "mainnet-beta"
+  },
+  "slot": 481387702,
+  "findings": [
+    {
+      "id": "LODE-UPG-001",
+      "authority": {
+        "role": "upgrade-authority",
+        "key": "5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx",
+        "control": {
+          "class": "pda",
+          "unresolved": true
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D",
+            "slot": 481387703,
+            "note": "ProgramData header: upgrade authority field"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx",
+            "slot": 481387704,
+            "note": "system-owned account with no data; address is off the Ed25519 curve"
+          }
+        ]
+      },
+      "value": null,
+      "basis": "observed",
+      "score": 4000,
+      "factors": {
+        "role_weight": 10000,
+        "control_factor": 4000,
+        "value_factor": 10000,
+        "value_input": "not-applicable"
+      }
+    }
+  ],
+  "plan": [
+    {
+      "order": 1,
+      "finding_id": "LODE-UPG-001",
+      "action": "Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.",
+      "rationale": "Finding LODE-UPG-001 scored 40.0 of 100 (upgrade authority). Evidence: getAccountInfo on 4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D at slot 481387703. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    }
+  ],
+  "signature_dependencies": [
+    {
+      "id": "LODE-DEP-001",
+      "kind": "ed25519-precompile-use",
+      "basis": "observed",
+      "summary": "20 of 20 sampled successful transactions that involve this program also contain an Ed25519 precompile instruction. This shows the two appear in the same transaction. It does not show that the program uses the result, and a sample of recent transactions cannot show that the program never does.",
+      "sample": {
+        "requested": 20,
+        "examined": 20,
+        "matching": 20,
+        "matching_signatures": [
+          "2KEbSP9fJJnMHLLxPruTomhWkDnxtC5ThBE2KDcGW2nUGQC5aEF8uzXZQbdqH4kFdm1G41XKLSNWQuAdd8MwNLLe",
+          "ivatEvRYq6vghwS1KMAMZCtycyRVqaExfMWBihDncqTAyH8J8LDdMahNqkZu2Td8R2wXxXYQmwjetP5Ko2FibDa",
+          "24QQu6hmMwBB5L6MbZJs6FEwcezaYmrM1kikPz57zQGUmXXHfaXxEBwMeyMmAUZP7vNvW99i16iq5ck37Dob1MiL",
+          "5yfALxwRatxXiS6DJXEv24pwVGfz8BtsC4mGZV4DNinjiv1qkT6nYnks6jJWvSKavZSWrxPyEXQuZdt6GT9WoRRq",
+          "c8C3osBCmaAbKea3jcVzbCRYHPYeyaUQ37McQjsmReSrJhdMRKobRJSEt6dVDjwJJhpuK7xo7UUJwkLH8x6ybYC"
+        ],
+        "newest_slot": 481387704,
+        "oldest_slot": 481387651
+      },
+      "references": [],
+      "bytes_examined": null,
+      "evidence": [
+        {
+          "rpc_method": "getSignaturesForAddress",
+          "account": "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e",
+          "slot": 481387704,
+          "note": "20 most recent signatures requested, 20 successful"
+        },
+        {
+          "rpc_method": "getTransaction",
+          "account": "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e",
+          "slot": 481387704,
+          "note": "20 transactions read; instruction program ids compared with the Ed25519 precompile"
+        }
+      ]
+    },
+    {
+      "id": "LODE-DEP-002",
+      "kind": "binary-reference",
+      "basis": "heuristic",
+      "summary": "The program binary contains byte patterns that can be associated with Ed25519 signature checks (see references). This is a heuristic: a match does not show that the program verifies signatures. Some programs read the Instructions sysvar for other reasons.",
+      "sample": null,
+      "references": [
+        {
+          "pattern": "instructions-sysvar-id",
+          "matches": 1
+        }
+      ],
+      "bytes_examined": 381201,
+      "evidence": [
+        {
+          "rpc_method": "getAccountInfo",
+          "account": "4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D",
+          "slot": 481387827,
+          "note": "381201 bytes of the program binary read and searched, not counting trailing zero padding"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Offline replay: this report was built from recorded RPC responses (2026-12-14), not from a live cluster.",
+    "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+    "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+    "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+    "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+    "Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.",
+    "Signature-dependency results are not part of any score. They show where to look. The transaction sample covers only the most recent transactions, and the binary check is a byte-pattern search.",
+    "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+  ]
+}

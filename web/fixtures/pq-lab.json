@@ -1,0 +1,1309 @@
+{
+  "schema_version": "0.1.0",
+  "tool_version": "0.0.0",
+  "sizes": [
+    {
+      "scheme": "ed25519",
+      "name": "Ed25519",
+      "standard": "RFC 8032",
+      "status": "final",
+      "public_key_len": 32,
+      "signature_len": 64,
+      "expected_public_key_len": 32,
+      "expected_signature_len": 64,
+      "matches_standard": true
+    },
+    {
+      "scheme": "ml-dsa44",
+      "name": "ML-DSA-44",
+      "standard": "FIPS 204",
+      "status": "final",
+      "public_key_len": 1312,
+      "signature_len": 2420,
+      "expected_public_key_len": 1312,
+      "expected_signature_len": 2420,
+      "matches_standard": true
+    },
+    {
+      "scheme": "slh-dsa-sha2-128s",
+      "name": "SLH-DSA-SHA2-128s",
+      "standard": "FIPS 205",
+      "status": "final",
+      "public_key_len": 32,
+      "signature_len": 7856,
+      "expected_public_key_len": 32,
+      "expected_signature_len": 7856,
+      "matches_standard": true
+    },
+    {
+      "scheme": "falcon512",
+      "name": "Falcon-512 (draft)",
+      "standard": "FN-DSA, FIPS 206 draft",
+      "status": "draft",
+      "public_key_len": 897,
+      "signature_len": 666,
+      "expected_public_key_len": 897,
+      "expected_signature_len": 666,
+      "matches_standard": true
+    }
+  ],
+  "fits": [
+    {
+      "template": {
+        "name": "sol-transfer",
+        "signers": 1,
+        "addresses": 3,
+        "instructions": [
+          {
+            "accounts": 2,
+            "data_bytes": 12
+          }
+        ],
+        "lookups": [],
+        "config_bits": 0
+      },
+      "notice": "These are models, not a Solana specification. No public wire format exists for post-quantum signatures or keys. Results do not mean a transaction is valid on Solana.",
+      "rows": [
+        {
+          "scheme": "ed25519",
+          "model": null,
+          "public_key_len": 32,
+          "signature_len": 64,
+          "legacy": {
+            "size": 215,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 1017,
+            "violation": null
+          },
+          "v0": {
+            "size": 217,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 1015,
+            "violation": null
+          },
+          "v1": {
+            "size": 220,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3876,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-only",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 2571,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1339,
+            "violation": null
+          },
+          "v0": {
+            "size": 2573,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1341,
+            "violation": null
+          },
+          "v1": {
+            "size": 2576,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 1520,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 3851,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2619,
+            "violation": null
+          },
+          "v0": {
+            "size": 3853,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2621,
+            "violation": null
+          },
+          "v1": {
+            "size": 3856,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 240,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 3883,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2651,
+            "violation": null
+          },
+          "v0": {
+            "size": 3885,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2653,
+            "violation": null
+          },
+          "v1": {
+            "size": 3888,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 208,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-only",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8007,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6775,
+            "violation": null
+          },
+          "v0": {
+            "size": 8009,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6777,
+            "violation": null
+          },
+          "v1": {
+            "size": 8012,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3916,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8007,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6775,
+            "violation": null
+          },
+          "v0": {
+            "size": 8009,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6777,
+            "violation": null
+          },
+          "v1": {
+            "size": 8012,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3916,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8039,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6807,
+            "violation": null
+          },
+          "v0": {
+            "size": 8041,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6809,
+            "violation": null
+          },
+          "v1": {
+            "size": 8044,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3948,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-only",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 817,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 415,
+            "violation": null
+          },
+          "v0": {
+            "size": 819,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 413,
+            "violation": null
+          },
+          "v1": {
+            "size": 822,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3274,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1682,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -450,
+            "violation": null
+          },
+          "v0": {
+            "size": 1684,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -452,
+            "violation": null
+          },
+          "v1": {
+            "size": 1687,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2409,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1714,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -482,
+            "violation": null
+          },
+          "v0": {
+            "size": 1716,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -484,
+            "violation": null
+          },
+          "v1": {
+            "size": 1719,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2377,
+            "violation": null
+          }
+        }
+      ]
+    },
+    {
+      "template": {
+        "name": "spl-token-transfer",
+        "signers": 1,
+        "addresses": 4,
+        "instructions": [
+          {
+            "accounts": 3,
+            "data_bytes": 9
+          }
+        ],
+        "lookups": [],
+        "config_bits": 0
+      },
+      "notice": "These are models, not a Solana specification. No public wire format exists for post-quantum signatures or keys. Results do not mean a transaction is valid on Solana.",
+      "rows": [
+        {
+          "scheme": "ed25519",
+          "model": null,
+          "public_key_len": 32,
+          "signature_len": 64,
+          "legacy": {
+            "size": 245,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 987,
+            "violation": null
+          },
+          "v0": {
+            "size": 247,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 985,
+            "violation": null
+          },
+          "v1": {
+            "size": 250,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3846,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-only",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 2601,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1369,
+            "violation": null
+          },
+          "v0": {
+            "size": 2603,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1371,
+            "violation": null
+          },
+          "v1": {
+            "size": 2606,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 1490,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 3881,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2649,
+            "violation": null
+          },
+          "v0": {
+            "size": 3883,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2651,
+            "violation": null
+          },
+          "v1": {
+            "size": 3886,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 210,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 3913,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2681,
+            "violation": null
+          },
+          "v0": {
+            "size": 3915,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2683,
+            "violation": null
+          },
+          "v1": {
+            "size": 3918,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 178,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-only",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8037,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6805,
+            "violation": null
+          },
+          "v0": {
+            "size": 8039,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6807,
+            "violation": null
+          },
+          "v1": {
+            "size": 8042,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3946,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8037,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6805,
+            "violation": null
+          },
+          "v0": {
+            "size": 8039,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6807,
+            "violation": null
+          },
+          "v1": {
+            "size": 8042,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3946,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8069,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6837,
+            "violation": null
+          },
+          "v0": {
+            "size": 8071,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6839,
+            "violation": null
+          },
+          "v1": {
+            "size": 8074,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3978,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-only",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 847,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 385,
+            "violation": null
+          },
+          "v0": {
+            "size": 849,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 383,
+            "violation": null
+          },
+          "v1": {
+            "size": 852,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3244,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1712,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -480,
+            "violation": null
+          },
+          "v0": {
+            "size": 1714,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -482,
+            "violation": null
+          },
+          "v1": {
+            "size": 1717,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2379,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1744,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -512,
+            "violation": null
+          },
+          "v0": {
+            "size": 1746,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -514,
+            "violation": null
+          },
+          "v1": {
+            "size": 1749,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2347,
+            "violation": null
+          }
+        }
+      ]
+    },
+    {
+      "template": {
+        "name": "two-instructions",
+        "signers": 1,
+        "addresses": 6,
+        "instructions": [
+          {
+            "accounts": 4,
+            "data_bytes": 60
+          },
+          {
+            "accounts": 3,
+            "data_bytes": 60
+          }
+        ],
+        "lookups": [],
+        "config_bits": 0
+      },
+      "notice": "These are models, not a Solana specification. No public wire format exists for post-quantum signatures or keys. Results do not mean a transaction is valid on Solana.",
+      "rows": [
+        {
+          "scheme": "ed25519",
+          "model": null,
+          "public_key_len": 32,
+          "signature_len": 64,
+          "legacy": {
+            "size": 427,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 805,
+            "violation": null
+          },
+          "v0": {
+            "size": 429,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 803,
+            "violation": null
+          },
+          "v1": {
+            "size": 433,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3663,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-only",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 2783,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1551,
+            "violation": null
+          },
+          "v0": {
+            "size": 2785,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1553,
+            "violation": null
+          },
+          "v1": {
+            "size": 2789,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 1307,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 4063,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2831,
+            "violation": null
+          },
+          "v0": {
+            "size": 4065,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2833,
+            "violation": null
+          },
+          "v1": {
+            "size": 4069,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 27,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 4095,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2863,
+            "violation": null
+          },
+          "v0": {
+            "size": 4097,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -2865,
+            "violation": null
+          },
+          "v1": {
+            "size": 4101,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -5,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-only",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8219,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6987,
+            "violation": null
+          },
+          "v0": {
+            "size": 8221,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6989,
+            "violation": null
+          },
+          "v1": {
+            "size": 8225,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -4129,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8219,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6987,
+            "violation": null
+          },
+          "v0": {
+            "size": 8221,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6989,
+            "violation": null
+          },
+          "v1": {
+            "size": 8225,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -4129,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 8251,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -7019,
+            "violation": null
+          },
+          "v0": {
+            "size": 8253,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -7021,
+            "violation": null
+          },
+          "v1": {
+            "size": 8257,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -4161,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-only",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1029,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 203,
+            "violation": null
+          },
+          "v0": {
+            "size": 1031,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 201,
+            "violation": null
+          },
+          "v1": {
+            "size": 1035,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3061,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1894,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -662,
+            "violation": null
+          },
+          "v0": {
+            "size": 1896,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -664,
+            "violation": null
+          },
+          "v1": {
+            "size": 1900,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2196,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 1926,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -694,
+            "violation": null
+          },
+          "v0": {
+            "size": 1928,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -696,
+            "violation": null
+          },
+          "v1": {
+            "size": 1932,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 2164,
+            "violation": null
+          }
+        }
+      ]
+    },
+    {
+      "template": {
+        "name": "three-signers",
+        "signers": 3,
+        "addresses": 8,
+        "instructions": [
+          {
+            "accounts": 6,
+            "data_bytes": 40
+          },
+          {
+            "accounts": 4,
+            "data_bytes": 20
+          }
+        ],
+        "lookups": [],
+        "config_bits": 0
+      },
+      "notice": "These are models, not a Solana specification. No public wire format exists for post-quantum signatures or keys. Results do not mean a transaction is valid on Solana.",
+      "rows": [
+        {
+          "scheme": "ed25519",
+          "model": null,
+          "public_key_len": 32,
+          "signature_len": 64,
+          "legacy": {
+            "size": 562,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 670,
+            "violation": null
+          },
+          "v0": {
+            "size": 564,
+            "limit": 1232,
+            "fits": true,
+            "headroom": 668,
+            "violation": null
+          },
+          "v1": {
+            "size": 568,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 3528,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-only",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 7630,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6398,
+            "violation": null
+          },
+          "v0": {
+            "size": 7632,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -6400,
+            "violation": null
+          },
+          "v1": {
+            "size": 7636,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -3540,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 11470,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -10238,
+            "violation": null
+          },
+          "v0": {
+            "size": 11472,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -10240,
+            "violation": null
+          },
+          "v1": {
+            "size": 11476,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -7380,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "ml-dsa44",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 1312,
+          "signature_len": 2420,
+          "legacy": {
+            "size": 11566,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -10334,
+            "violation": null
+          },
+          "v0": {
+            "size": 11568,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -10336,
+            "violation": null
+          },
+          "v1": {
+            "size": 11572,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -7476,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-only",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 23938,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22706,
+            "violation": null
+          },
+          "v0": {
+            "size": 23940,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22708,
+            "violation": null
+          },
+          "v1": {
+            "size": 23944,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -19848,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 23938,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22706,
+            "violation": null
+          },
+          "v0": {
+            "size": 23940,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22708,
+            "violation": null
+          },
+          "v1": {
+            "size": 23944,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -19848,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "slh-dsa-sha2-128s",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 32,
+          "signature_len": 7856,
+          "legacy": {
+            "size": 24034,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22802,
+            "violation": null
+          },
+          "v0": {
+            "size": 24036,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -22804,
+            "violation": null
+          },
+          "v1": {
+            "size": 24040,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -19944,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-only",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 2368,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1136,
+            "violation": null
+          },
+          "v0": {
+            "size": 2370,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -1138,
+            "violation": null
+          },
+          "v1": {
+            "size": 2374,
+            "limit": 4096,
+            "fits": true,
+            "headroom": 1722,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-replace-address",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 4963,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -3731,
+            "violation": null
+          },
+          "v0": {
+            "size": 4965,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -3733,
+            "violation": null
+          },
+          "v1": {
+            "size": 4969,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -873,
+            "violation": null
+          }
+        },
+        {
+          "scheme": "falcon512",
+          "model": "signature-and-key-in-addition",
+          "public_key_len": 897,
+          "signature_len": 666,
+          "legacy": {
+            "size": 5059,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -3827,
+            "violation": null
+          },
+          "v0": {
+            "size": 5061,
+            "limit": 1232,
+            "fits": false,
+            "headroom": -3829,
+            "violation": null
+          },
+          "v1": {
+            "size": 5065,
+            "limit": 4096,
+            "fits": false,
+            "headroom": -969,
+            "violation": null
+          }
+        }
+      ]
+    }
+  ],
+  "bench": {
+    "iterations": 20,
+    "build": "release",
+    "machine": "macos aarch64, 10 logical cores, cpu Apple M5",
+    "libraries": [
+      {
+        "name": "ed25519-dalek",
+        "version": "3.0.0"
+      },
+      {
+        "name": "ml-dsa",
+        "version": "0.1.3"
+      },
+      {
+        "name": "slh-dsa",
+        "version": "0.2.0"
+      },
+      {
+        "name": "fn-dsa",
+        "version": "0.4.0"
+      }
+    ],
+    "rows": [
+      {
+        "scheme": "ed25519",
+        "keygen": {
+          "min_ns": 15166,
+          "median_ns": 15291,
+          "max_ns": 129625
+        },
+        "sign": {
+          "min_ns": 14333,
+          "median_ns": 14458,
+          "max_ns": 30708
+        },
+        "verify": {
+          "min_ns": 34875,
+          "median_ns": 35667,
+          "max_ns": 66791
+        }
+      },
+      {
+        "scheme": "ml-dsa44",
+        "keygen": {
+          "min_ns": 66791,
+          "median_ns": 75709,
+          "max_ns": 164291
+        },
+        "sign": {
+          "min_ns": 84167,
+          "median_ns": 204625,
+          "max_ns": 634667
+        },
+        "verify": {
+          "min_ns": 60792,
+          "median_ns": 69333,
+          "max_ns": 119833
+        }
+      },
+      {
+        "scheme": "slh-dsa-sha2-128s",
+        "keygen": {
+          "min_ns": 7230208,
+          "median_ns": 7349708,
+          "max_ns": 11269500
+        },
+        "sign": {
+          "min_ns": 54562292,
+          "median_ns": 55240625,
+          "max_ns": 96913333
+        },
+        "verify": {
+          "min_ns": 55083,
+          "median_ns": 60084,
+          "max_ns": 71292
+        }
+      },
+      {
+        "scheme": "falcon512",
+        "keygen": {
+          "min_ns": 2002042,
+          "median_ns": 2570042,
+          "max_ns": 6429166
+        },
+        "sign": {
+          "min_ns": 91709,
+          "median_ns": 99750,
+          "max_ns": 106875
+        },
+        "verify": {
+          "min_ns": 13208,
+          "median_ns": 13750,
+          "max_ns": 17375
+        }
+      }
+    ]
+  }
+}

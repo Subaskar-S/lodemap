@@ -1,0 +1,113 @@
+{
+  "schema_version": "0.1.0",
+  "tool_version": "0.0.0",
+  "formula_version": "v0.1",
+  "target": {
+    "address": "BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL",
+    "kind": "stake-account",
+    "cluster": "mainnet-beta"
+  },
+  "slot": 481303456,
+  "findings": [
+    {
+      "id": "LODE-WDR-001",
+      "authority": {
+        "role": "withdrawer",
+        "key": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+        "control": {
+          "class": "pda",
+          "unresolved": true
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL",
+            "slot": 481303456,
+            "note": "stake account: withdrawer"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+            "slot": 481307217,
+            "note": "system-owned account with no data; address is off the Ed25519 curve"
+          }
+        ]
+      },
+      "value": {
+        "lamports": "75460779310769",
+        "tokens": []
+      },
+      "basis": "observed",
+      "score": 3200,
+      "factors": {
+        "role_weight": 8000,
+        "control_factor": 4000,
+        "value_factor": 10000,
+        "value_input": "measured"
+      }
+    },
+    {
+      "id": "LODE-STK-001",
+      "authority": {
+        "role": "staker",
+        "key": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+        "control": {
+          "class": "pda",
+          "unresolved": true
+        },
+        "evidence": [
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL",
+            "slot": 481303456,
+            "note": "stake account: staker"
+          },
+          {
+            "rpc_method": "getAccountInfo",
+            "account": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+            "slot": 481307217,
+            "note": "system-owned account with no data; address is off the Ed25519 curve"
+          }
+        ]
+      },
+      "value": {
+        "lamports": "75460779310769",
+        "tokens": []
+      },
+      "basis": "observed",
+      "score": 2000,
+      "factors": {
+        "role_weight": 5000,
+        "control_factor": 4000,
+        "value_factor": 10000,
+        "value_input": "measured"
+      }
+    }
+  ],
+  "plan": [
+    {
+      "order": 1,
+      "finding_id": "LODE-WDR-001",
+      "action": "Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.",
+      "rationale": "Finding LODE-WDR-001 scored 32.0 of 100 (withdrawer). Evidence: getAccountInfo on BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL at slot 481303456. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    },
+    {
+      "order": 2,
+      "finding_id": "LODE-STK-001",
+      "action": "Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.",
+      "rationale": "Finding LODE-STK-001 scored 20.0 of 100 (staker). Evidence: getAccountInfo on BgKUXdS29YcHCFrPm5M8oLHiTzZaMDjsebggjoaQ6KFL at slot 481303456. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
+    }
+  ],
+  "signature_dependencies": [],
+  "limitations": [
+    "Offline replay: this report was built from recorded RPC responses (2026-12-13), not from a live cluster.",
+    "Stake lockup custodians are not reported.",
+    "The stake account is initialised but not delegated.",
+    "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
+    "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",
+    "Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.",
+    "Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.",
+    "Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.",
+    "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured."
+  ]
+}
