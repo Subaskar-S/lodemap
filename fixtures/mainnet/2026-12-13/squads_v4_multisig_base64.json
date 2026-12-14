@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "cluster": "mainnet-beta",
+    "commitment": "finalized",
+    "recorded_at_utc": "2026-12-14T06:06:32+00:00",
+    "recorder": "phase-3 one-off script",
+    "rpc_endpoint_class": "public (api.mainnet-beta.solana.com)"
+  },
+  "request": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "getAccountInfo",
+    "params": [
+      "13jf4wtZ58rEyivwCEzBdy2NN4WSqdXRQZeGxn6jTau",
+      {
+        "commitment": "finalized",
+        "encoding": "base64"
+      }
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 481303471
+      },
+      "value": {
+        "data": [
+          "4HR5ukShT+z6dalLTT6JQBmfNaxzADFr6UGL1onRuJyYkulvpDlXmgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAQAAAAAAAAAAAAAAAAAAAAEDxqVNHjYohihPimBYZn0BCcfTrFl7vJzF2iHDe3X5af4DAAAAFvNDdmeB4RqG9IXk0BfuuZOfr28u2i/lPrUIMwhe2PMCxrbGs6NJfsxnQYEK9rfM99WJVf0nGGXOHuWo5OamddMH6E6Bz6j3oxs0d9vnTiQ8iYRyF76Vh7NXPPCwto1kUBoH",
+          "base64"
+        ],
+        "executable": false,
+        "lamports": 2498640,
+        "owner": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+        "rentEpoch": 18446744073709551615,
+        "space": 231
+      }
+    },
+    "id": 1
+  }
+}

@@ -8,7 +8,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [x] 0.3 Choose Solana crates and RPC approach (ADR 0002). Spike: on-curve check and layouts decoded from real accounts.
 - [x] 0.4 Cargo workspace, toolchain pin, `rustfmt.toml`, `deny.toml`, `LICENSE`, `SECURITY.md`, `README.md`, `ROADMAP.md`.
 - [x] 0.5 CI workflow: format, clippy `-D warnings`, test, doc, `cargo deny`, `cargo audit`, web gates, and `actionlint`. All jobs green on GitHub.
-- [ ] 0.6 Probe RPC feasibility and record fixtures. Done: program, programdata, authority owner, USDC and PYUSD mints, SPL multisig. **Still missing:** a stake account, a wallet with token holdings, a Squads multisig (needed in Phase 3).
+- [x] 0.6 Probe RPC feasibility and record fixtures: program, programdata, authority owner, USDC and PYUSD mints, SPL multisig (2026-12-12); stake account, wallet with token holdings, Squads v4 multisig (2026-12-13).
 - [x] 0.7 Tooling config: workspace lints, `taplo`, `.editorconfig`, `typos`, `markdownlint`, `lefthook`, PR template, CODEOWNERS, Conventional Commits check.
 - [x] 0.8 Web tooling: pinned Node and pnpm, strict `tsconfig`, ESLint flat config, Prettier, Vitest. Playwright, axe and Lighthouse CI are added in Phase 8.
 - [~] 0.9 Contract pipeline. Done: JSON Schema generated from Rust (`docs/schema/report.schema.json`, drift test), TypeScript types generated from it (`web/lib/generated/report.ts`, `pnpm gen:types:check` in CI). Open: OpenAPI (`utoipa`) when the API exists in Phase 8.
