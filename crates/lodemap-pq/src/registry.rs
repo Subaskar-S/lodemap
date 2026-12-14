@@ -1,9 +1,10 @@
 //! Scheme registry with the sizes fixed by each standard.
 
+use schemars::JsonSchema;
 use serde::Serialize;
 
 /// Standardisation status of a scheme.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum Status {
@@ -14,7 +15,7 @@ pub enum Status {
 }
 
 /// A signature scheme Lodemap measures.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum Scheme {

@@ -10,7 +10,8 @@ mod scan;
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use lodemap_pq::{
-    FitTable, FormatFit, LIBRARIES, Scheme, Status, Template, analyze, bench, examples, measure,
+    FitTable, FormatFit, LIBRARIES, Scheme, Status, Template, analyze, bench, bench_report,
+    examples, lab_data, measure,
 };
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -71,6 +72,15 @@ enum Pq {
         #[arg(long)]
         json: bool,
     },
+    /// Print sizes, fit tables and optional timings as one JSON document for the web app.
+    Lab {
+        /// Include timings with this many runs per operation (1 to 1000). Use a release build.
+        #[arg(long, value_parser = clap::value_parser!(u32).range(1..=1000))]
+        bench_iterations: Option<u32>,
+        /// Write the JSON to this file instead of standard output.
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
     /// Time keygen, sign and verify and print the machine and library versions.
     Bench {
         /// Runs per operation (1 to 1000). Medians are reported.
@@ -97,6 +107,9 @@ fn run() -> Result<ExitCode> {
             done()
         }
         Command::Pq(Pq::Sizes) => sizes().and_then(|()| done()),
+        Command::Pq(Pq::Lab { bench_iterations, out }) => {
+            run_lab(bench_iterations, out.as_deref()).and_then(|()| done())
+        }
         Command::Pq(Pq::Bench { iterations }) => run_bench(iterations).and_then(|()| done()),
         Command::Pq(Pq::Fit { template, example, json }) => {
             run_fit(template, example, json).and_then(|()| done())
@@ -104,6 +117,22 @@ fn run() -> Result<ExitCode> {
     }
 }
 
+fn run_lab(bench_iterations: Option<u32>, out: Option<&std::path::Path>) -> Result<()> {
+    let timings = bench_iterations
+        .map(|n| bench_report(n, machine(), !cfg!(debug_assertions)))
+        .transpose()
+        .context("timing the schemes")?;
+    let data = lab_data(timings).context("building the lab data")?;
+    let mut text = serde_json::to_string_pretty(&data).context("encoding JSON")?;
+    text.push('\n');
+    match out {
+        Some(path) => {
+            std::fs::write(path, text).with_context(|| format!("writing {}", path.display()))?;
+        }
+        None => print!("{text}"),
+    }
+    Ok(())
+}
 fn sizes() -> Result<()> {
     println!("{:<20} {:>12} {:>16}  status", "scheme", "public key", "signature");
     for scheme in Scheme::ALL {

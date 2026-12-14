@@ -9,6 +9,7 @@
 //! a transaction "is valid on Solana".
 
 use crate::{Error, Scheme};
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// Size limit of legacy and v0 transactions in bytes (`PACKET_DATA_SIZE`).
@@ -34,7 +35,7 @@ pub const NOTICE: &str = "These are models, not a Solana specification. No publi
 exists for post-quantum signatures or keys. Results do not mean a transaction is valid on Solana.";
 
 /// One instruction of a template.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct InstructionTemplate {
     /// Number of account indexes the instruction lists.
@@ -44,7 +45,7 @@ pub struct InstructionTemplate {
 }
 
 /// One v0 address table lookup of a template.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LookupTemplate {
     /// Writable indexes loaded from the table.
@@ -54,7 +55,7 @@ pub struct LookupTemplate {
 }
 
 /// A transaction shape: counts only, no real accounts or keys.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Template {
     /// Short name shown in output.
@@ -74,7 +75,7 @@ pub struct Template {
 }
 
 /// Modelling assumption for carrying a post-quantum signature (ADR 0004).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum FitModel {
@@ -117,7 +118,7 @@ impl FitModel {
 }
 
 /// Size of a template in one format.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, JsonSchema)]
 pub struct FormatFit {
     /// Serialized size in bytes.
     pub size: u64,
@@ -132,7 +133,7 @@ pub struct FormatFit {
 }
 
 /// Result for one scheme under one model.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, JsonSchema)]
 pub struct FitRow {
     /// Scheme.
     pub scheme: Scheme,
@@ -151,7 +152,7 @@ pub struct FitRow {
 }
 
 /// Fit results for one template.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, JsonSchema)]
 pub struct FitTable {
     /// Template analysed.
     pub template: Template,

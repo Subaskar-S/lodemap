@@ -22,6 +22,21 @@ fn pq_sizes_prints_standard_sizes() {
 }
 
 #[test]
+fn pq_lab_prints_one_json_document_without_timings_by_default() {
+    let out = run(&["pq", "lab"]);
+    assert!(out.status.success());
+    let json: serde_json::Value = serde_json::from_str(&stdout(&out)).unwrap();
+    assert_eq!(json["sizes"].as_array().unwrap().len(), 4);
+    assert_eq!(json["bench"], serde_json::Value::Null);
+}
+
+#[test]
+fn pq_lab_rejects_zero_iterations() {
+    let out = run(&["pq", "lab", "--bench-iterations", "0"]);
+    assert!(!out.status.success());
+}
+
+#[test]
 fn pq_fit_example_shows_models_and_the_notice() {
     let out = run(&["pq", "fit", "--example", "sol-transfer"]);
     assert!(out.status.success());

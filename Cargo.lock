@@ -1672,6 +1672,7 @@ dependencies = [
  "ml-dsa",
  "rand",
  "rand_core 0.6.4",
+ "schemars",
  "serde",
  "serde_json",
  "slh-dsa",
