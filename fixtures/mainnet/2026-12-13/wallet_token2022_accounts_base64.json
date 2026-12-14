@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "cluster": "mainnet-beta",
+    "commitment": "finalized",
+    "recorded_at_utc": "2026-12-14T06:06:41+00:00",
+    "recorder": "phase-3 one-off script",
+    "rpc_endpoint_class": "public (api.mainnet-beta.solana.com)"
+  },
+  "request": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "getTokenAccountsByOwner",
+    "params": [
+      "5eosrve6LktMZgVNszYzebgmmC7BjLK8NoWyRQtcmGTF",
+      {
+        "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      },
+      {
+        "commitment": "finalized",
+        "encoding": "base64"
+      }
+    ]
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "slot": 481303516,
+        "apiVersion": "4.5.0-rc.1+cloudbreak0.3.0-dev.gitb16e70f.grpc18.0.0-rc6"
+      },
+      "value": [
+        {
+          "pubkey": "JD1BE2TWoBTvnSWkposV1LdNgTTpLNUk7o2M6iNRLrf8",
+          "account": {
+            "lamports": 2157600,
+            "data": [
+              "jEMO9LW/g0xf1v0NT+5XU/oAlfEIEmjWVefGmKI+vbRFHj3VDTt7hTYEXCt6wuwllHPrwlrjvL4fvrF9UvvHvgCzP3EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAACAAgAAAAAAAAAAAA=",
+              "base64"
+            ],
+            "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "executable": false,
+            "rentEpoch": 18446744073709551615,
+            "space": 182
+          }
+        }
+      ]
+    },
+    "id": 1
+  }
+}

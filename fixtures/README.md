@@ -21,7 +21,19 @@ Recorded on 12 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized
 | `usdc_mint_authority_base64.json`, `usdc_freeze_authority_base64.json` | USDC authorities | SPL Token multisig, 2 of 4 |
 | `pyusd_token2022_mint_*.json` | PYUSD mint `2b1kV6Dk...4GXo` | Token-2022 mint with many extension authorities |
 
-Not yet recorded: a stake account, a wallet with token holdings, and a Squads multisig. They are needed in Phase 3.
+## `mainnet/2026-12-13/`
+Recorded on 13 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized` commitment, slots 481,303,442 to 481,303,516, by a one-off Phase 3 script. All requests use `base64` encoding.
+
+| File | Account | Why it matters |
+|---|---|---|
+| `get_slot_finalized.json` | n/a | Slot reference |
+| `stake_account_base64.json` | `BgKUXdS2...6KFL` | Stake program account, 200 bytes, state 1 (initialized, not delegated). Staker and withdrawer are the same address. Found as the reserve of a public SPL stake pool. A delegated stake account is not covered yet |
+| `squads_v4_multisig_base64.json` | `13jf4wtZ...jTau` | Squads v4 multisig, 231 bytes, threshold 2 of 3 members, time lock 0, no config authority. Found by listing program accounts with the account discriminator and taking the first account with at least 3 members. Layout length checked: 8 + 32 + 32 + 2 + 4 + 8 + 8 + 33 + 1 + 4 + 3 * 33 = 231 |
+| `wallet_account_base64.json` | `5eosrve6...mGTF` | System-owned wallet with a SOL balance. Found as a key stored in a public stake pool account |
+| `wallet_token_accounts_base64.json` | same wallet | 58 SPL Token accounts of 165 bytes each |
+| `wallet_token2022_accounts_base64.json` | same wallet | One Token-2022 account of 182 bytes |
+
+The wallet and the multisig are real third-party accounts. Their addresses are public chain data. No result may name or judge their owners (see `.kiro/steering/product.md`).
 
 ## `kat/`
 `acvp-keygen.json`: known-answer vectors for key generation, copied unmodified from the NIST ACVP-Server repository (`gen-val/json-files`, commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`). Contains 25 ML-DSA-44 vectors (seed to public key) and 10 SLH-DSA-SHA2-128s vectors (seeds to public key). Falcon-512 has no vectors here: FN-DSA is a draft and no final vectors exist. Ed25519 uses RFC 8032 test vector 1, written in the test source.

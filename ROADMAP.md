@@ -15,7 +15,7 @@ Done:
 
 Open:
 - Contract pipeline Rust to OpenAPI to TypeScript (0.9), at the start of Phase 1 once domain types exist.
-- Fixtures still missing: a stake account, a wallet with token holdings, a Squads multisig (Phase 3).
+
 
 ## Changes of direction
 - PDA authorities are scored as indirect risk, not as safe (ADR 0003).
@@ -34,4 +34,4 @@ Open:
 - Legacy and v0 sizes match SDK serialization on eleven templates. v1 follows SIMD-0385 and v1 constraints (12 signatures, 64 addresses, 64 instructions) are reported.
 
 ## Next
-Phase 3: RPC client, fixtures recorder and scanners. First record the missing fixtures (stake account, token wallet, Squads multisig).
+Phase 3: RPC client, fixtures recorder and scanners. The missing fixtures (stake account, token wallet, Squads multisig) are recorded in `fixtures/mainnet/2026-12-13/`.
