@@ -32,6 +32,8 @@ export type LiveScanOutcome =
 /** What the scan needs. `fetchImpl` and `baseUrl` are injectable so tests need no network. */
 export interface ScanDependencies {
   readonly baseUrl: string | undefined;
+  /** Shared secret for the API. Sent as a bearer token, never to the browser. */
+  readonly token?: string | undefined;
   readonly fetchImpl?: typeof fetch;
   readonly timeoutMs?: number;
 }
@@ -48,6 +50,14 @@ export function apiBaseUrl(
   } catch {
     return undefined;
   }
+}
+
+/** Reads `LODEMAP_API_TOKEN`. Returns `undefined` when it is unset or blank. */
+export function apiToken(
+  raw: string | undefined = process.env.LODEMAP_API_TOKEN,
+): string | undefined {
+  const token = raw?.trim();
+  return token === undefined || token === '' ? undefined : token;
 }
 
 /** Parses a `Retry-After` value in seconds. HTTP dates are not used by the Lodemap API. */
@@ -71,7 +81,11 @@ export async function scanLive(
   try {
     response = await fetchImpl(`${deps.baseUrl}/scan`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json',
+        ...(deps.token ? { authorization: `Bearer ${deps.token}` } : {}),
+      },
       body: JSON.stringify(request),
       cache: 'no-store',
       signal: AbortSignal.timeout(deps.timeoutMs ?? SCAN_TIMEOUT_MS),

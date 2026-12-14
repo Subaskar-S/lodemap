@@ -8,7 +8,8 @@ needs a fixed contract so it can be built and tested now, and so the API can be 
 
 ## Decision
 
-The web server (never the browser) calls `POST {LODEMAP_API_URL}/scan` with
+The web server (never the browser) calls `POST {LODEMAP_API_URL}/scan`, with `Authorization: Bearer
+{LODEMAP_API_TOKEN}` when a token is set (ADR 0010), and with
 `{ "address": string, "cluster": "mainnet-beta" | "devnet" }`. `LODEMAP_API_URL` is an environment
 variable. When it is unset, the site says live scanning is off and offers only recorded reports.
 

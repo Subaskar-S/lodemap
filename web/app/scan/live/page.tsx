@@ -4,7 +4,7 @@ import { DataModeBanner } from '@/components/domain/DataModeBanner';
 import { ReportView } from '@/components/domain/ReportView';
 import { ScanProblem } from '@/components/domain/ScanProblem';
 import { checkAddress } from '@/lib/address';
-import { apiBaseUrl, parseCluster, scanLive } from '@/lib/api';
+import { apiBaseUrl, apiToken, parseCluster, scanLive } from '@/lib/api';
 import type { Metadata } from 'next';
 
 interface PageProps {
@@ -37,7 +37,10 @@ export default async function LiveScanPage({ searchParams }: PageProps) {
       </main>
     );
   }
-  const outcome = await scanLive({ address: check.address, cluster }, { baseUrl: apiBaseUrl() });
+  const outcome = await scanLive(
+    { address: check.address, cluster },
+    { baseUrl: apiBaseUrl(), token: apiToken() },
+  );
   if (outcome.kind !== 'ok') {
     return (
       <main id="main" className="mx-auto flex max-w-3xl flex-col gap-4 px-6 py-10">
