@@ -28,8 +28,9 @@ jobs:
 Pin the action to a commit SHA. `.github/workflows/lodemap-example.yml` runs it by hand against `examples/addresses.txt`.
 
 ## Inputs
+
 | Input | Default | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `addresses-file` | required | Repository-relative file, one address per line, `#` comments |
 | `cluster` | `mainnet-beta` | `mainnet-beta` or `devnet` |
 | `rpc-url` | empty | Private endpoint from a secret. Empty uses the public endpoint, which rate limits |
@@ -42,11 +43,13 @@ Pin the action to a commit SHA. `.github/workflows/lodemap-example.yml` runs it 
 Outputs: `exit-code` (0 ok, 1 a finding reached `fail-on`, 2 error) and `sarif-file`.
 
 ## How it works
+
 1. Builds `lodemap` from the action's own source with the pinned toolchain (`cargo install --locked`). The first run takes several minutes. No binary release exists yet.
 2. Runs `lodemap scan --list ... --format sarif --sarif-artifact <addresses-file>` through `action/run.sh`. Code scanning shows a result only when it has a physical location in the repository, so every result points at the address list (checked against GitHub's SARIF documentation on 14 Dec 2026).
 3. Uploads the SARIF with `github/codeql-action/upload-sarif` (pinned by SHA), even when `fail-on` fails the job.
 4. Fails the job with the scan's exit code if it was not 0.
 
 ## Notes
+
 - Results appear in the repository's security tab. Results about addresses you do not control are visible to everyone who can read that tab. Do not publish results about third-party projects without a disclosure process.
 - The script was tested locally with a live RPC endpoint. It has not yet run on GitHub.

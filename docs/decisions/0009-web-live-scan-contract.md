@@ -14,7 +14,7 @@ The web server (never the browser) calls `POST {LODEMAP_API_URL}/scan`, with `Au
 variable. When it is unset, the site says live scanning is off and offers only recorded reports.
 
 | Answer | Meaning on the page |
-|---|---|
+| --- | --- |
 | 200, JSON `Report`, header `x-lodemap-data-mode: live` or `recorded` | Report page with a live or recorded banner. A missing or unknown header is an error. |
 | 404 | No account at this address on this cluster. The page offers the other cluster. |
 | 429 with `Retry-After` in seconds | Rate limited. The page shows the wait time. |
