@@ -77,6 +77,7 @@ Done (recorded data only, nothing is fetched live):
 - Tests: 137 Vitest tests including Testing Library component tests.
 - Live scan path on the web server (ADR 0009): `/scan/live`, typed errors for unconfigured, not found, rate limited, timeout, unreachable and invalid answers; loading state; cluster choice. Needs the API to run for real.
 - Export menu (JSON download, print, CLI commands for other formats) and finding pages `/scan/[id]/finding/[findingId]` for recorded reports.
+- `lodemap-api` (ADR 0010): a library plus one function, `POST /scan`, behind a bearer token. It reuses the CLI's scan, signature-dependency check and JSON renderer. 15 offline tests. Checked live on 14 Dec 2026: wallet scan, program scan (27 s) and a missing account, all through the website.
 - `web/scripts/dev-live-adapter.mjs` runs the real `lodemap scan` CLI behind the ADR 0009 contract for local use. Checked on 14 Dec 2026 against mainnet-beta: a wallet scan in about 3 s and an upgradeable program scan in about 30 s, both shown as live data. One scan at a time, so it is not for production.
 - Playwright with axe on a production build: 46 browser tests. The light `--risk-elevated` token was darkened because axe found 4.11:1 on the page background.
 Changes of direction:
