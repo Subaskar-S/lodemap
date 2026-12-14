@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: Phase 6 (scanners, scoring, reports, `lodemap scan` and signature-dependency checks). The web dashboard, the GitHub Action and the CBOM export are not built yet. Nothing here is a security product.
+> Status: Phase 7 (scanners, scoring, reports, `lodemap scan`, signature-dependency checks and a GitHub Action). The web dashboard and the CBOM export are not built yet. Nothing here is a security product.
 
 ## What it will do
 Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, Markdown, HTML and SARIF. A CycloneDX CBOM export is planned.
@@ -48,6 +48,9 @@ cargo run -p lodemap-cli -- scan JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
 
 ## Documentation
 - CLI and report formats: `docs/cli.md`
+- Architecture, threat model, limitations: `docs/architecture.md`, `docs/threat-model.md`, `docs/limitations.md`
+- GitHub Action: `docs/github-action.md`
+- Demo and write-up: `docs/demo.md`, `docs/writeup.md`
 - Signature-dependency checks: `docs/signature-dependencies.md`
 - Scoring method: `docs/methodology.md`
 - Report schema: `docs/schema/report.schema.json` (generated from Rust, checked in CI)

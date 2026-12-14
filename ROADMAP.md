@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 6 complete (signature dependencies); Phase 7 next
+## Current phase: 7 in progress (integration and packaging); Phase 8 next
 
 Done:
 - Specification and engineering standards.
@@ -52,12 +52,20 @@ Open:
 - `lodemap-report`: JSON, Markdown, HTML (static, no JavaScript, escaped) and SARIF 2.1.0. SARIF output is validated against the official schema in tests. Snapshot tests with `insta`.
 - `lodemap scan`: one address or `--list` with bounded concurrency, `--format`, `--out`, `--fail-on`, exit codes 0, 1, 2. A live scan of the Jupiter program matched the recorded fixture result. See `docs/cli.md`.
 - `--fixtures` replays recorded responses offline; reports say so in their limitations.
-- Open: CycloneDX CBOM export (ADR 0005) has no task in Phase 5 yet. Whether GitHub code scanning needs a SARIF physical location is `[VERIFY]` until Phase 7.
+- Open: CycloneDX CBOM export (ADR 0005) has no task in Phase 5 yet. GitHub code scanning needs a SARIF physical location (verified against GitHub's SARIF documentation on 14 Dec 2026), so `--sarif-artifact` exists.
 ## Phase 6 (done)
 - `lodemap-core::scan::sigdep`: bounded sample of recent transactions for the Ed25519 precompile (`observed`, co-occurrence only) and a byte-pattern search of the program binary (`heuristic`). Neither is scored. Bounds: 1 to 100 transactions, 30 s, 10 MiB. Failures become limitations. See `docs/signature-dependencies.md` and ADR 0007.
 - `RpcClient` gained `getSignaturesForAddress` and `getTransaction` (reduced to program ids). `Report` gained `signature_dependencies`; schema and TypeScript types regenerated.
 - `lodemap scan` runs it for programs (`--sample`, `--no-signature-scan`); Markdown, HTML and SARIF show it.
 - New fixtures in `fixtures/mainnet/2026-12-14/` (one program, its transaction sample and binary).
 - Findings from real data: the binaries of two programs that use the precompile contain none of the text patterns, so the binary check often finds little. The report says so.
+## Phase 7 (in progress)
+Done:
+- GitHub Action (`action.yml`, `action/run.sh`) that builds from source, scans a list, uploads SARIF and fails with the scan's exit code. The script was run locally against a live endpoint (exit codes 0 and 1, SARIF with a physical location). It has not yet run on GitHub. Example workflow `.github/workflows/lodemap-example.yml`. See `docs/github-action.md`.
+- `docs/architecture.md`, `docs/threat-model.md`, `docs/limitations.md`, `docs/writeup.md`, `docs/demo.md` and `scripts/demo.sh` (offline, reproducible from recorded fixtures).
+Open (need the maintainer):
+- 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
+- 7.6 Demo video.
+- First run of the Action on GitHub, and a check that a stranger can reproduce the demo in under 10 minutes on a clean machine.
 ## Next
-Phase 7: GitHub Action, architecture, threat model and limitations docs, curated public scans (aggregate only), demo, write-up.
+Phase 8: report API and web dashboard (read-only), then Phase 8b deployment.
