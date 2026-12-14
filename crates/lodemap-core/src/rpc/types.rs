@@ -43,3 +43,27 @@ pub struct TokenAccount {
     /// Raw account.
     pub account: Account,
 }
+
+/// One entry of `getSignaturesForAddress`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SignatureInfo {
+    /// Transaction signature, base58.
+    pub signature: String,
+    /// Slot the transaction was confirmed in.
+    pub slot: Slot,
+    /// True if the transaction failed.
+    pub failed: bool,
+}
+
+/// What Lodemap reads from a transaction: its slot and the programs its top-level
+/// instructions call. Instruction data and balances are never read.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TransactionSummary {
+    /// Slot of the transaction.
+    pub slot: Slot,
+    /// True if the transaction failed.
+    pub failed: bool,
+    /// Program of each top-level instruction, in order. Program ids are always static
+    /// account keys, so address lookup tables do not hide them.
+    pub program_ids: Vec<Address>,
+}

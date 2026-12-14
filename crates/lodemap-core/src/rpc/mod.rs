@@ -16,4 +16,4 @@ pub use error::RpcError;
 pub use fixture::FixtureTransport;
 pub use http::{HttpConfig, HttpTransport};
 pub use recording::{RecordMeta, RecordingTransport};
-pub use types::{Account, DataSlice, Response, TokenAccount};
+pub use types::{Account, DataSlice, Response, SignatureInfo, TokenAccount, TransactionSummary};

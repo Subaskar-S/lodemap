@@ -1,6 +1,8 @@
 //! Typed, read-only RPC methods on top of a [`Transport`].
 
-use super::{Account, DataSlice, Response, RpcError, TokenAccount};
+use super::{
+    Account, DataSlice, Response, RpcError, SignatureInfo, TokenAccount, TransactionSummary,
+};
 use crate::model::{Address, Slot};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -67,6 +69,26 @@ pub trait RpcClient: Send + Sync {
         owner: &Address,
         token_program: &Address,
     ) -> impl Future<Output = Result<Response<Vec<TokenAccount>>, RpcError>> + Send;
+    /// `getSignaturesForAddress`: the most recent signatures that involve `address`, newest first.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`RpcError`] on transport failure or an unexpected response.
+    fn get_signatures_for_address(
+        &self,
+        address: &Address,
+        limit: u32,
+    ) -> impl Future<Output = Result<Vec<SignatureInfo>, RpcError>> + Send;
+    /// `getTransaction`, reduced to a [`TransactionSummary`]. `None` if the cluster no longer
+    /// has the transaction.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`RpcError`] on transport failure or an unexpected response.
+    fn get_transaction_summary(
+        &self,
+        signature: &str,
+    ) -> impl Future<Output = Result<Option<TransactionSummary>, RpcError>> + Send;
 }
 
 /// [`RpcClient`] implementation over any [`Transport`].
@@ -121,6 +143,43 @@ struct RawTokenAccount {
     account: RawAccount,
 }
 
+#[derive(Deserialize)]
+struct RawSignature {
+    signature: String,
+    slot: u64,
+    err: Option<Value>,
+}
+#[derive(Deserialize)]
+struct RawInstruction {
+    #[serde(rename = "programIdIndex")]
+    program_id_index: usize,
+}
+#[derive(Deserialize)]
+struct RawMessage {
+    #[serde(rename = "accountKeys")]
+    account_keys: Vec<String>,
+    instructions: Vec<RawInstruction>,
+}
+#[derive(Deserialize)]
+struct RawTransactionBody {
+    message: RawMessage,
+}
+#[derive(Deserialize)]
+struct RawMeta {
+    err: Option<Value>,
+}
+#[derive(Deserialize)]
+struct RawTransaction {
+    slot: u64,
+    transaction: RawTransactionBody,
+    meta: Option<RawMeta>,
+}
+/// A signature is base58 text of 64 bytes, which is 64 to 88 characters. Anything else
+/// is refused before it is put into a request.
+fn valid_signature(text: &str) -> bool {
+    const ALPHABET: &str = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    (64..=88).contains(&text.len()) && text.chars().all(|c| ALPHABET.contains(c))
+}
 fn parse<V: for<'de> Deserialize<'de>>(value: Value, what: &str) -> Result<V, RpcError> {
     serde_json::from_value(value).map_err(|e| RpcError::Malformed(format!("{what}: {e}")))
 }
@@ -198,5 +257,65 @@ impl<T: Transport> RpcClient for Rpc<T> {
             })
             .collect::<Result<Vec<_>, RpcError>>()?;
         Ok(Response { slot: Slot(raw.context.slot), value: accounts })
+    }
+    async fn get_signatures_for_address(
+        &self,
+        address: &Address,
+        limit: u32,
+    ) -> Result<Vec<SignatureInfo>, RpcError> {
+        let params = json!([address.to_string(), { "limit": limit, "commitment": COMMITMENT }]);
+        let value = self.result("getSignaturesForAddress", params).await?;
+        let raw: Vec<RawSignature> = parse(value, "getSignaturesForAddress")?;
+        raw.into_iter()
+            .map(|item| {
+                if !valid_signature(&item.signature) {
+                    return Err(RpcError::Malformed(
+                        "getSignaturesForAddress: a signature is not valid base58".to_owned(),
+                    ));
+                }
+                Ok(SignatureInfo {
+                    signature: item.signature,
+                    slot: Slot(item.slot),
+                    failed: item.err.is_some(),
+                })
+            })
+            .collect()
+    }
+    async fn get_transaction_summary(
+        &self,
+        signature: &str,
+    ) -> Result<Option<TransactionSummary>, RpcError> {
+        if !valid_signature(signature) {
+            return Err(RpcError::Malformed("the signature is not valid base58".to_owned()));
+        }
+        let params = json!([
+            signature,
+            { "encoding": "json", "maxSupportedTransactionVersion": 0, "commitment": COMMITMENT }
+        ]);
+        let value = self.result("getTransaction", params).await?;
+        if value.is_null() {
+            return Ok(None);
+        }
+        let raw: RawTransaction = parse(value, "getTransaction")?;
+        let keys = &raw.transaction.message.account_keys;
+        let program_ids = raw
+            .transaction
+            .message
+            .instructions
+            .iter()
+            .map(|instruction| {
+                let key = keys.get(instruction.program_id_index).ok_or_else(|| {
+                    RpcError::Malformed(
+                        "getTransaction: an instruction points outside the account keys".to_owned(),
+                    )
+                })?;
+                address(key, "instruction program id")
+            })
+            .collect::<Result<Vec<_>, RpcError>>()?;
+        Ok(Some(TransactionSummary {
+            slot: Slot(raw.slot),
+            failed: raw.meta.is_none_or(|meta| meta.err.is_some()),
+            program_ids,
+        }))
     }
 }

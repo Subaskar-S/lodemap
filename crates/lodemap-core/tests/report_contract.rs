@@ -6,8 +6,9 @@
 
 use lodemap_core::model::{
     Address, Authority, AuthorityClass, AuthorityRole, Basis, BasisPoints, Cluster,
-    ControlStructure, Evidence, Finding, MultisigMember, PlanStep, Report, SCHEMA_VERSION,
-    ScoreFactors, Slot, Target, TargetKind, ValueInput,
+    ControlStructure, DependencyKind, Evidence, Finding, MultisigMember, PlanStep, Report,
+    SCHEMA_VERSION, ScoreFactors, SignatureDependency, SignatureSample, Slot, Target, TargetKind,
+    ValueInput,
 };
 use serde_json::Value;
 
@@ -75,6 +76,23 @@ fn sample_report() -> Report {
             finding_id: "LODE-MINT-001".to_owned(),
             action: "Review mint authority control".to_owned(),
             rationale: "Evidence: getAccountInfo on the multisig account".to_owned(),
+        }],
+        signature_dependencies: vec![SignatureDependency {
+            id: "LODE-DEP-001".to_owned(),
+            kind: DependencyKind::Ed25519PrecompileUse,
+            basis: Basis::Observed,
+            summary: "Illustrative value for contract testing only".to_owned(),
+            sample: Some(SignatureSample {
+                requested: 20,
+                examined: 20,
+                matching: 0,
+                matching_signatures: vec![],
+                newest_slot: Some(Slot(slot)),
+                oldest_slot: Some(Slot(slot)),
+            }),
+            references: vec![],
+            bytes_examined: None,
+            evidence: vec![],
         }],
         limitations: vec!["USD value unavailable".to_owned()],
     }
