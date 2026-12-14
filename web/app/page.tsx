@@ -8,6 +8,8 @@ import { findExample, listExamples } from '@/lib/examples';
 import { ROLE_LABELS, TARGET_KIND_LABELS, describeControl } from '@/lib/labels';
 import { keyStats } from '@/lib/report-stats';
 import { summarize } from '@/lib/summary';
+import { SizeHighlights } from '@/components/domain/SizeHighlights';
+import { loadRecordedLab } from '@/lib/pq-lab-data';
 
 const ANZA_POST = 'https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era';
 
@@ -33,6 +35,8 @@ const STEPS = [
 export default function HomePage() {
   const liveEnabled = apiBaseUrl() !== undefined;
   const examples = listExamples();
+  const lab = loadRecordedLab().data;
+  const legacyLimit = lab.fits[0]?.rows[0]?.legacy.limit;
   const hero = findExample('token-2022-mint') ?? examples[0];
   const recordedPaths = Object.fromEntries(
     examples.map((example) => [example.report.target.address, `/scan/${example.id}`]),
@@ -169,6 +173,9 @@ export default function HomePage() {
         </ul>
       </section>
 
+      {legacyLimit === undefined ? null : (
+        <SizeHighlights rows={lab.sizes} legacyLimit={legacyLimit} />
+      )}
       <section aria-labelledby="how-title" className="border-line mt-16 border-t pt-10">
         <h2 id="how-title" className="text-xl font-semibold">
           How a scan works
