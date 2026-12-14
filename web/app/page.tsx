@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AddressInput } from '@/components/domain/AddressInput';
+import { apiBaseUrl } from '@/lib/api';
 import { AuthorityMapView } from '@/components/domain/AuthorityMapView';
 import { RiskBadge } from '@/components/domain/RiskBadge';
 import { shortAddress } from '@/lib/address';
@@ -30,6 +31,7 @@ const STEPS = [
 ] as const;
 
 export default function HomePage() {
+  const liveEnabled = apiBaseUrl() !== undefined;
   const examples = listExamples();
   const hero = findExample('token-2022-mint') ?? examples[0];
   const recordedPaths = Object.fromEntries(
@@ -48,10 +50,11 @@ export default function HomePage() {
             authorities that control value or code, scores how each one is protected, and writes a
             migration plan. Every score links to its evidence.
           </p>
-          <AddressInput recordedPaths={recordedPaths} />
+          <AddressInput recordedPaths={recordedPaths} liveEnabled={liveEnabled} />
           <p className="text-muted text-sm">
-            Live scans need the Lodemap API, which is not deployed yet. Until then, open one of the
-            recorded reports below, all taken from real mainnet-beta responses.
+            {liveEnabled
+              ? 'Scans run on the server through the Lodemap API, read-only. The recorded reports below are real mainnet-beta responses replayed offline.'
+              : 'This server has no Lodemap API configured, so live scans are off. Open one of the recorded reports below, all taken from real mainnet-beta responses.'}
           </p>
         </div>
 

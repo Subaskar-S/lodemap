@@ -61,6 +61,7 @@ export default tseslint.config(
                 '@/lib/pq-lab-parse',
                 '@/lib/pq-lab-data',
                 '@/lib/examples',
+                '@/lib/api',
               ],
               allowTypeImports: true,
               message:
@@ -80,9 +81,14 @@ export default tseslint.config(
   },
   {
     // Node scripts run outside the browser and may use Node globals and the console.
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'e2e/**/*.mjs'],
     languageOptions: {
-      globals: { URL: 'readonly', process: 'readonly', console: 'readonly' },
+      globals: {
+        URL: 'readonly',
+        process: 'readonly',
+        console: 'readonly',
+        setTimeout: 'readonly',
+      },
     },
     rules: { 'no-console': 'off' },
   },

@@ -44,4 +44,17 @@ describe('AddressInput', () => {
     await user.click(screen.getByRole('button', { name: 'Scan address' }));
     expect(push).not.toHaveBeenCalled();
   });
+  it('opens a live scan with the chosen cluster when the server has an API', async () => {
+    const user = userEvent.setup();
+    push.mockClear();
+    render(<AddressInput recordedPaths={{ [MINT]: '/scan/example-mint' }} liveEnabled />);
+    await user.selectOptions(screen.getByLabelText('Cluster'), 'devnet');
+    await user.type(screen.getByLabelText('Solana address'), MINT);
+    await user.click(screen.getByRole('button', { name: 'Scan address' }));
+    expect(push).toHaveBeenCalledWith(`/scan/live?address=${MINT}&cluster=devnet`);
+  });
+  it('shows no cluster choice when live scanning is off', () => {
+    render(<AddressInput recordedPaths={{}} />);
+    expect(screen.queryByLabelText('Cluster')).toBeNull();
+  });
 });

@@ -15,11 +15,18 @@ const EvidenceContext = createContext<EvidenceContextValue | null>(null);
 interface EvidenceProviderProps {
   readonly findings: readonly Finding[];
   readonly formulaVersion: string;
+  /** Path of the report page when its findings have pages of their own. */
+  readonly findingBasePath?: string | undefined;
   readonly children: ReactNode;
 }
 
 /** Holds the one evidence drawer of a report page, so the map and the table can both open it. */
-export function EvidenceProvider({ findings, formulaVersion, children }: EvidenceProviderProps) {
+export function EvidenceProvider({
+  findings,
+  formulaVersion,
+  findingBasePath,
+  children,
+}: EvidenceProviderProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = findings.find((finding) => finding.id === selectedId) ?? null;
   const value = useMemo<EvidenceContextValue>(
@@ -36,6 +43,7 @@ export function EvidenceProvider({ findings, formulaVersion, children }: Evidenc
       <EvidenceDrawer
         finding={selected}
         formulaVersion={formulaVersion}
+        findingBasePath={findingBasePath}
         onClose={() => {
           setSelectedId(null);
         }}

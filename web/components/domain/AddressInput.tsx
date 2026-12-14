@@ -5,22 +5,29 @@ import { useId, useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { checkAddress } from '@/lib/address';
 
+const CLUSTER_CHOICES = ['mainnet-beta', 'devnet'] as const;
+
 interface AddressInputProps {
   /** Maps a valid address to the path of a recorded report, or `undefined` when none exists. */
   readonly recordedPaths: Readonly<Record<string, string>>;
+  /** True when the server has a Lodemap API to scan with. Decided on the server, never guessed. */
+  readonly liveEnabled?: boolean;
 }
 
 /**
- * Address field with validation as you type. Live scanning needs the Lodemap API (task 8.1), so a
- * valid address without a recorded report gets an explicit message and nothing is sent anywhere.
+ * Address field with validation as you type. With a Lodemap API a valid address opens a live scan.
+ * Without one, a valid address opens its recorded report if there is one and otherwise gets an
+ * explicit message. Nothing is sent from the browser: the scan page calls the API on the server.
  */
-export function AddressInput({ recordedPaths }: AddressInputProps) {
+export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInputProps) {
   const router = useRouter();
   const inputId = useId();
   const messageId = useId();
   const [value, setValue] = useState('');
   const [touched, setTouched] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [cluster, setCluster] = useState<(typeof CLUSTER_CHOICES)[number]>('mainnet-beta');
+  const clusterId = useId();
 
   const check = checkAddress(value);
   const error = touched && value.trim() !== '' && !check.ok ? check.reason : null;
@@ -30,13 +37,17 @@ export function AddressInput({ recordedPaths }: AddressInputProps) {
     setTouched(true);
     setNotice(null);
     if (!check.ok) return;
+    if (liveEnabled) {
+      router.push(`/scan/live?address=${encodeURIComponent(check.address)}&cluster=${cluster}`);
+      return;
+    }
     const path = recordedPaths[check.address];
     if (path) {
       router.push(path);
       return;
     }
     setNotice(
-      'Live scanning is not available yet. It needs the Lodemap API, which is not built. Open the recorded example to see a full report.',
+      'Live scanning is not available on this server, and this address has no recorded report. Open a recorded report below to see a full result.',
     );
   }
 
@@ -76,6 +87,27 @@ export function AddressInput({ recordedPaths }: AddressInputProps) {
           Scan address
         </button>
       </div>
+      {liveEnabled ? (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <label htmlFor={clusterId} className="text-muted">
+            Cluster
+          </label>
+          <select
+            id={clusterId}
+            value={cluster}
+            onChange={(event) => {
+              setCluster(event.target.value === 'devnet' ? 'devnet' : 'mainnet-beta');
+            }}
+            className="border-line-strong bg-panel min-h-11 rounded border px-3 sm:min-h-9"
+          >
+            {CLUSTER_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {choice}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
       <p
         id={messageId}
         role={error ? 'alert' : 'status'}
