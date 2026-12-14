@@ -4,6 +4,7 @@ import {
   DATA_MODE_HEADER,
   MAX_RESPONSE_BYTES,
   apiBaseUrl,
+  apiToken,
   parseCluster,
   parseRetryAfter,
   scanLive,
@@ -31,6 +32,14 @@ describe('apiBaseUrl', () => {
 
   it('drops a trailing slash', () => {
     expect(apiBaseUrl('https://api.example.test/')).toBe(BASE);
+  });
+});
+
+describe('apiToken', () => {
+  it('is undefined when unset or blank, and trimmed otherwise', () => {
+    expect(apiToken(undefined)).toBeUndefined();
+    expect(apiToken('   ')).toBeUndefined();
+    expect(apiToken(' s3cret ')).toBe('s3cret');
   });
 });
 
@@ -81,6 +90,17 @@ describe('scanLive', () => {
     };
     await scanLive(REQUEST, { baseUrl: BASE, fetchImpl });
     expect(seen).toEqual({ url: `${BASE}/scan`, body: JSON.stringify(REQUEST) });
+  });
+
+  it('sends the token as a bearer header, and no header without one', async () => {
+    const seen: (string | null)[] = [];
+    const fetchImpl: typeof fetch = (_input, init) => {
+      seen.push(new Headers(init?.headers).get('authorization'));
+      return Promise.resolve(new Response(null, { status: 404 }));
+    };
+    await scanLive(REQUEST, { baseUrl: BASE, token: 's3cret', fetchImpl });
+    await scanLive(REQUEST, { baseUrl: BASE, fetchImpl });
+    expect(seen).toEqual(['Bearer s3cret', null]);
   });
 
   it('maps 404 to not_found', async () => {
