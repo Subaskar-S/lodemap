@@ -20,12 +20,12 @@ A measuring instrument, not a crypto landing page. Light-first, because reports 
 | `kelp` | `#0E2B30` | Primary text, dark surfaces |
 | `tide` | `#1F6F78` | Primary actions, links, selection |
 | `beacon` | `#F2B134` | Elevated risk fill (badges, with `kelp` text) |
-| `beacon-ink` | `#A8650A` | Elevated risk marker and text on light surfaces |
+| `beacon-ink` | `#9E5D08` | Elevated risk marker and text on light surfaces |
 | `flare` | `#BC3D29` | Critical risk marker and text |
 | `line` | `#C5CFD2` | Decorative dividers and gridlines only |
 | `line-strong` | `#74888D` | Input and control borders (needs 3:1) |
 
-Contrast verified on 12 Dec 2026 with a WCAG 2.x script (relative luminance): `kelp` on `fog` 13.24, on `paper` 14.52; `tide` on `fog` 5.17, on `paper` 5.67; `flare` on `fog` 4.85, on `paper` 5.32; `beacon-ink` on `fog` 4.11, on `paper` 4.51; `line-strong` on `fog` 3.30, on `paper` 3.62; `paper` on `tide` 5.67; `kelp` on `beacon` 7.90. The first palette failed three checks (`flare` 4.31 on `fog`; `beacon` 1.68 to 1.84 as a marker; `line` 1.54 as a control border), so those tokens were changed. Re-run after any colour change.
+Contrast verified on 12 Dec 2026 with a WCAG 2.x script (relative luminance): `kelp` on `fog` 13.24, on `paper` 14.52; `tide` on `fog` 5.17, on `paper` 5.67; `flare` on `fog` 4.85, on `paper` 5.32; `beacon-ink` on `fog` 4.63, on `paper` 5.08 (changed from `#A8650A` on 14 Dec 2026: it measured 4.11 on `fog`, and axe flagged it as body text); `line-strong` on `fog` 3.30, on `paper` 3.62; `paper` on `tide` 5.67; `kelp` on `beacon` 7.90. The first palette failed three checks (`flare` 4.31 on `fog`; `beacon` 1.68 to 1.84 as a marker; `line` 1.54 as a control border), so those tokens were changed. Re-run after any colour change.
 
 Risk scale is a single ordered ramp (low to critical) paired with text labels and distinct marker shapes, so it works for colour-blind users and in grayscale print. No gradients as decoration. No Solana-brand gradient imitation.
 
