@@ -79,6 +79,10 @@ Value-bound roles (`wallet-key`, `withdrawer`, `staker`, `token-owner`) use the 
 
 All findings in this version are `observed`: they come from account data and the curve check. Findings inferred from sampled transactions or program binaries will be `heuristic` and are not part of this version.
 
+## Signature dependencies
+
+Signature-dependency results (`docs/signature-dependencies.md`) are not part of any score. A heuristic result never raises or lowers a score.
+
 ## Migration plan
 
 One plan step for each finding with a score above zero, highest first. The text describes the PQ Key Registry only as Anza has publicly described it: it maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Source: Anza, "Solana's post-quantum path in the AI era", 3 December 2026. The specification is not final. Lodemap does not claim compatibility with the registry and does not build registry transactions.

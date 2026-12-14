@@ -57,6 +57,7 @@ expression: stdout(&out)
         "rationale": "Finding LODE-UPG-001 scored 40.0 of 100 (upgrade authority). Evidence: getAccountInfo on 4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT at slot 480507924. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
       }
     ],
+    "signature_dependencies": [],
     "limitations": [
       "Offline replay: this report was built from recorded RPC responses (2026-12-12, 2026-12-13), not from a live cluster.",
       "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
@@ -197,6 +198,7 @@ expression: stdout(&out)
         "rationale": "Finding LODE-FRZ-001 scored 42.5 of 100 (freeze authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
       }
     ],
+    "signature_dependencies": [],
     "limitations": [
       "Offline replay: this report was built from recorded RPC responses (2026-12-12, 2026-12-13), not from a live cluster.",
       "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",

@@ -7,15 +7,32 @@ const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/main
 const USDC: &str = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const JUPITER: &str = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4";
 /// Valid address that is not in the fixtures, so the replay fails for it.
+/// Program recorded on 14 Dec 2026 with its transaction sample and binary.
+const RECORDED_PROGRAM: &str = "DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e";
 const NOT_RECORDED: &str = "11111111111111111111111111111111";
 
+/// Scans from the 12 and 13 December fixtures. They hold no signature-dependency requests,
+/// so these scans turn that check off.
 fn scan(args: &[&str]) -> Output {
     let day1 = format!("{FIXTURES}/2026-12-12");
     let day2 = format!("{FIXTURES}/2026-12-13");
     Command::new(env!("CARGO_BIN_EXE_lodemap"))
         .arg("scan")
         .args(args)
-        .args(["--fixtures", &day1, "--fixtures", &day2])
+        .args(["--fixtures", &day1, "--fixtures", &day2, "--no-signature-scan"])
+        .env_remove("LODEMAP_RPC_URL")
+        .output()
+        .unwrap()
+}
+
+/// Scans a program recorded together with its signature-dependency requests.
+fn scan_recorded_program(args: &[&str]) -> Output {
+    let dir = format!("{FIXTURES}/2026-12-14");
+    Command::new(env!("CARGO_BIN_EXE_lodemap"))
+        .arg("scan")
+        .arg(RECORDED_PROGRAM)
+        .args(args)
+        .args(["--fixtures", &dir])
         .env_remove("LODEMAP_RPC_URL")
         .output()
         .unwrap()
@@ -132,6 +149,47 @@ fn argument_mistakes_are_rejected() {
     assert_ne!(code(&scan(&[USDC, "--fail-on", "0"])), 0);
     assert_ne!(code(&scan(&[USDC, "--fail-on", "101"])), 0);
     assert_ne!(code(&scan(&[USDC, "--concurrency", "17"])), 0);
+}
+
+#[test]
+fn program_scan_reports_signature_dependencies_with_their_basis() {
+    let out = scan_recorded_program(&["--format", "json"]);
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    let doc: Value = serde_json::from_str(&stdout(&out)).unwrap();
+    let deps = doc["signature_dependencies"].as_array().unwrap();
+    assert_eq!(deps.len(), 2);
+    assert_eq!(deps[0]["basis"], "observed");
+    assert_eq!(deps[0]["sample"]["examined"], 20);
+    assert_eq!(deps[1]["basis"], "heuristic");
+    let md = scan_recorded_program(&[]);
+    let text = stdout(&md);
+    assert!(text.contains("## Signature dependencies"));
+    insta::assert_snapshot!("scan_program_markdown", text);
+}
+
+#[test]
+fn an_unrecorded_sample_size_is_a_limitation_not_a_failure() {
+    // The recording holds a sample of 20. A sample of 5 asks for a request that was not recorded.
+    let out = scan_recorded_program(&["--format", "json", "--sample", "5"]);
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    let doc: Value = serde_json::from_str(&stdout(&out)).unwrap();
+    let limitations = doc["limitations"].to_string();
+    assert!(limitations.contains("precompile check could not run"), "{limitations}");
+    // The binary check still ran.
+    assert_eq!(doc["signature_dependencies"][0]["kind"], "binary-reference");
+}
+
+#[test]
+fn no_signature_scan_leaves_the_section_out() {
+    let out = scan_recorded_program(&["--format", "json", "--no-signature-scan"]);
+    let doc: Value = serde_json::from_str(&stdout(&out)).unwrap();
+    assert_eq!(doc["signature_dependencies"].as_array().unwrap().len(), 0);
+}
+
+#[test]
+fn sample_out_of_range_is_rejected() {
+    assert_ne!(code(&scan(&[USDC, "--sample", "0"])), 0);
+    assert_ne!(code(&scan(&[USDC, "--sample", "101"])), 0);
 }
 
 #[test]

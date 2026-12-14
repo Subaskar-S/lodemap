@@ -1,7 +1,7 @@
 //! Plain-text helpers shared by every renderer.
 use lodemap_core::model::{
-    AuthorityClass, AuthorityRole, Basis, BasisPoints, ControlStructure, Finding, ScoreFactors,
-    TargetKind, ValueExposure, ValueInput,
+    AuthorityClass, AuthorityRole, Basis, BasisPoints, BinaryPattern, ControlStructure, Finding,
+    ScoreFactors, SignatureDependency, TargetKind, ValueExposure, ValueInput,
 };
 use serde::Serialize;
 
@@ -116,4 +116,52 @@ pub(crate) fn value_lines(value: &ValueExposure) -> Vec<String> {
 /// Address text of a finding's authority, or `none` when the authority is not set.
 pub(crate) fn authority_key_text(finding: &Finding) -> String {
     finding.authority.key.map_or_else(|| "none".to_owned(), |key| key.to_string())
+}
+
+/// Description of a binary pattern.
+pub(crate) const fn pattern_text(pattern: BinaryPattern) -> &'static str {
+    match pattern {
+        BinaryPattern::Ed25519ProgramId => "Ed25519 precompile program id (32 bytes)",
+        BinaryPattern::InstructionsSysvarId => "Instructions sysvar id (32 bytes)",
+        BinaryPattern::CurveSyscallName => "text \"sol_curve_\" (curve syscall names)",
+        BinaryPattern::Ed25519Text => "text \"ed25519\", any case",
+        BinaryPattern::Curve25519Text => "text \"curve25519\", any case",
+        _ => "unrecognised pattern",
+    }
+}
+
+/// Plain-text lines that describe one signature-dependency result.
+pub(crate) fn dependency_lines(dependency: &SignatureDependency) -> Vec<String> {
+    let mut lines =
+        vec![format!("Basis: {}", basis_text(dependency.basis)), dependency.summary.clone()];
+    if let Some(sample) = &dependency.sample {
+        let window = match (sample.oldest_slot, sample.newest_slot) {
+            (Some(oldest), Some(newest)) => format!(", slots {} to {}", oldest.0, newest.0),
+            _ => String::new(),
+        };
+        lines.push(format!(
+            "Sample: {} signatures requested, {} successful transactions read, {} contain an Ed25519 precompile instruction{window}",
+            sample.requested, sample.examined, sample.matching
+        ));
+        for signature in &sample.matching_signatures {
+            lines.push(format!("Example transaction: {signature}"));
+        }
+    }
+    for reference in &dependency.references {
+        lines.push(format!(
+            "Binary pattern: {}, {} match(es)",
+            pattern_text(reference.pattern),
+            reference.matches
+        ));
+    }
+    if let Some(bytes) = dependency.bytes_examined {
+        lines.push(format!("Binary bytes read: {bytes}"));
+    }
+    for item in &dependency.evidence {
+        lines.push(format!(
+            "Evidence: {} on {} at slot {}: {}",
+            item.rpc_method, item.account, item.slot.0, item.note
+        ));
+    }
+    lines
 }

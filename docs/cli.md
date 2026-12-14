@@ -3,10 +3,10 @@
 ## Usage
 ```text
 lodemap scan <ADDRESS> [--cluster mainnet-beta|devnet] [--rpc URL] [--format json|md|html|sarif]
-                       [--out FILE] [--fail-on 1-100]
+                       [--out FILE] [--fail-on 1-100] [--sample 1-100] [--no-signature-scan]
 lodemap scan --list addresses.txt [--concurrency 1-16] [...]
 ```
-- Read-only. The scan sends `getAccountInfo`, `getTokenAccountsByOwner` and `getSlot` requests only. No key is read or requested.
+- Read-only. The scan sends `getAccountInfo`, `getTokenAccountsByOwner`, `getSlot`, `getSignaturesForAddress` and `getTransaction` requests only. No key is read or requested.
 - `--rpc` (or the `LODEMAP_RPC_URL` environment variable) sets the endpoint. It must start with `https://`. The default is the public endpoint of the cluster, which rate limits heavy use.
 - The default format is `md`. JSON is the machine format and carries `schema_version`.
 - `--out FILE` writes the report to a file. Without it the report goes to standard output.
@@ -35,6 +35,9 @@ lodemap scan --list addresses.txt [--concurrency 1-16] [...]
 SARIF result levels follow the score: 70.0 or more is `error`, 40.0 or more is `warning`, above 0 is `note`, and 0 is `none`.
 
 An address on chain is not a file, so a result has a logical location (the authority address). With `--sarif-artifact PATH` every result also gets a physical location at that repository-relative file, for example the address list. Only a relative path without `..`, backslashes, a scheme, `?` or `#` is accepted. Whether GitHub code scanning requires a physical location was not verified `[VERIFY]` and is resolved with the GitHub Action in Phase 7.
+
+## Signature dependencies
+For an upgradeable program the scan also samples recent transactions and searches the program binary (`docs/signature-dependencies.md`). `--sample N` sets the number of transactions (1 to 100, default 20). `--no-signature-scan` skips both checks. These results are not scored and do not affect `--fail-on`.
 
 ## Offline replay
 `--fixtures DIR` (repeatable) reads recorded RPC responses instead of a live endpoint. It is for tests and demos. Every report made this way begins its limitations with "Offline replay: this report was built from recorded RPC responses ...", because a recording is never live data. `--fixtures` cannot be combined with `--rpc`.

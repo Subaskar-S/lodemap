@@ -6,10 +6,11 @@
 //! in the repository.
 use crate::ReportError;
 use crate::text::{
-    authority_key_text, basis_text, control_text, factors_text, kebab, role_summary, score_text,
+    authority_key_text, basis_text, control_text, dependency_lines, factors_text, kebab,
+    role_summary, score_text,
 };
 use lodemap_core::analyze::area_code;
-use lodemap_core::model::{AuthorityRole, Finding, Report};
+use lodemap_core::model::{AuthorityRole, DependencyKind, Finding, Report, SignatureDependency};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
@@ -62,7 +63,15 @@ pub(crate) fn render(
             results.push(result(report, finding, artifact_uri));
         }
     }
-    let rule_list: Vec<Value> = rules.iter().map(|(area, role)| rule(area, *role)).collect();
+    let mut rule_list: Vec<Value> = rules.iter().map(|(area, role)| rule(area, *role)).collect();
+    let mut dependency_kinds: BTreeMap<&'static str, DependencyKind> = BTreeMap::new();
+    for report in reports {
+        for dependency in &report.signature_dependencies {
+            dependency_kinds.insert(dependency_rule_id(dependency.kind), dependency.kind);
+            results.push(dependency_result(report, dependency, artifact_uri));
+        }
+    }
+    rule_list.extend(dependency_kinds.iter().map(|(id, kind)| dependency_rule(id, *kind)));
     let tool_version = reports.first().map_or("", |report| report.tool_version.as_str());
     let report_info: Vec<Value> = reports
         .iter()
@@ -179,6 +188,80 @@ fn result(report: &Report, finding: &Finding, artifact_uri: Option<&str>) -> Val
             "role": role,
             "authority": key,
             "evidence": evidence,
+        },
+    })
+}
+
+const fn dependency_rule_id(kind: DependencyKind) -> &'static str {
+    match kind {
+        DependencyKind::Ed25519PrecompileUse => "LODE-DEP-PRECOMPILE",
+        DependencyKind::BinaryReference => "LODE-DEP-BINARY",
+        _ => "LODE-DEP-OTHER",
+    }
+}
+
+fn dependency_rule(id: &str, kind: DependencyKind) -> Value {
+    let (name, text) = match kind {
+        DependencyKind::Ed25519PrecompileUse => (
+            "ed25519-precompile-use",
+            "Sampled transactions that involve the program also contain an Ed25519 precompile instruction. Observed in a sample; it does not show that the program uses the result.",
+        ),
+        _ => (
+            "binary-reference",
+            "The program binary contains byte patterns associated with signature checks. A heuristic: it is not confirmation.",
+        ),
+    };
+    json!({
+        "id": id,
+        "name": name,
+        "shortDescription": { "text": text },
+        "fullDescription": { "text": text },
+        "help": { "text": format!("{text} Method: docs/signature-dependencies.md.") },
+        "defaultConfiguration": { "level": "note" },
+        "properties": { "tags": ["solana", "post-quantum", "signature-dependency"] },
+    })
+}
+
+fn dependency_result(
+    report: &Report,
+    dependency: &SignatureDependency,
+    artifact_uri: Option<&str>,
+) -> Value {
+    let mut location = json!({
+        "logicalLocations": [{
+            "name": report.target.address.to_string(),
+            "fullyQualifiedName": format!(
+                "solana:{}:{}/{}",
+                report.target.cluster.as_str(),
+                report.target.address,
+                dependency.id
+            ),
+            "kind": "member",
+        }],
+    });
+    if let (Some(uri), Some(map)) = (artifact_uri, location.as_object_mut()) {
+        map.insert(
+            "physicalLocation".to_owned(),
+            json!({ "artifactLocation": { "uri": uri }, "region": { "startLine": 1 } }),
+        );
+    }
+    json!({
+        "ruleId": dependency_rule_id(dependency.kind),
+        "level": "note",
+        "message": { "text": format!("{} ({})", dependency.summary, basis_text(dependency.basis)) },
+        "locations": [location],
+        "partialFingerprints": {
+            "lodemapFinding/v1": format!(
+                "{}:{}:{}",
+                report.target.cluster.as_str(),
+                report.target.address,
+                dependency.id
+            ),
+        },
+        "properties": {
+            "findingId": dependency.id,
+            "basis": basis_text(dependency.basis),
+            "details": dependency_lines(dependency),
         },
     })
 }

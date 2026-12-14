@@ -132,6 +132,7 @@ expression: out
       "rationale": "Finding LODE-FRZ-001 scored 42.5 of 100 (freeze authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, \"Solana's post-quantum path in the AI era\", 3 December 2026."
     }
   ],
+  "signature_dependencies": [],
   "limitations": [
     "Authority classification uses the account owner, the account layout and the Ed25519 curve check only.",
     "No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.",

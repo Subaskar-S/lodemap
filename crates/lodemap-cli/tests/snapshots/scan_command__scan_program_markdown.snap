@@ -1,0 +1,66 @@
+---
+source: crates/lodemap-cli/tests/scan_command.rs
+expression: text
+---
+# Lodemap report for `DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e`
+
+- Target kind: upgradeable-program
+- Cluster: mainnet-beta
+- Slot: 481387702
+- Tool version: 0.0.0
+- Formula version: v0.1
+- Schema version: 0.1.0
+
+## Findings
+
+| ID | Role | Authority | Control | Score | Basis |
+|---|---|---|---|---|---|
+| LODE-UPG-001 | upgrade-authority | `5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx` | PDA (off-curve), controlling program not identified | 40.0 of 100 | observed |
+
+### LODE-UPG-001
+
+- Can replace the code of a program.
+- Score: 40.0 of 100 (observed)
+- Factors: role weight 100.0%, control factor 40.0%, value factor 100.0% (not applicable to this role)
+- Evidence:
+  - `getAccountInfo` on `4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D` at slot 481387703: ProgramData header: upgrade authority field
+  - `getAccountInfo` on `5myNNmEmPm3UAnJ2ggLEpnTFb9t9Gk8369wKw6n3uAKx` at slot 481387704: system-owned account with no data; address is off the Ed25519 curve
+
+## Migration plan
+
+1. **LODE-UPG-001**: Identify the program that can sign for this address and the keys that control that program. This scan did not resolve it, so the risk is indirect and unknown.
+   - Why: Finding LODE-UPG-001 scored 40.0 of 100 (upgrade authority). Evidence: getAccountInfo on 4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D at slot 481387703. Source for registry wording: Anza, "Solana's post-quantum path in the AI era", 3 December 2026.
+
+## Signature dependencies
+
+### LODE-DEP-001
+
+- Basis: observed
+- 20 of 20 sampled successful transactions that involve this program also contain an Ed25519 precompile instruction. This shows the two appear in the same transaction. It does not show that the program uses the result, and a sample of recent transactions cannot show that the program never does.
+- Sample: 20 signatures requested, 20 successful transactions read, 20 contain an Ed25519 precompile instruction, slots 481387651 to 481387704
+- Example transaction: 2KEbSP9fJJnMHLLxPruTomhWkDnxtC5ThBE2KDcGW2nUGQC5aEF8uzXZQbdqH4kFdm1G41XKLSNWQuAdd8MwNLLe
+- Example transaction: ivatEvRYq6vghwS1KMAMZCtycyRVqaExfMWBihDncqTAyH8J8LDdMahNqkZu2Td8R2wXxXYQmwjetP5Ko2FibDa
+- Example transaction: 24QQu6hmMwBB5L6MbZJs6FEwcezaYmrM1kikPz57zQGUmXXHfaXxEBwMeyMmAUZP7vNvW99i16iq5ck37Dob1MiL
+- Example transaction: 5yfALxwRatxXiS6DJXEv24pwVGfz8BtsC4mGZV4DNinjiv1qkT6nYnks6jJWvSKavZSWrxPyEXQuZdt6GT9WoRRq
+- Example transaction: c8C3osBCmaAbKea3jcVzbCRYHPYeyaUQ37McQjsmReSrJhdMRKobRJSEt6dVDjwJJhpuK7xo7UUJwkLH8x6ybYC
+- Evidence: getSignaturesForAddress on DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e at slot 481387704: 20 most recent signatures requested, 20 successful
+- Evidence: getTransaction on DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e at slot 481387704: 20 transactions read; instruction program ids compared with the Ed25519 precompile
+
+### LODE-DEP-002
+
+- Basis: heuristic
+- The program binary contains byte patterns that can be associated with Ed25519 signature checks (see references). This is a heuristic: a match does not show that the program verifies signatures. Some programs read the Instructions sysvar for other reasons.
+- Binary pattern: Instructions sysvar id (32 bytes), 1 match(es)
+- Binary bytes read: 381201
+- Evidence: getAccountInfo on 4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D at slot 481387827: 381201 bytes of the program binary read and searched, not counting trailing zero padding
+
+## Limitations
+
+- Offline replay: this report was built from recorded RPC responses (2026-12-14), not from a live cluster.
+- Authority classification uses the account owner, the account layout and the Ed25519 curve check only.
+- No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.
+- Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.
+- Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.
+- Some authorities are PDAs. The program that can sign for them was not identified, so their risk is indirect and unresolved.
+- Signature-dependency results are not part of any score. They show where to look. The transaction sample covers only the most recent transactions, and the binary check is a byte-pattern search.
+- The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.
