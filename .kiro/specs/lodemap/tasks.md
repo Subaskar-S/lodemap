@@ -74,11 +74,11 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** results labelled correctly; no false claim of confirmation for heuristics.
 
 ## Phase 7: Integration and packaging
-- [ ] 7.1 GitHub Action wrapper and example workflow.
-- [ ] 7.2 `docs/architecture.md` with diagram, `docs/threat-model.md`, `docs/limitations.md`.
+- [x] 7.1 GitHub Action wrapper and example workflow.
+- [x] 7.2 `docs/architecture.md` with diagram, `docs/threat-model.md`, `docs/limitations.md`.
 - [ ] 7.3 Scan a curated set of well-known public targets. Publish only aggregate or consented results.
-- [ ] 7.4 Demo script and recorded fixtures for offline demo.
-- [ ] 7.5 Short technical write-up (problem, method, results, limits).
+- [x] 7.4 Demo script and recorded fixtures for offline demo.
+- [x] 7.5 Short technical write-up (problem, method, results, limits).
 - [ ] 7.6 Demo video, 3 minutes, one real scan, PQ fit table, plan.
 - **Exit:** a stranger can clone, build, and reproduce the demo from the README in under 10 minutes.
 
