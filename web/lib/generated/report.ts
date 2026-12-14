@@ -10,6 +10,10 @@ export type Address = string
  * lamports as a decimal string (unsigned 64-bit)
  */
 export type Lamports = string
+/**
+ * A Solana slot number. Serialised as a JSON number (slots stay far below 2^53).
+ */
+export type Slot = number
 
 /**
  * A complete scan result.
@@ -36,7 +40,12 @@ plan: PlanStep[]
  */
 schema_version: string
 /**
- * Slot the scan read from.
+ * Where the program may rely on Ed25519 signature checks. Not scored. Empty when the
+ * check was not run or the target is not a program.
+ */
+signature_dependencies: SignatureDependency[]
+/**
+ * A Solana slot number. Serialised as a JSON number (slots stay far below 2^53).
  */
 slot: number
 target: Target
@@ -222,6 +231,85 @@ order: number
  * Why, with a reference to the evidence.
  */
 rationale: string
+}
+/**
+ * One signature-dependency result.
+ */
+export interface SignatureDependency {
+/**
+ * Observed or heuristic.
+ */
+basis: ("observed" | "heuristic")
+/**
+ * Bytes of the program binary that were read. Present for `binary-reference`.
+ */
+bytes_examined?: (number | null)
+/**
+ * RPC calls behind the result.
+ */
+evidence: Evidence[]
+/**
+ * Stable identifier, such as `LODE-DEP-001`.
+ */
+id: string
+/**
+ * What the result describes.
+ */
+kind: ("ed25519-precompile-use" | "binary-reference")
+/**
+ * Pattern matches. Present for `binary-reference`; empty when nothing matched.
+ */
+references: BinaryReference[]
+/**
+ * Sample details. Present for `ed25519-precompile-use`.
+ */
+sample?: (SignatureSample | null)
+/**
+ * What was found and what it does not show.
+ */
+summary: string
+}
+/**
+ * How many times one pattern appears in the binary.
+ */
+export interface BinaryReference {
+/**
+ * Number of matches. At least 1.
+ */
+matches: number
+/**
+ * The pattern.
+ */
+pattern: ("ed25519-program-id" | "instructions-sysvar-id" | "curve-syscall-name" | "ed25519-text" | "curve25519-text")
+}
+/**
+ * What was sampled for an observed precompile result.
+ */
+export interface SignatureSample {
+/**
+ * Successful transactions that were read and checked.
+ */
+examined: number
+/**
+ * Examined transactions that contain an Ed25519 precompile instruction.
+ */
+matching: number
+/**
+ * Up to five signatures of matching transactions, newest first.
+ */
+matching_signatures: string[]
+/**
+ * Slot of the newest examined transaction.
+ */
+newest_slot?: (Slot | null)
+/**
+ * Slot of the oldest examined transaction.
+ */
+oldest_slot?: (Slot | null)
+/**
+ * Most recent signatures asked for.
+ */
+requested: number
 }
 /**
  * What was scanned.

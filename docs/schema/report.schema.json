@@ -33,6 +33,13 @@
       "description": "Version of this schema.",
       "type": "string"
     },
+    "signature_dependencies": {
+      "description": "Where the program may rely on Ed25519 signature checks. Not scored. Empty when the\ncheck was not run or the target is not a program.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SignatureDependency"
+      }
+    },
     "slot": {
       "description": "Slot the scan read from.",
       "$ref": "#/$defs/Slot"
@@ -55,6 +62,7 @@
     "slot",
     "findings",
     "plan",
+    "signature_dependencies",
     "limitations"
   ],
   "$defs": {
@@ -208,6 +216,57 @@
       "maximum": 10000,
       "minimum": 0
     },
+    "BinaryPattern": {
+      "description": "A byte pattern searched for in a program binary.",
+      "oneOf": [
+        {
+          "description": "The 32-byte id of the Ed25519 precompile program.",
+          "type": "string",
+          "const": "ed25519-program-id"
+        },
+        {
+          "description": "The 32-byte id of the Instructions sysvar. Programs that read the precompile's\ninstruction do this, but so do other programs.",
+          "type": "string",
+          "const": "instructions-sysvar-id"
+        },
+        {
+          "description": "The text `sol_curve_`, the prefix of the curve syscalls.",
+          "type": "string",
+          "const": "curve-syscall-name"
+        },
+        {
+          "description": "The text `ed25519`, ignoring case.",
+          "type": "string",
+          "const": "ed25519-text"
+        },
+        {
+          "description": "The text `curve25519`, ignoring case.",
+          "type": "string",
+          "const": "curve25519-text"
+        }
+      ]
+    },
+    "BinaryReference": {
+      "description": "How many times one pattern appears in the binary.",
+      "type": "object",
+      "properties": {
+        "matches": {
+          "description": "Number of matches. At least 1.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "pattern": {
+          "description": "The pattern.",
+          "$ref": "#/$defs/BinaryPattern"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "matches"
+      ]
+    },
     "Cluster": {
       "description": "Solana cluster a scan ran against.",
       "oneOf": [
@@ -340,6 +399,21 @@
             "class",
             "reason"
           ]
+        }
+      ]
+    },
+    "DependencyKind": {
+      "description": "What kind of signature dependency a result describes.",
+      "oneOf": [
+        {
+          "description": "Sampled transactions that involve the program also contain an Ed25519 precompile instruction.",
+          "type": "string",
+          "const": "ed25519-precompile-use"
+        },
+        {
+          "description": "The program binary contains byte patterns associated with signature checks.",
+          "type": "string",
+          "const": "binary-reference"
         }
       ]
     },
@@ -504,6 +578,131 @@
         "control_factor",
         "value_factor",
         "value_input"
+      ]
+    },
+    "SignatureDependency": {
+      "description": "One signature-dependency result.",
+      "type": "object",
+      "properties": {
+        "basis": {
+          "description": "Observed or heuristic.",
+          "$ref": "#/$defs/Basis"
+        },
+        "bytes_examined": {
+          "description": "Bytes of the program binary that were read. Present for `binary-reference`.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "evidence": {
+          "description": "RPC calls behind the result.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "id": {
+          "description": "Stable identifier, such as `LODE-DEP-001`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What the result describes.",
+          "$ref": "#/$defs/DependencyKind"
+        },
+        "references": {
+          "description": "Pattern matches. Present for `binary-reference`; empty when nothing matched.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BinaryReference"
+          }
+        },
+        "sample": {
+          "description": "Sample details. Present for `ed25519-precompile-use`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignatureSample"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "description": "What was found and what it does not show.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "basis",
+        "summary",
+        "references",
+        "evidence"
+      ]
+    },
+    "SignatureSample": {
+      "description": "What was sampled for an observed precompile result.",
+      "type": "object",
+      "properties": {
+        "examined": {
+          "description": "Successful transactions that were read and checked.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "matching": {
+          "description": "Examined transactions that contain an Ed25519 precompile instruction.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "matching_signatures": {
+          "description": "Up to five signatures of matching transactions, newest first.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "newest_slot": {
+          "description": "Slot of the newest examined transaction.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oldest_slot": {
+          "description": "Slot of the oldest examined transaction.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested": {
+          "description": "Most recent signatures asked for.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "requested",
+        "examined",
+        "matching",
+        "matching_signatures"
       ]
     },
     "Slot": {

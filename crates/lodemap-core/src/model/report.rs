@@ -1,6 +1,6 @@
 //! Findings, plan steps and the top-level report.
 
-use super::{Authority, Basis, BasisPoints, Slot, Target, ValueExposure};
+use super::{Authority, Basis, BasisPoints, SignatureDependency, Slot, Target, ValueExposure};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -86,6 +86,9 @@ pub struct Report {
     pub findings: Vec<Finding>,
     /// Ordered migration plan.
     pub plan: Vec<PlanStep>,
+    /// Where the program may rely on Ed25519 signature checks. Not scored. Empty when the
+    /// check was not run or the target is not a program.
+    pub signature_dependencies: Vec<SignatureDependency>,
     /// Stated limits of this report.
     pub limitations: Vec<String>,
 }
