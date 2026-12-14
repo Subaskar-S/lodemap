@@ -1,0 +1,53 @@
+---
+source: crates/lodemap-report/tests/render.rs
+expression: out
+---
+# Lodemap report for `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`
+
+- Target kind: token-mint
+- Cluster: mainnet-beta
+- Slot: 480507928
+- Tool version: 0.0.0
+- Formula version: v0.1
+- Schema version: 0.1.0
+
+## Findings
+
+| ID | Role | Authority | Control | Score | Basis |
+|---|---|---|---|---|---|
+| LODE-MINT-001 | mint-authority | `BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG` | SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519) | 76.5 of 100 | observed |
+| LODE-FRZ-001 | freeze-authority | `7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar` | SPL multisig, 2 of 4 signers (4 are on-curve Ed25519 keys; still Ed25519) | 42.5 of 100 | observed |
+
+### LODE-MINT-001
+
+- Can mint new tokens.
+- Score: 76.5 of 100 (observed)
+- Factors: role weight 90.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)
+- Evidence:
+  - `getAccountInfo` on `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` at slot 480507928: mint account: mint authority field
+  - `getAccountInfo` on `BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG` at slot 480507932: token multisig, 2 of 4 signers; signer classes use the curve check only
+
+### LODE-FRZ-001
+
+- Can freeze token accounts.
+- Score: 42.5 of 100 (observed)
+- Factors: role weight 50.0%, control factor 85.0%, value factor 100.0% (not applicable to this role)
+- Evidence:
+  - `getAccountInfo` on `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` at slot 480507928: mint account: freeze authority field
+  - `getAccountInfo` on `7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar` at slot 480507934: token multisig, 2 of 4 signers; signer classes use the curve check only
+
+## Migration plan
+
+1. **LODE-MINT-001**: Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.
+   - Why: Finding LODE-MINT-001 scored 76.5 of 100 (mint authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, "Solana's post-quantum path in the AI era", 3 December 2026.
+2. **LODE-FRZ-001**: Keep the multisig and review its signers. A multisig of Ed25519 keys is still Ed25519. Plan PQ registration for each signer once the registry specification is final. Anza describes a PQ Key Registry that maps an Ed25519 key to PQ keys derived from the same seed, using a 32-byte commitment authorised by the current Ed25519 signature. Its specification is not final, so the steps that depend on it cannot be carried out yet.
+   - Why: Finding LODE-FRZ-001 scored 42.5 of 100 (freeze authority). Evidence: getAccountInfo on EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v at slot 480507928. Source for registry wording: Anza, "Solana's post-quantum path in the AI era", 3 December 2026.
+
+## Limitations
+
+- Authority classification uses the account owner, the account layout and the Ed25519 curve check only.
+- No USD value is shown. Prices are not read, so amounts are raw units and the value factor uses SOL balances only.
+- Key age and activity are not assessed. Timelocks are not detected, so no timelock reduction is applied.
+- Scores rank authorities for review. They do not predict an attack, and no quantum computer is known to break Ed25519 today.
+- A multisig of Ed25519 keys is still Ed25519. The multisig reduction reflects the risk of several keys being compromised together, not quantum immunity. Signer accounts were classified by the curve check only; their accounts were not read.
+- The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.
