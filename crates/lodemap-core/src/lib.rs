@@ -1,11 +1,12 @@
 //! Domain model, RPC abstraction, scanners, scoring and migration plan for Lodemap.
-//!
-//! This crate is a placeholder created in Phase 0 so that every quality gate has
-//! something real to check. Functionality arrives in later phases.
 
+pub mod analyze;
+pub mod limitations;
 pub mod model;
+pub mod plan;
 pub mod rpc;
 pub mod scan;
+pub mod score;
 
 /// Returns the version of this crate as set in `Cargo.toml`.
 #[must_use]
