@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
+import testingLibrary from 'eslint-plugin-testing-library';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -26,6 +27,7 @@ export default tseslint.config(
     },
   },
   jsxA11y.flatConfigs.recommended,
+  { files: ['**/*.test.tsx'], ...testingLibrary.configs['flat/react'] },
   reactHooks.configs.flat.recommended,
   {
     rules: {
@@ -41,6 +43,40 @@ export default tseslint.config(
   {
     files: ['**/*.mjs', '**/*.js'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    // Ajv needs `new Function`, which the Content-Security-Policy blocks in the browser. Components
+    // may be client components, so they must not import the parsers or the data loaders.
+    files: ['components/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '@/lib/schema',
+                '@/lib/report',
+                '@/lib/pq-lab-parse',
+                '@/lib/pq-lab-data',
+                '@/lib/examples',
+              ],
+              allowTypeImports: true,
+              message:
+                'Server-only (uses Ajv). Load data in a server component and pass it as props.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Plain browser scripts served as-is from public/.
+    files: ['public/**/*.js'],
+    languageOptions: {
+      globals: { window: 'readonly', document: 'readonly', localStorage: 'readonly' },
+    },
   },
   {
     // Node scripts run outside the browser and may use Node globals and the console.
