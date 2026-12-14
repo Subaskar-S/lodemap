@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: phases 0 to 6 are done, phase 7 is partly done, and phase 8 is in progress. A web UI exists for recorded data (report pages, authority map, PQ lab). The hosted API, live scans from the website and the CBOM export are not built yet. Nothing here is a security product.
+> Status: phases 0 to 6 are done, phase 7 is partly done, and phase 8 is in progress. The website at <https://lodemap-nine.vercel.app> shows recorded reports, the authority map and the PQ lab, and runs live scans of mainnet-beta and devnet addresses through a small API (`crates/lodemap-api`, ADR 0010). A CycloneDX CBOM export is not built yet. Nothing here is a security product.
 
 ## What it will do
 Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, Markdown, HTML and SARIF. A CycloneDX CBOM export is planned.
@@ -20,10 +20,10 @@ Solana's Phase 1 post-quantum protection is opt-in ([Anza](https://www.anza.xyz/
 
 ## Repository layout
 ```
-crates/    Rust workspace (core, pq, report, cli)
+crates/    Rust workspace (core, pq, report, cli, api)
 fixtures/  Recorded mainnet RPC responses used by tests
 docs/      Sources, decisions, methodology
-web/       Next.js frontend (added in a later phase)
+web/       Next.js frontend
 .kiro/     Specs (requirements, design, tasks) and engineering standards
 ```
 
