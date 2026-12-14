@@ -1,0 +1,27 @@
+# Example: run the Lodemap action by hand on examples/addresses.txt.
+# It makes live RPC calls, so it never runs on push or pull request.
+name: Lodemap example
+on:
+  workflow_dispatch:
+    inputs:
+      fail-on:
+        description: Fail when a finding scores at least this (1 to 100). Empty never fails.
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Scan example addresses
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./
+        with:
+          addresses-file: examples/addresses.txt
+          fail-on: ${{ inputs.fail-on }}
+          rpc-url: ${{ secrets.LODEMAP_RPC_URL }}

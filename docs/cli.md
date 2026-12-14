@@ -34,7 +34,7 @@ lodemap scan --list addresses.txt [--concurrency 1-16] [...]
 
 SARIF result levels follow the score: 70.0 or more is `error`, 40.0 or more is `warning`, above 0 is `note`, and 0 is `none`.
 
-An address on chain is not a file, so a result has a logical location (the authority address). With `--sarif-artifact PATH` every result also gets a physical location at that repository-relative file, for example the address list. Only a relative path without `..`, backslashes, a scheme, `?` or `#` is accepted. Whether GitHub code scanning requires a physical location was not verified `[VERIFY]` and is resolved with the GitHub Action in Phase 7.
+An address on chain is not a file, so a result has a logical location (the authority address). GitHub code scanning shows a result only if it has a `physicalLocation` (GitHub's SARIF documentation, checked 14 Dec 2026), so `--sarif-artifact PATH` gives every result a physical location at that repository-relative file, for example the address list. Only a relative path without `..`, backslashes, a scheme, `?` or `#` is accepted. The GitHub Action sets it for you (`docs/github-action.md`).
 
 ## Signature dependencies
 For an upgradeable program the scan also samples recent transactions and searches the program binary (`docs/signature-dependencies.md`). `--sample N` sets the number of transactions (1 to 100, default 20). `--no-signature-scan` skips both checks. These results are not scored and do not affect `--fail-on`.
