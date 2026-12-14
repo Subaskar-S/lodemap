@@ -1,0 +1,62 @@
+---
+source: crates/lodemap-cli/tests/scan_command.rs
+expression: stdout(&out)
+---
+Scan an address (or a list) for authorities, score them and write a report.
+
+Exit codes: 0 done, 1 a finding reached --fail-on, 2 error.
+
+Usage: lodemap scan [OPTIONS] [ADDRESS]
+
+Arguments:
+  [ADDRESS]
+          Address to scan
+
+Options:
+      --list <LIST>
+          File with one address per line. Blank lines and lines starting with `#` are ignored
+
+      --cluster <CLUSTER>
+          Cluster to read from
+
+          Possible values:
+          - mainnet-beta: Solana mainnet-beta
+          - devnet:       Solana devnet
+          
+          [default: mainnet-beta]
+
+      --rpc <RPC>
+          RPC endpoint URL. May contain an API key, so prefer the environment variable
+          
+          [env: LODEMAP_RPC_URL]
+
+      --fixtures <FIXTURES>
+          Read recorded RPC responses from this directory instead of a live endpoint. Repeatable. Reports say they are an offline replay
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - json:  Schema-versioned JSON
+          - md:    Markdown
+          - html:  One static HTML file
+          - sarif: SARIF 2.1.0
+          
+          [default: md]
+
+      --out <OUT>
+          Write the report to this file instead of standard output
+
+      --fail-on <FAIL_ON>
+          Exit with code 1 when any finding scores at least this much (1 to 100, display scale)
+
+      --concurrency <CONCURRENCY>
+          Addresses scanned at the same time with `--list` (1 to 16). RPC calls are still rate limited
+          
+          [default: 4]
+
+      --sarif-artifact <SARIF_ARTIFACT>
+          SARIF only: repository file to attach to every result, for example the address list
+
+  -h, --help
+          Print help (see a summary with '-h')

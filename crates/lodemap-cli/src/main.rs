@@ -1,9 +1,11 @@
 //! Command-line interface for Lodemap.
 
-// The CLI is the only crate allowed to write to standard output.
-#![allow(clippy::print_stdout)]
+// The CLI is the only crate allowed to write to standard output and standard error.
+#![allow(clippy::print_stdout, clippy::print_stderr)]
 
+mod cluster;
 mod fixtures;
+mod scan;
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -11,6 +13,7 @@ use lodemap_pq::{
     FitTable, FormatFit, LIBRARIES, Scheme, Status, Template, analyze, bench, examples, measure,
 };
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 /// Open, verifiable post-quantum key inventory for Solana.
 #[derive(Debug, Parser)]
@@ -22,6 +25,10 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Scan an address (or a list) for authorities, score them and write a report.
+    ///
+    /// Exit codes: 0 done, 1 a finding reached --fail-on, 2 error.
+    Scan(scan::ScanArgs),
     /// Post-quantum signature tools.
     #[command(subcommand)]
     Pq(Pq),
@@ -41,7 +48,7 @@ enum Fixtures {
         out: PathBuf,
         /// Cluster to read from.
         #[arg(long, value_enum, default_value = "mainnet-beta")]
-        cluster: fixtures::ClusterArg,
+        cluster: cluster::ClusterArg,
         /// RPC endpoint URL. May contain an API key, so prefer the environment variable.
         #[arg(long, env = "LODEMAP_RPC_URL", hide_env_values = true)]
         rpc: Option<String>,
@@ -72,14 +79,28 @@ enum Pq {
     },
 }
 
-fn main() -> Result<()> {
-    match Cli::parse().command {
-        Command::Fixtures(Fixtures::Record { address, out, cluster, rpc }) => {
-            fixtures::record(&address, &out, cluster, rpc.as_deref())
+fn main() -> ExitCode {
+    match run() {
+        Ok(code) => code,
+        Err(error) => {
+            eprintln!("error: {error:#}");
+            ExitCode::from(2)
         }
-        Command::Pq(Pq::Sizes) => sizes(),
-        Command::Pq(Pq::Bench { iterations }) => run_bench(iterations),
-        Command::Pq(Pq::Fit { template, example, json }) => run_fit(template, example, json),
+    }
+}
+fn run() -> Result<ExitCode> {
+    let done = || Ok(ExitCode::SUCCESS);
+    match Cli::parse().command {
+        Command::Scan(args) => scan::run(&args),
+        Command::Fixtures(Fixtures::Record { address, out, cluster, rpc }) => {
+            fixtures::record(&address, &out, cluster, rpc.as_deref())?;
+            done()
+        }
+        Command::Pq(Pq::Sizes) => sizes().and_then(|()| done()),
+        Command::Pq(Pq::Bench { iterations }) => run_bench(iterations).and_then(|()| done()),
+        Command::Pq(Pq::Fit { template, example, json }) => {
+            run_fit(template, example, json).and_then(|()| done())
+        }
     }
 }
 

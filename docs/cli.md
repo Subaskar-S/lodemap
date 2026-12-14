@@ -1,0 +1,43 @@
+# `lodemap scan` and reports
+
+## Usage
+```text
+lodemap scan <ADDRESS> [--cluster mainnet-beta|devnet] [--rpc URL] [--format json|md|html|sarif]
+                       [--out FILE] [--fail-on 1-100]
+lodemap scan --list addresses.txt [--concurrency 1-16] [...]
+```
+- Read-only. The scan sends `getAccountInfo`, `getTokenAccountsByOwner` and `getSlot` requests only. No key is read or requested.
+- `--rpc` (or the `LODEMAP_RPC_URL` environment variable) sets the endpoint. It must start with `https://`. The default is the public endpoint of the cluster, which rate limits heavy use.
+- The default format is `md`. JSON is the machine format and carries `schema_version`.
+- `--out FILE` writes the report to a file. Without it the report goes to standard output.
+
+## Exit codes
+| Code | Meaning |
+|---|---|
+| 0 | Scan finished. No finding reached `--fail-on`, or `--fail-on` was not set. |
+| 1 | At least one finding scored at least `--fail-on`. |
+| 2 | Error: invalid input, unreadable list, nothing could be scanned, or at least one address in a list failed. |
+
+`--fail-on` uses the display scale (1 to 100). `--fail-on 70` fails on a score of 70.0 or more. An error (code 2) takes precedence over code 1.
+
+## Lists and concurrency
+- `--list FILE`: one address per line. Blank lines and lines starting with `#` are ignored. Duplicates are dropped and the first occurrence keeps its place. Limits: 1 MiB and 1,000 addresses.
+- Up to `--concurrency` addresses are scanned at once (default 4). All requests share one rate limiter, so a higher value does not raise the request rate on the endpoint.
+- Reports keep the input order. If some addresses fail, the others are still written, each failure is printed to standard error, and the exit code is 2.
+- In list mode JSON is always an array, even for one address.
+
+## Formats
+- **JSON**: the `Report` type, described by `docs/schema/report.schema.json`.
+- **Markdown**: for pull requests and issues. One section per address.
+- **HTML**: one static file with inline CSS. No JavaScript, no links, no external requests. Text from reports is escaped.
+- **SARIF 2.1.0**: one run for all addresses. Each authority role is a rule (`LODE-UPG`, `LODE-MINT`, ...). Each finding is a result with the finding id, score, basis and evidence in `properties`. Tests validate the output against the official SARIF schema.
+
+SARIF result levels follow the score: 70.0 or more is `error`, 40.0 or more is `warning`, above 0 is `note`, and 0 is `none`.
+
+An address on chain is not a file, so a result has a logical location (the authority address). With `--sarif-artifact PATH` every result also gets a physical location at that repository-relative file, for example the address list. Only a relative path without `..`, backslashes, a scheme, `?` or `#` is accepted. Whether GitHub code scanning requires a physical location was not verified `[VERIFY]` and is resolved with the GitHub Action in Phase 7.
+
+## Offline replay
+`--fixtures DIR` (repeatable) reads recorded RPC responses instead of a live endpoint. It is for tests and demos. Every report made this way begins its limitations with "Offline replay: this report was built from recorded RPC responses ...", because a recording is never live data. `--fixtures` cannot be combined with `--rpc`.
+
+## What a report contains
+Target, cluster, slot, tool version, formula version and schema version. One finding per authority with its factors, evidence (RPC method, account, slot, note) and basis. An ordered migration plan. A limitations list. Method: `docs/methodology.md`.

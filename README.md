@@ -2,10 +2,10 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: Phase 3 (PQ lab, transaction-fit analyzer, RPC layer and scanners). Scoring and reports come next. No scanner exists yet. Nothing here is a security product.
+> Status: Phase 5 (scanners, scoring, reports and `lodemap scan`). Signature-dependency detection, the web dashboard and the CBOM export are not built yet. Nothing here is a security product.
 
 ## What it will do
-Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, CycloneDX CBOM and SARIF.
+Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, Markdown, HTML and SARIF. A CycloneDX CBOM export is planned.
 
 It also includes a lab that measures real post-quantum signature sizes (ML-DSA-44, SLH-DSA-128s, Falcon-512) and checks them against Solana's transaction limits (1,232 bytes legacy, 4,096 bytes v1), under clearly labelled modelling assumptions.
 
@@ -42,10 +42,13 @@ cargo deny check
 cargo run -p lodemap-cli -- pq sizes
 cargo run --release -p lodemap-cli -- pq bench --iterations 20
 cargo run -p lodemap-cli -- pq fit --example sol-transfer
+cargo run -p lodemap-cli -- scan JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
 ```
-`pq sizes` generates real keys and signatures and prints the measured sizes. `pq bench` prints wall-clock medians with the machine and library versions. `fixtures record` scans a live address and saves the RPC responses as test fixtures (`docs/scanners.md`). `pq fit` shows whether each scheme fits a transaction template in the legacy, v0 and v1 formats, under three labelled modelling assumptions (`docs/pq-fit.md`).
+`scan` reads one address on mainnet-beta and prints a report with scored authorities, evidence and a migration plan (`docs/cli.md`, `docs/methodology.md`). `pq sizes` generates real keys and signatures and prints the measured sizes. `pq bench` prints wall-clock medians with the machine and library versions. `fixtures record` scans a live address and saves the RPC responses as test fixtures (`docs/scanners.md`). `pq fit` shows whether each scheme fits a transaction template in the legacy, v0 and v1 formats, under three labelled modelling assumptions (`docs/pq-fit.md`).
 
 ## Documentation
+- CLI and report formats: `docs/cli.md`
+- Scoring method: `docs/methodology.md`
 - Report schema: `docs/schema/report.schema.json` (generated from Rust, checked in CI)
 - Plan: `.kiro/specs/lodemap/` (requirements, design, tasks, frontend)
 - Verified sources: `docs/sources.md`
