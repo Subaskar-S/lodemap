@@ -61,9 +61,10 @@ fn rationale_for(finding: &Finding) -> String {
         |item| format!("{} on {} at slot {}", item.rpc_method, item.account, item.slot.0),
     );
     format!(
-        "Finding {} scored {} of 10000 ({}). Evidence: {evidence}. Source for registry wording: {REGISTRY_SOURCE}.",
+        "Finding {} scored {}.{} of 100 ({}). Evidence: {evidence}. Source for registry wording: {REGISTRY_SOURCE}.",
         finding.id,
-        finding.score.get(),
+        finding.score.get() / 100,
+        (finding.score.get() % 100) / 10,
         role_text(finding),
     )
 }
