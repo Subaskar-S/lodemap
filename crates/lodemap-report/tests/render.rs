@@ -315,3 +315,123 @@ async fn max_score_is_the_highest_finding_score_or_zero() {
     assert!(expected > 0);
     assert_eq!(max_score(&[]), 0);
 }
+const CBOM_SCHEMA: &str =
+    concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/schemas/bom-1.6.schema.json");
+const CBOM_SPDX: &str =
+    concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/schemas/spdx.schema.json");
+const CBOM_JSF: &str =
+    concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/schemas/jsf-0.82.schema.json");
+fn read_json(path: &str) -> Value {
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+fn cbom_validator() -> jsonschema::Validator {
+    let resource = |path: &str| jsonschema::Resource::from_contents(read_json(path)).unwrap();
+    jsonschema::options()
+        .with_resource("http://cyclonedx.org/schema/spdx.schema.json", resource(CBOM_SPDX))
+        .with_resource("http://cyclonedx.org/schema/jsf-0.82.schema.json", resource(CBOM_JSF))
+        .build(&read_json(CBOM_SCHEMA))
+        .unwrap()
+}
+#[tokio::test]
+async fn cbom_validates_against_the_official_cyclonedx_1_6_schema() {
+    let validator = cbom_validator();
+    let reports = all_reports().await;
+    let out = render(&reports, Format::Cbom, &opts()).unwrap();
+    let doc: Value = serde_json::from_str(&out).unwrap();
+    let errors: Vec<String> = validator.iter_errors(&doc).map(|e| e.to_string()).collect();
+    assert!(errors.is_empty(), "CBOM schema errors: {errors:?}");
+    assert_eq!(doc["bomFormat"], "CycloneDX");
+    assert_eq!(doc["specVersion"], "1.6");
+}
+#[tokio::test]
+async fn cbom_has_no_clock_or_random_serial_so_output_is_reproducible() {
+    let reports = all_reports().await;
+    let first = render(&reports, Format::Cbom, &opts()).unwrap();
+    let second = render(&reports, Format::Cbom, &opts()).unwrap();
+    assert_eq!(first, second);
+    let doc: Value = serde_json::from_str(&first).unwrap();
+    assert!(doc.get("serialNumber").is_none());
+    assert!(doc["metadata"].get("timestamp").is_none());
+}
+#[tokio::test]
+async fn cbom_makes_one_key_asset_per_distinct_ed25519_key_and_never_for_a_pda() {
+    let reports = all_reports().await;
+    let doc: Value =
+        serde_json::from_str(&render(&reports, Format::Cbom, &opts()).unwrap()).unwrap();
+    let components = doc["components"].as_array().unwrap();
+    let key_refs: Vec<&str> = components
+        .iter()
+        .filter_map(|c| c["bom-ref"].as_str())
+        .filter(|r| r.starts_with("lodemap:key:"))
+        .collect();
+    let mut expected = std::collections::BTreeSet::new();
+    for finding in reports.iter().flat_map(|r| r.findings.iter()) {
+        match &finding.authority.control {
+            ControlStructure::DirectKey => {
+                expected.insert(format!("lodemap:key:{}", finding.authority.key.unwrap()));
+            }
+            ControlStructure::SplMultisig { members, .. } => {
+                for member in members {
+                    if member.class == lodemap_core::model::AuthorityClass::DirectKey {
+                        expected.insert(format!("lodemap:key:{}", member.key));
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    assert_ne!(expected.len(), 0, "fixtures should contain at least one Ed25519 key");
+    let found: std::collections::BTreeSet<String> =
+        key_refs.iter().map(|r| (*r).to_owned()).collect();
+    assert_eq!(found, expected);
+    assert_eq!(key_refs.len(), expected.len(), "a key must appear once");
+}
+#[tokio::test]
+async fn cbom_dependencies_point_only_at_components_that_exist() {
+    let reports = all_reports().await;
+    let doc: Value =
+        serde_json::from_str(&render(&reports, Format::Cbom, &opts()).unwrap()).unwrap();
+    let refs: std::collections::BTreeSet<&str> = doc["components"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["bom-ref"].as_str().unwrap())
+        .collect();
+    for dependency in doc["dependencies"].as_array().unwrap() {
+        assert!(refs.contains(dependency["ref"].as_str().unwrap()));
+        for target in dependency["dependsOn"].as_array().unwrap() {
+            assert!(refs.contains(target.as_str().unwrap()), "dangling {target}");
+        }
+    }
+}
+#[tokio::test]
+async fn cbom_records_ed25519_as_quantum_level_zero() {
+    let doc: Value =
+        serde_json::from_str(&render(&[report_for(USDC).await], Format::Cbom, &opts()).unwrap())
+            .unwrap();
+    let algorithm = doc["components"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["bom-ref"] == "lodemap:algorithm:ed25519")
+        .unwrap();
+    let props = &algorithm["cryptoProperties"]["algorithmProperties"];
+    assert_eq!(props["nistQuantumSecurityLevel"], 0);
+    assert_eq!(props["classicalSecurityLevel"], 128);
+}
+#[tokio::test]
+async fn usdc_cbom_snapshot() {
+    let out = render(&[report_for(USDC).await], Format::Cbom, &opts()).unwrap();
+    insta::assert_snapshot!("usdc_cbom", out);
+}
+#[tokio::test]
+async fn cbom_schema_check_rejects_a_broken_document() {
+    let validator = cbom_validator();
+    let out = render(&[report_for(USDC).await], Format::Cbom, &opts()).unwrap();
+    let mut doc: Value = serde_json::from_str(&out).unwrap();
+    doc["components"][0]["type"] = Value::String("not-a-component-type".to_owned());
+    assert!(!validator.is_valid(&doc));
+    doc["components"][0]["type"] = Value::String("data".to_owned());
+    doc.as_object_mut().unwrap().remove("specVersion");
+    assert!(!validator.is_valid(&doc));
+}

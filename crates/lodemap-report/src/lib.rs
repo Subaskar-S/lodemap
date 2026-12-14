@@ -1,8 +1,9 @@
-//! Report rendering for Lodemap: JSON, Markdown, HTML and SARIF 2.1.0.
+//! Report rendering for Lodemap: JSON, Markdown, HTML, SARIF 2.1.0 and `CycloneDX` 1.6 CBOM.
 //!
 //! Every renderer is a pure function of the [`Report`]s it receives. Output never depends
 //! on the clock, the machine or randomness, so the same reports give the same bytes.
 //! Text that comes from reports is escaped for the target format.
+mod cbom;
 mod html;
 mod markdown;
 mod sarif;
@@ -22,6 +23,8 @@ pub enum Format {
     Html,
     /// SARIF 2.1.0 for code scanning tools.
     Sarif,
+    /// `CycloneDX` 1.6 cryptographic bill of materials (ADR 0005).
+    Cbom,
 }
 
 /// Settings that change how a report is rendered.
@@ -98,6 +101,7 @@ pub fn render(
         Format::Markdown => Ok(markdown::render(reports)),
         Format::Html => Ok(html::render(reports)),
         Format::Sarif => sarif::render(reports, options.sarif_artifact_uri.as_deref()),
+        Format::Cbom => cbom::render(reports),
     }
 }
 

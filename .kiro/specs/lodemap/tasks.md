@@ -15,7 +15,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [~] 0.9 Contract pipeline. Done: JSON Schema generated from Rust (`docs/schema/report.schema.json`, drift test), TypeScript types generated from it (`web/lib/generated/report.ts`, `pnpm gen:types:check` in CI). Open: OpenAPI (`utoipa`) when the API exists in Phase 8.
 - [x] 0.10 Editor hooks for format and lint on save (local configuration, not committed).
 - [x] 0.11 Colour contrast checked for light and dark tokens (three tokens changed); fonts are SIL OFL.
-- [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005).
+- [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005). CBOM renderer and `--format cbom` done on 14 Dec 2026; the website download is open under 8.8.
 - **Exit:** workspace builds, CI green, all VERIFY items answered or explicitly parked, a trivial change passes every gate locally and in CI.
 
 ## Phase 1: PQ core (`lodemap-pq`, `lodemap-model`)
