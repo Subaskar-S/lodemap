@@ -1,0 +1,89 @@
+name: Lodemap scan
+description: Scan Solana addresses for Ed25519 authorities, score them and upload a SARIF report to code scanning.
+author: Lodemap contributors
+branding:
+  icon: search
+  color: blue
+
+inputs:
+  addresses-file:
+    description: Repository-relative file with one Solana address per line. Lines starting with # are ignored.
+    required: true
+  cluster:
+    description: mainnet-beta or devnet.
+    required: false
+    default: mainnet-beta
+  rpc-url:
+    description: RPC endpoint (https only). Pass it from a secret. The public endpoint is used when empty and it rate limits heavy use.
+    required: false
+    default: ""
+  fail-on:
+    description: Fail the job when any finding scores at least this much (1 to 100, display scale). Empty means never fail on a score.
+    required: false
+    default: ""
+  sample:
+    description: Recent transactions to sample per program for Ed25519 precompile use (1 to 100).
+    required: false
+    default: "20"
+  concurrency:
+    description: Addresses scanned at the same time (1 to 16).
+    required: false
+    default: "4"
+  signature-scan:
+    description: Set to false to skip the signature-dependency checks.
+    required: false
+    default: "true"
+  upload-sarif:
+    description: Upload the SARIF file to code scanning. The workflow needs the security-events write permission.
+    required: false
+    default: "true"
+
+outputs:
+  exit-code:
+    description: Exit code of lodemap scan. 0 ok, 1 a finding reached fail-on, 2 error.
+    value: ${{ steps.scan.outputs.exit-code }}
+  sarif-file:
+    description: Path of the SARIF file.
+    value: ${{ steps.scan.outputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build lodemap from the action source
+      shell: bash
+      env:
+        # Faster build; the scan is network bound.
+        CARGO_PROFILE_RELEASE_LTO: "off"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        rustup toolchain install
+        cargo install --locked --path crates/lodemap-cli --root "$RUNNER_TEMP/lodemap"
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        LODEMAP_BIN: ${{ runner.temp }}/lodemap/bin/lodemap
+        LODEMAP_RPC_URL: ${{ inputs.rpc-url }}
+        INPUT_ADDRESSES_FILE: ${{ inputs.addresses-file }}
+        INPUT_CLUSTER: ${{ inputs.cluster }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SAMPLE: ${{ inputs.sample }}
+        INPUT_CONCURRENCY: ${{ inputs.concurrency }}
+        INPUT_SIGNATURE_SCAN: ${{ inputs.signature-scan }}
+        INPUT_OUTPUT_FILE: lodemap.sarif
+      run: bash "$GITHUB_ACTION_PATH/action/run.sh"
+    - name: Upload SARIF to code scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles('lodemap.sarif') != '' }}
+      uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+      with:
+        sarif_file: lodemap.sarif
+        category: lodemap
+    - name: Fail the job if the scan failed
+      if: ${{ always() && steps.scan.outputs.exit-code != '0' && steps.scan.outputs.exit-code != '' }}
+      shell: bash
+      env:
+        EXIT_CODE: ${{ steps.scan.outputs.exit-code }}
+      run: |
+        echo "::error::lodemap scan exited with code ${EXIT_CODE} (1 means a finding reached fail-on, 2 means an error)"
+        exit "${EXIT_CODE}"
