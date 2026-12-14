@@ -1,0 +1,32 @@
+[package]
+name = "lodemap-api"
+description = "Read-only scan endpoint for the Lodemap website."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+# One binary per function in `api/`. The hosting runtime builds each `[[bin]]` as a function.
+[[bin]]
+name = "scan"
+path = "api/scan.rs"
+
+[dependencies]
+http-body-util = "0.1"
+lodemap-core.workspace = true
+lodemap-report.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+vercel_runtime = "2.4"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
