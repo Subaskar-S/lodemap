@@ -2,7 +2,7 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 5 complete (reports and CLI); Phase 6 next
+## Current phase: 6 complete (signature dependencies); Phase 7 next
 
 Done:
 - Specification and engineering standards.
@@ -53,5 +53,11 @@ Open:
 - `lodemap scan`: one address or `--list` with bounded concurrency, `--format`, `--out`, `--fail-on`, exit codes 0, 1, 2. A live scan of the Jupiter program matched the recorded fixture result. See `docs/cli.md`.
 - `--fixtures` replays recorded responses offline; reports say so in their limitations.
 - Open: CycloneDX CBOM export (ADR 0005) has no task in Phase 5 yet. Whether GitHub code scanning needs a SARIF physical location is `[VERIFY]` until Phase 7.
+## Phase 6 (done)
+- `lodemap-core::scan::sigdep`: bounded sample of recent transactions for the Ed25519 precompile (`observed`, co-occurrence only) and a byte-pattern search of the program binary (`heuristic`). Neither is scored. Bounds: 1 to 100 transactions, 30 s, 10 MiB. Failures become limitations. See `docs/signature-dependencies.md` and ADR 0007.
+- `RpcClient` gained `getSignaturesForAddress` and `getTransaction` (reduced to program ids). `Report` gained `signature_dependencies`; schema and TypeScript types regenerated.
+- `lodemap scan` runs it for programs (`--sample`, `--no-signature-scan`); Markdown, HTML and SARIF show it.
+- New fixtures in `fixtures/mainnet/2026-12-14/` (one program, its transaction sample and binary).
+- Findings from real data: the binaries of two programs that use the precompile contain none of the text patterns, so the binary check often finds little. The report says so.
 ## Next
-Phase 6: signature-dependency scanner (Ed25519 precompile in sampled transactions, labelled observed; program binary check, labelled heuristic).
+Phase 7: GitHub Action, architecture, threat model and limitations docs, curated public scans (aggregate only), demo, write-up.
