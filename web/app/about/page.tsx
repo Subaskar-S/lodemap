@@ -29,7 +29,7 @@ const LIMITS = [
 const STATUS = [
   [
     'Working',
-    'Command-line scanner, scoring, JSON, Markdown, HTML and SARIF reports, a GitHub Action, and the PQ lab.',
+    'Command-line scanner, scoring, JSON, Markdown, HTML, SARIF and CBOM reports, a GitHub Action, and the PQ lab.',
   ],
   [
     'Working, recorded',

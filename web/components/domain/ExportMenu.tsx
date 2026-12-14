@@ -2,20 +2,35 @@
 
 import { useId } from 'react';
 import { CopyButton } from '@/components/domain/CopyButton';
-import { CLI_FORMATS, cliCommand, reportFileName } from '@/lib/export';
+import { CLI_FORMATS, cliCommand, exportPath, reportFileName } from '@/lib/export';
 
 interface ExportMenuProps {
   readonly address: string;
   readonly cluster: string;
   /** The report exactly as parsed, serialised on the server. */
   readonly reportJson: string;
+  /** True for a live scan: the server can write the other formats, so the menu links to them. */
+  readonly liveDownloads?: boolean;
 }
 
+/** Formats a live scan can download, with the label shown on the link. */
+const LIVE_DOWNLOADS = [
+  { format: 'markdown', label: 'Markdown' },
+  { format: 'html', label: 'HTML' },
+  { format: 'sarif', label: 'SARIF' },
+  { format: 'cbom', label: 'CycloneDX CBOM' },
+] as const;
+
 /**
- * Download, print and the CLI commands for the other formats. Markdown, HTML and SARIF come only
+ * Download, print and the CLI commands for the other formats. Markdown, HTML, SARIF and CBOM come only
  * from the Rust renderers, so the page shows the command and does not imitate their output.
  */
-export function ExportMenu({ address, cluster, reportJson }: ExportMenuProps) {
+export function ExportMenu({
+  address,
+  cluster,
+  reportJson,
+  liveDownloads = false,
+}: ExportMenuProps) {
   const headingId = useId();
 
   function download() {
@@ -50,9 +65,29 @@ export function ExportMenu({ address, cluster, reportJson }: ExportMenuProps) {
           Print this report
         </button>
       </div>
+      {liveDownloads ? (
+        <div className="text-sm">
+          <p className="text-muted max-w-[60ch]">
+            Other formats come from the Lodemap Rust renderers. Each download runs a new scan, so
+            its slot can differ from the one shown here.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {LIVE_DOWNLOADS.map(({ format, label }) => (
+              <li key={format}>
+                <a
+                  href={exportPath(address, cluster, format)}
+                  className="border-line-strong hover:bg-bg inline-flex min-h-11 items-center rounded border px-4 font-medium"
+                >
+                  Download {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <details className="text-sm">
         <summary className="text-primary min-h-11 cursor-pointer py-2 font-medium">
-          Markdown, HTML and SARIF
+          {liveDownloads ? 'Command line equivalents' : 'Markdown, HTML, SARIF and CBOM'}
         </summary>
         <p className="text-muted mt-2 max-w-[60ch]">
           These formats come from the Lodemap command line tool, so they match the Rust renderers

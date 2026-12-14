@@ -1,8 +1,8 @@
 //! Scan endpoint logic for the Lodemap website, independent of the host it runs on.
 //!
 //! The contract is `docs/decisions/0009-web-live-scan-contract.md`: `POST /scan` with
-//! `{"address": "...", "cluster": "mainnet-beta" | "devnet"}` answers a `Report` as JSON and a
-//! `x-lodemap-data-mode` header, or a status code the web app maps to a typed error.
+//! `{"address": "...", "cluster": "mainnet-beta" | "devnet", "format": "json" | ...}` answers a
+//! `Report` (JSON by default, or another export format) and a `x-lodemap-data-mode` header, or a status code the web app maps to a typed error.
 //!
 //! Nothing here reads a key or sends a transaction. The RPC endpoint is chosen by the server from
 //! the cluster name, never from the request, so a caller cannot point the scan at another host.
@@ -26,6 +26,43 @@ const BUSY_RETRY_SECONDS: u64 = 3;
 /// Seconds a visitor is told to wait when the RPC endpoint rate limits the scan.
 const RPC_RETRY_SECONDS: u64 = 10;
 
+/// Output formats the endpoint can write. JSON is the default and the only one the web app parses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+#[non_exhaustive]
+pub enum ApiFormat {
+    /// The report as schema-versioned JSON.
+    #[default]
+    Json,
+    /// Markdown.
+    Markdown,
+    /// One static HTML file.
+    Html,
+    /// SARIF 2.1.0.
+    Sarif,
+    /// `CycloneDX` 1.6 cryptographic bill of materials.
+    Cbom,
+}
+impl ApiFormat {
+    const fn format(self) -> Format {
+        match self {
+            Self::Json => Format::Json,
+            Self::Markdown => Format::Markdown,
+            Self::Html => Format::Html,
+            Self::Sarif => Format::Sarif,
+            Self::Cbom => Format::Cbom,
+        }
+    }
+    /// Value of the `content-type` header for this format.
+    #[must_use]
+    pub const fn content_type(self) -> &'static str {
+        match self {
+            Self::Json | Self::Sarif | Self::Cbom => "application/json",
+            Self::Markdown => "text/markdown; charset=utf-8",
+            Self::Html => "text/html; charset=utf-8",
+        }
+    }
+}
 /// Clusters the endpoint accepts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -97,8 +134,10 @@ pub struct ApiResponse {
     pub retry_after: Option<u64>,
     /// Value for the `x-lodemap-data-mode` header. Set only on a report.
     pub data_mode: Option<DataMode>,
-    /// JSON body.
+    /// Body: JSON for the default format and for every error, or the requested format.
     pub body: String,
+    /// Value for the `content-type` header.
+    pub content_type: &'static str,
 }
 
 impl ApiResponse {
@@ -110,6 +149,7 @@ impl ApiResponse {
             retry_after: None,
             data_mode: None,
             body: json!({ "message": text }).to_string(),
+            content_type: "application/json",
         }
     }
 
@@ -145,6 +185,8 @@ pub fn authorize(header: Option<&str>, expected: Option<&str>) -> Result<(), Api
 struct ScanRequest {
     address: String,
     cluster: ApiCluster,
+    #[serde(default)]
+    format: ApiFormat,
 }
 
 /// Limits that protect the RPC endpoint and the host.
@@ -185,7 +227,7 @@ where
         Err(_) => {
             return ApiResponse::message(
                 400,
-                "The body must be JSON with an address and a cluster (mainnet-beta or devnet).",
+                "The body must be JSON with an address, a cluster (mainnet-beta or devnet) and, if you want, a format (json, markdown, html, sarif or cbom).",
             );
         }
     };
@@ -205,7 +247,7 @@ where
     let Ok(transport) = transport_for(request.cluster) else {
         return ApiResponse::message(500, "The RPC endpoint is not configured correctly.");
     };
-    let work = run_scan(transport, &address, request.cluster, mode);
+    let work = run_scan(transport, &address, request.cluster, request.format, mode);
     tokio::time::timeout(gate.deadline, work)
         .await
         .unwrap_or_else(|_| ApiResponse::message(504, "The scan took too long."))
@@ -215,6 +257,7 @@ async fn run_scan<T: Transport + 'static>(
     transport: T,
     address: &Address,
     cluster: ApiCluster,
+    format: ApiFormat,
     mode: DataMode,
 ) -> ApiResponse {
     let rpc = Rpc::new(transport);
@@ -224,8 +267,14 @@ async fn run_scan<T: Transport + 'static>(
     };
     scan_signature_dependencies(&rpc, &mut result, &SignatureScanOptions::default()).await;
     let report = build_report(&result, env!("CARGO_PKG_VERSION"));
-    match render(&[report], Format::Json, &RenderOptions::default()) {
-        Ok(body) => ApiResponse { status: 200, retry_after: None, data_mode: Some(mode), body },
+    match render(&[report], format.format(), &RenderOptions::default()) {
+        Ok(body) => ApiResponse {
+            status: 200,
+            retry_after: None,
+            data_mode: Some(mode),
+            body,
+            content_type: format.content_type(),
+        },
         Err(_) => ApiResponse::message(500, "The report could not be written."),
     }
 }

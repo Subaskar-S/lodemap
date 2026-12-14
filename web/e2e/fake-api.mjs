@@ -29,8 +29,11 @@ const server = createServer((request, response) => {
   });
   request.on('end', () => {
     let address = '';
+    let format = 'json';
     try {
-      address = String(JSON.parse(body).address);
+      const parsed = JSON.parse(body);
+      address = String(parsed.address);
+      if (typeof parsed.format === 'string') format = parsed.format;
     } catch {
       response.writeHead(400, { 'content-type': 'application/json' });
       response.end(JSON.stringify({ message: 'The body is not valid JSON.' }));
@@ -45,11 +48,16 @@ const server = createServer((request, response) => {
     }
     const report = reports.get(address);
     if (report === undefined) return void response.writeHead(404).end();
-    response.writeHead(200, {
-      'content-type': 'application/json',
-      'x-lodemap-data-mode': 'recorded',
-    });
-    response.end(report);
+    // Other formats are fakes: the real renderers are tested in Rust.
+    const others = {
+      markdown: ['text/markdown; charset=utf-8', `# Fake Markdown for ${address}\n`],
+      html: ['text/html; charset=utf-8', `<!DOCTYPE html><p>Fake HTML for ${address}</p>\n`],
+      sarif: ['application/json', '{"version":"2.1.0"}\n'],
+      cbom: ['application/json', '{"bomFormat":"CycloneDX"}\n'],
+    };
+    const [type, text] = others[format] ?? ['application/json', report];
+    response.writeHead(200, { 'content-type': type, 'x-lodemap-data-mode': 'recorded' });
+    response.end(text);
   });
 });
 

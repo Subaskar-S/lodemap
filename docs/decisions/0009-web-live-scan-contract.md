@@ -13,6 +13,16 @@ The web server (never the browser) calls `POST {LODEMAP_API_URL}/scan`, with `Au
 `{ "address": string, "cluster": "mainnet-beta" | "devnet" }`. `LODEMAP_API_URL` is an environment
 variable. When it is unset, the site says live scanning is off and offers only recorded reports.
 
+## Addendum: export formats (14 Dec 2026)
+
+The request may also carry `"format": "json" | "markdown" | "html" | "sarif" | "cbom"`. The default
+is `json`, so existing callers do not change. Any other value is a 400. The answer uses the content
+type of the format (`application/json`, `text/markdown` or `text/html`), and every error stays
+JSON. The report page parses only `json`. The website route `GET /scan/live/download?address=&cluster=&format=`
+calls the API with the token, and sends the text unchanged as an attachment with `nosniff`. The API
+runs a new scan for each request, so a download can have a later slot than the page that links to it.
+The site offers these downloads only for live reports.
+
 | Answer | Meaning on the page |
 | --- | --- |
 | 200, JSON `Report`, header `x-lodemap-data-mode: live` or `recorded` | Report page with a live or recorded banner. A missing or unknown header is an error. |

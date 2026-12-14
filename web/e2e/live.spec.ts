@@ -88,3 +88,30 @@ test('an unknown finding id is a 404', async ({ page }) => {
   const response = await page.goto('/scan/token-2022-mint/finding/LODE-NOPE-999');
   expect(response?.status()).toBe(404);
 });
+test('a download is an attachment with a safe name and the API content unchanged', async ({
+  request,
+}) => {
+  const markdown = await request.get(
+    `/scan/live/download?address=${TOKEN_2022}&cluster=devnet&format=markdown`,
+  );
+  expect(markdown.status()).toBe(200);
+  expect(markdown.headers()['content-disposition']).toBe(
+    `attachment; filename="lodemap-${TOKEN_2022}-devnet.md"`,
+  );
+  expect(markdown.headers()['x-content-type-options']).toBe('nosniff');
+  expect(await markdown.text()).toContain(`Fake Markdown for ${TOKEN_2022}`);
+  const cbom = await request.get(`/scan/live/download?address=${TOKEN_2022}&format=cbom`);
+  expect(cbom.headers()['content-disposition']).toContain('.cbom.json"');
+  expect(await cbom.text()).toContain('CycloneDX');
+});
+test('a download with a bad format or address is refused and a missing account is a 404', async ({
+  request,
+}) => {
+  expect((await request.get(`/scan/live/download?address=${TOKEN_2022}&format=pdf`)).status()).toBe(
+    400,
+  );
+  expect((await request.get('/scan/live/download?address=abc&format=json')).status()).toBe(400);
+  expect(
+    (await request.get(`/scan/live/download?address=${SYSTEM_PROGRAM}&format=json`)).status(),
+  ).toBe(404);
+});

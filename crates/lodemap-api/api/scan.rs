@@ -40,7 +40,7 @@ async fn handler(request: Request) -> Result<Response<ResponseBody>, Error> {
 fn respond(reply: &ApiResponse, allow: Option<&str>) -> Result<Response<ResponseBody>, Error> {
     let mut builder = Response::builder()
         .status(reply.status)
-        .header("content-type", "application/json")
+        .header("content-type", reply.content_type)
         .header("cache-control", "no-store");
     if let Some(mode) = reply.data_mode {
         builder = builder.header("x-lodemap-data-mode", mode.header_value());
