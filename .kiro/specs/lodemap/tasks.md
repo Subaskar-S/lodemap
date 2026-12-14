@@ -67,10 +67,10 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - **Exit:** one command produces a full report for a real mainnet program.
 
 ## Phase 6: Signature-dependency scanner
-- [ ] 6.1 Sample recent transactions for the Ed25519 precompile (observed).
-- [ ] 6.2 Program binary reference check (heuristic, labelled).
-- [ ] 6.3 Bounds on sample size and time.
-- [ ] 6.4 Tests with fixtures containing and not containing the precompile.
+- [x] 6.1 Sample recent transactions for the Ed25519 precompile (observed).
+- [x] 6.2 Program binary reference check (heuristic, labelled).
+- [x] 6.3 Bounds on sample size and time.
+- [x] 6.4 Tests with fixtures containing and not containing the precompile.
 - **Exit:** results labelled correctly; no false claim of confirmation for heuristics.
 
 ## Phase 7: Integration and packaging
