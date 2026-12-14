@@ -29,6 +29,8 @@ export type LiveScanOutcome =
   | { readonly kind: 'upstream_error'; readonly status: number }
   | { readonly kind: 'bad_response'; readonly problems: readonly string[] };
 
+/** Every outcome except success: shared by scans and exports. */
+export type LiveScanFailure = Exclude<LiveScanOutcome, { readonly kind: 'ok' }>;
 /** What the scan needs. `fetchImpl` and `baseUrl` are injectable so tests need no network. */
 export interface ScanDependencies {
   readonly baseUrl: string | undefined;
@@ -95,17 +97,8 @@ export async function scanLive(
     return { kind: 'unreachable' };
   }
 
-  if (response.status === 404) return { kind: 'not_found' };
-  if (response.status === 429) {
-    return {
-      kind: 'rate_limited',
-      retryAfterSeconds: parseRetryAfter(response.headers.get('retry-after')),
-    };
-  }
-  if (response.status === 400 || response.status === 422) {
-    return { kind: 'invalid_request', message: await safeMessage(response) };
-  }
-  if (!response.ok) return { kind: 'upstream_error', status: response.status };
+  const failure = await failureFor(response);
+  if (failure) return failure;
 
   const mode = response.headers.get(DATA_MODE_HEADER);
   if (mode !== 'live' && mode !== 'recorded') {
@@ -149,6 +142,21 @@ export async function scanLive(
   }
 }
 
+/** Maps a non-success status to a typed outcome. Returns `undefined` for a 2xx answer. */
+async function failureFor(response: Response): Promise<LiveScanFailure | undefined> {
+  if (response.status === 404) return { kind: 'not_found' };
+  if (response.status === 429) {
+    return {
+      kind: 'rate_limited',
+      retryAfterSeconds: parseRetryAfter(response.headers.get('retry-after')),
+    };
+  }
+  if (response.status === 400 || response.status === 422) {
+    return { kind: 'invalid_request', message: await safeMessage(response) };
+  }
+  if (!response.ok) return { kind: 'upstream_error', status: response.status };
+  return undefined;
+}
 async function safeMessage(response: Response): Promise<string> {
   try {
     const body = (await response.json()) as { message?: unknown };
@@ -162,4 +170,66 @@ async function safeMessage(response: Response): Promise<string> {
 /** Narrows a query value to a supported cluster, or `undefined`. */
 export function parseCluster(value: string | undefined): ScanCluster | undefined {
   return SCAN_CLUSTERS.find((cluster) => cluster === value);
+}
+/** Formats the API can write. The report page parses only `json`; the others are passed through. */
+export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'sarif', 'cbom'] as const;
+export type ExportFormat = (typeof EXPORT_FORMATS)[number];
+/** Narrows a query value to an export format, or `undefined`. */
+export function parseExportFormat(value: string | undefined): ExportFormat | undefined {
+  return EXPORT_FORMATS.find((format) => format === value);
+}
+/** A file written by the API, passed through unchanged. */
+export type ExportOutcome =
+  { readonly kind: 'ok'; readonly text: string; readonly contentType: string } | LiveScanFailure;
+/**
+ * Asks the Lodemap API for one address in one format and returns the text unchanged. The Rust
+ * renderers are the only source of these formats, so nothing is rewritten here. This runs a new
+ * scan, so its slot can differ from a report shown earlier.
+ */
+export async function exportLive(
+  request: {
+    readonly address: string;
+    readonly cluster: ScanCluster;
+    readonly format: ExportFormat;
+  },
+  deps: ScanDependencies,
+): Promise<ExportOutcome> {
+  if (deps.baseUrl === undefined) return { kind: 'unconfigured' };
+  const fetchImpl = deps.fetchImpl ?? fetch;
+  let response: Response;
+  try {
+    response = await fetchImpl(`${deps.baseUrl}/scan`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        ...(deps.token ? { authorization: `Bearer ${deps.token}` } : {}),
+      },
+      body: JSON.stringify(request),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(deps.timeoutMs ?? SCAN_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'TimeoutError') return { kind: 'timeout' };
+    return { kind: 'unreachable' };
+  }
+  const failure = await failureFor(response);
+  if (failure) return failure;
+  const declared = Number(response.headers.get('content-length') ?? '0');
+  if (declared > MAX_RESPONSE_BYTES) {
+    return { kind: 'bad_response', problems: ['The response is larger than the size limit.'] };
+  }
+  let text: string;
+  try {
+    text = await response.text();
+  } catch {
+    return { kind: 'unreachable' };
+  }
+  if (text.length > MAX_RESPONSE_BYTES) {
+    return { kind: 'bad_response', problems: ['The response is larger than the size limit.'] };
+  }
+  return {
+    kind: 'ok',
+    text,
+    contentType: response.headers.get('content-type') ?? 'application/octet-stream',
+  };
 }

@@ -29,9 +29,24 @@ describe('ExportMenu', () => {
   it('shows the CLI command for each other format', async () => {
     const user = userEvent.setup();
     render(<ExportMenu address={ADDRESS} cluster="mainnet-beta" reportJson="{}" />);
-    await user.click(screen.getByText('Markdown, HTML and SARIF'));
+    await user.click(screen.getByText('Markdown, HTML, SARIF and CBOM'));
     expect(
       screen.getByText(`lodemap scan ${ADDRESS} --cluster mainnet-beta --format sarif`),
     ).toBeTruthy();
+  });
+
+  it('links to server downloads for a live scan and says each one scans again', () => {
+    render(<ExportMenu address={ADDRESS} cluster="devnet" reportJson="{}" liveDownloads />);
+    const link = screen.getByRole('link', { name: 'Download CycloneDX CBOM' });
+    expect(link.getAttribute('href')).toBe(
+      `/scan/live/download?address=${ADDRESS}&cluster=devnet&format=cbom`,
+    );
+    expect(screen.getByRole('link', { name: 'Download Markdown' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Download SARIF' })).toBeTruthy();
+    expect(screen.getByText(/runs a new scan/)).toBeTruthy();
+  });
+  it('has no download links for a recorded report', () => {
+    render(<ExportMenu address={ADDRESS} cluster="mainnet-beta" reportJson="{}" />);
+    expect(screen.queryByRole('link', { name: /Download/ })).toBeNull();
   });
 });

@@ -128,6 +128,7 @@ export function ReportView({
               address={report.target.address}
               cluster={report.target.cluster}
               reportJson={JSON.stringify(report, null, 2)}
+              liveDownloads={mode === 'live'}
             />
             <LimitationsPanel limitations={report.limitations} />
           </div>

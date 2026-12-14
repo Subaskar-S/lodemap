@@ -194,3 +194,38 @@ fn an_unset_or_empty_secret_refuses_everyone_with_a_503() {
         assert!(authorize(None, expected).is_err());
     }
 }
+async fn recorded_in(format: &str) -> ApiResponse {
+    let body = json!({ "address": WALLET, "cluster": "mainnet-beta", "format": format });
+    handle_scan(body.to_string().as_bytes(), &gate(), DataMode::Recorded, |_| fixtures()).await
+}
+#[tokio::test]
+async fn the_default_format_is_json() {
+    let response =
+        handle_scan(&request(WALLET, "mainnet-beta"), &gate(), DataMode::Recorded, |_| fixtures())
+            .await;
+    assert_eq!(response.content_type, "application/json");
+    assert!(serde_json::from_str::<Value>(&response.body).is_ok());
+}
+#[tokio::test]
+async fn each_format_has_its_content_type_and_content() {
+    let json_report = recorded_in("json").await;
+    assert_eq!(json_report.content_type, "application/json");
+    let markdown = recorded_in("markdown").await;
+    assert_eq!(markdown.status, 200, "{}", markdown.body);
+    assert_eq!(markdown.content_type, "text/markdown; charset=utf-8");
+    assert!(markdown.body.contains(WALLET));
+    let html = recorded_in("html").await;
+    assert_eq!(html.content_type, "text/html; charset=utf-8");
+    assert!(html.body.starts_with("<!DOCTYPE html>") || html.body.starts_with("<!doctype html>"));
+    let sarif: Value = serde_json::from_str(&recorded_in("sarif").await.body).unwrap();
+    assert_eq!(sarif["version"], "2.1.0");
+    let cbom: Value = serde_json::from_str(&recorded_in("cbom").await.body).unwrap();
+    assert_eq!(cbom["bomFormat"], "CycloneDX");
+}
+#[tokio::test]
+async fn an_unknown_format_is_a_400_and_errors_stay_json() {
+    let response = recorded_in("pdf").await;
+    assert_eq!(response.status, 400);
+    assert_eq!(response.content_type, "application/json");
+    assert!(message(&response).contains("format"));
+}
