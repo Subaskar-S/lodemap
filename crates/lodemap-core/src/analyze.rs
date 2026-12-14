@@ -73,6 +73,7 @@ pub fn build_report(result: &ScanResult, tool_version: &str) -> Report {
         slot: result.slot,
         findings,
         plan,
+        signature_dependencies: result.dependencies.clone(),
         limitations,
     }
 }

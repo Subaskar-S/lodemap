@@ -46,6 +46,9 @@ pub fn build_limitations(result: &ScanResult, findings: &[Finding]) -> Vec<Strin
     {
         out.push("Stake lockup custodians are not reported.".to_owned());
     }
+    if !result.dependencies.is_empty() {
+        out.push("Signature-dependency results are not part of any score. They show where to look. The transaction sample covers only the most recent transactions, and the binary check is a byte-pattern search.".to_owned());
+    }
     out.push(
         "The upgrade authority, mint authority and freeze authority scores do not include the value held by the program or token, because that value is not measured.".to_owned(),
     );
