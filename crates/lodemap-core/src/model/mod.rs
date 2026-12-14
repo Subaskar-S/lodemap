@@ -14,5 +14,5 @@ pub use authority::{
     Authority, AuthorityClass, AuthorityRole, Basis, Cluster, ControlStructure, Evidence,
     MultisigMember, Target, TargetKind, TokenAmount, ValueExposure,
 };
-pub use report::{Finding, PlanStep, Report, SCHEMA_VERSION};
+pub use report::{Finding, PlanStep, Report, SCHEMA_VERSION, ScoreFactors, ValueInput};
 pub use units::{BasisPoints, Lamports, MAX_BASIS_POINTS, RawAmount, Slot};

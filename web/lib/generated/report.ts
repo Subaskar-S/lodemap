@@ -54,6 +54,7 @@ authority: Authority
  * Observed or heuristic.
  */
 basis: ("observed" | "heuristic")
+factors: ScoreFactors
 /**
  * Stable identifier, such as `LODE-UPG-001`.
  */
@@ -149,6 +150,27 @@ rpc_method: string
  * Slot of the response.
  */
 slot: number
+}
+/**
+ * The factors that produce `score`.
+ */
+export interface ScoreFactors {
+/**
+ * How directly one Ed25519 key controls the authority.
+ */
+control_factor: number
+/**
+ * Weight of the authority role.
+ */
+role_weight: number
+/**
+ * Factor from the value the authority can reach.
+ */
+value_factor: number
+/**
+ * Where the value factor came from.
+ */
+value_input: ("not-applicable" | "measured" | "unavailable")
 }
 /**
  * Value an authority can reach, in raw units. No price is ever assumed.
