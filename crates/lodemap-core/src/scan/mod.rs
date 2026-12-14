@@ -9,6 +9,7 @@ mod decode;
 mod error;
 mod resolve;
 mod scanners;
+mod sigdep;
 
 pub use classify::{
     BPF_LOADER_UPGRADEABLE, STAKE_PROGRAM, SYSTEM_PROGRAM, TOKEN_2022_PROGRAM, TOKEN_PROGRAM,
@@ -23,8 +24,12 @@ pub use decode::{
 pub use error::ScanError;
 pub use resolve::{Resolved, resolve_target};
 pub use scanners::Scanned;
+pub use sigdep::{
+    ED25519_PROGRAM, INSTRUCTIONS_SYSVAR, MAX_SAMPLE, SignatureScanOptions, count_references,
+    scan_signature_dependencies,
+};
 
-use crate::model::{Address, Cluster, Slot, Target, TargetKind};
+use crate::model::{Address, Cluster, SignatureDependency, Slot, Target, TargetKind};
 use crate::rpc::RpcClient;
 
 /// Result of scanning one target.
@@ -36,6 +41,8 @@ pub struct ScanResult {
     pub slot: Slot,
     /// Authorities, value and limitations found.
     pub scanned: Scanned,
+    /// Signature-dependency results. Empty until [`scan_signature_dependencies`] runs.
+    pub dependencies: Vec<SignatureDependency>,
 }
 
 /// Statement added to every scan.
@@ -72,5 +79,6 @@ pub async fn scan<R: RpcClient>(
         target: Target { address: *address, kind: resolved.kind, cluster },
         slot: resolved.slot,
         scanned,
+        dependencies: Vec::new(),
     })
 }

@@ -38,6 +38,8 @@ Recorded on 13 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized
 
 The wallet and the multisig are real third-party accounts. Their addresses are public chain data. No result may name or judge their owners (see `.kiro/steering/product.md`).
 
+## `mainnet/2026-12-14/`
+Recorded on 14 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized` commitment, slots 481,387,651 to 481,387,827, by `lodemap fixtures record`. One upgradeable program (`DoVEsk76...97e`) with everything `lodemap scan` needs for it: the program account, its `ProgramData` header, the upgrade authority account, `getSignaturesForAddress` (limit 20), 20 `getTransaction` responses (`json` encoding) and one read of the program binary (456,272 bytes, `025_getAccountInfo_4QRRLV8z.json`, about 600 KB). The authority is an off-curve system account (PDA). The program was chosen because the 20 most recent transactions that involve it each contain an Ed25519 precompile instruction. It is a third-party program: no result may name or judge its owner.
 ## `kat/`
 `acvp-keygen.json`: known-answer vectors for key generation, copied unmodified from the NIST ACVP-Server repository (`gen-val/json-files`, commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`). Contains 25 ML-DSA-44 vectors (seed to public key) and 10 SLH-DSA-SHA2-128s vectors (seeds to public key). Falcon-512 has no vectors here: FN-DSA is a draft and no final vectors exist. Ed25519 uses RFC 8032 test vector 1, written in the test source.
 ## `schemas/`

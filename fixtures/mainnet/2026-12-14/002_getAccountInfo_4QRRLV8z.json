@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "cluster": "mainnet-beta",
+    "commitment": "finalized",
+    "recorded_at_utc": "2026-12-14T11:11:12Z",
+    "recorder": "lodemap fixtures record 0.0.0",
+    "rpc_endpoint_class": "public (api.mainnet-beta.solana.com)"
+  },
+  "request": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "getAccountInfo",
+    "params": [
+      "4QRRLV8zvwvWDgPNWYXffcMLTS4M6UFCuj2pPMA1tg5D",
+      {
+        "commitment": "finalized",
+        "dataSlice": {
+          "length": 45,
+          "offset": 0
+        },
+        "encoding": "base64"
+      }
+    ]
+  },
+  "response": {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 481387703
+      },
+      "value": {
+        "data": [
+          "AwAAAFkueBwAAAAAAUb0ChcLK5yAg9syHmYtBCqEITPf0OZMK18dBdnTX34v",
+          "base64"
+        ],
+        "executable": false,
+        "lamports": 2318740600,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 456317
+      }
+    }
+  }
+}

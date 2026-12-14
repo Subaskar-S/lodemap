@@ -28,6 +28,8 @@ pub struct Scanned {
     pub value: Option<ValueExposure>,
     /// Statements about what this scan could not see.
     pub limitations: Vec<String>,
+    /// `ProgramData` account of an upgradeable program, for the signature-dependency scan.
+    pub program_data: Option<Address>,
 }
 
 fn decode_error(address: &Address, source: super::DecodeError) -> ScanError {
@@ -86,7 +88,7 @@ pub(super) async fn scan_program<R: RpcClient>(
         }
         None => none_set(AuthorityRole::UpgradeAuthority, from),
     };
-    Ok(Scanned { authorities: vec![found], ..Scanned::default() })
+    Ok(Scanned { authorities: vec![found], program_data: Some(programdata), ..Scanned::default() })
 }
 
 /// Token or Token-2022 mint: mint, freeze and extension authorities.
@@ -162,6 +164,7 @@ pub(super) async fn scan_stake<R: RpcClient>(
             tokens: Vec::new(),
         }),
         limitations,
+        program_data: None,
     })
 }
 
@@ -197,6 +200,7 @@ pub(super) fn scan_multisig(address: &Address, resolved: &Resolved) -> Result<Sc
             "Signer classification uses the curve check only; signer accounts were not read."
                 .to_owned(),
         ],
+        program_data: None,
     })
 }
 
@@ -255,5 +259,6 @@ pub(super) async fn scan_wallet<R: RpcClient>(
             "Token decimals were not read; token amounts are raw units.".to_owned(),
             "USD value is unavailable: no price source is used.".to_owned(),
         ],
+        program_data: None,
     })
 }

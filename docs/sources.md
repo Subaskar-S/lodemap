@@ -16,6 +16,8 @@ Every claim the project relies on, with the evidence and date. Checked on 12 Dec
 | 8 | Other PQ sizes | ML-DSA-44: key 1,312 B, signature 2,420 B. SLH-DSA-SHA2-128s: key 32 B, signature 7,856 B | Spike run; matches FIPS 204 and FIPS 205 |
 | 9 | Rust toolchain | Stable 1.100.1 (released 25 Nov 2026). Edition 2024 | static.rust-lang.org channel manifest |
 | 10 | CycloneDX CBOM | CycloneDX 1.6 adds cryptographic asset support (CBOM) | [CycloneDX release notes](https://cyclonedx.org/news/cyclonedx-v1.6-released/). Field mapping recorded in `docs/decisions/0005-cbom-mapping.md` |
+| 11 | Program ids in v0 transactions | The runtime rejects program ids that come from address lookup tables, so a program id is always a static account key | `solana-message` 6.0.0, `versions/v0/mod.rs`, `sanitize`: "reject program ids loaded from lookup tables so that static analysis on program instructions can be performed". Read 14 Dec 2026 |
+| 12 | Curve syscall names | `sol_curve_validate_point`, `sol_curve_group_op`, `sol_curve_multiscalar_mul`, `sol_curve_decompress`, `sol_curve_pairing_map` | `solana-define-syscall` 5.4.0 source. Read 14 Dec 2026 |
 
 ## Facts learned from real mainnet data (slot about 480,507,900)
 
