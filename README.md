@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: Phase 2 (PQ core and transaction-fit analyzer). No scanner exists yet. Nothing here is a security product.
+> Status: Phase 3 (PQ lab, transaction-fit analyzer, RPC layer and scanners). Scoring and reports come next. No scanner exists yet. Nothing here is a security product.
 
 ## What it will do
 Give Lodemap a Solana address. It reads on-chain data and reports which Ed25519 keys control value or code, how they are protected, and which to migrate first. Every finding comes with its evidence (RPC method, slot, account). Results export as JSON, CycloneDX CBOM and SARIF.
@@ -43,7 +43,7 @@ cargo run -p lodemap-cli -- pq sizes
 cargo run --release -p lodemap-cli -- pq bench --iterations 20
 cargo run -p lodemap-cli -- pq fit --example sol-transfer
 ```
-`pq sizes` generates real keys and signatures and prints the measured sizes. `pq bench` prints wall-clock medians with the machine and library versions. `pq fit` shows whether each scheme fits a transaction template in the legacy, v0 and v1 formats, under three labelled modelling assumptions (`docs/pq-fit.md`).
+`pq sizes` generates real keys and signatures and prints the measured sizes. `pq bench` prints wall-clock medians with the machine and library versions. `fixtures record` scans a live address and saves the RPC responses as test fixtures (`docs/scanners.md`). `pq fit` shows whether each scheme fits a transaction template in the legacy, v0 and v1 formats, under three labelled modelling assumptions (`docs/pq-fit.md`).
 
 ## Documentation
 - Report schema: `docs/schema/report.schema.json` (generated from Rust, checked in CI)

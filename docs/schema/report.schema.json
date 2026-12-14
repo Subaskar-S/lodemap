@@ -173,6 +173,16 @@
           "description": "Holds a Token-2022 extension authority. The extension is named in the evidence note.",
           "type": "string",
           "const": "extension-authority"
+        },
+        {
+          "description": "Controls the SOL balance and the token accounts of a wallet.",
+          "type": "string",
+          "const": "wallet-key"
+        },
+        {
+          "description": "One of the signers of a multisig account that was scanned directly.",
+          "type": "string",
+          "const": "multisig-signer"
         }
       ]
     },
@@ -532,8 +542,11 @@
       "type": "object",
       "properties": {
         "decimals": {
-          "description": "Decimals of the mint.",
-          "type": "integer",
+          "description": "Decimals of the mint. `None` when the mint was not read; the amount is then raw units only.",
+          "type": [
+            "integer",
+            "null"
+          ],
           "format": "uint8",
           "maximum": 255,
           "minimum": 0
@@ -550,8 +563,7 @@
       "additionalProperties": false,
       "required": [
         "mint",
-        "raw_amount",
-        "decimals"
+        "raw_amount"
       ]
     },
     "ValueExposure": {

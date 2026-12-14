@@ -25,3 +25,7 @@ id.json
 .DS_Store
 .idea/
 *.swp
+
+# Fuzzing
+crates/*/fuzz/corpus/
+crates/*/fuzz/artifacts/

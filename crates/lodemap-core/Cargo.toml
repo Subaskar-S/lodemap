@@ -11,11 +11,21 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+base64 = "0.22"
 bs58 = "0.5"
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+solana-pubkey = { version = "4", features = ["curve25519"] }
 thiserror = "2"
+tokio = { version = "1", features = ["rt", "macros", "time", "net", "io-util", "sync"] }
+tracing = "0.1"
 
 [dev-dependencies]
+base64 = "0.22"
 jsonschema = { version = "0.33", default-features = false }
+proptest = "1"
 serde_json = "1"
+tempfile = "3"

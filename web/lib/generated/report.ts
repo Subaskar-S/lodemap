@@ -114,7 +114,7 @@ key?: (Address | null)
 /**
  * What the authority can do.
  */
-role: ("upgrade-authority" | "mint-authority" | "freeze-authority" | "staker" | "withdrawer" | "token-owner" | "extension-authority")
+role: ("upgrade-authority" | "mint-authority" | "freeze-authority" | "staker" | "withdrawer" | "token-owner" | "extension-authority" | "wallet-key" | "multisig-signer")
 }
 /**
  * A signer of a multisig and how that signer is itself classified.
@@ -168,9 +168,9 @@ tokens: TokenAmount[]
  */
 export interface TokenAmount {
 /**
- * Decimals of the mint.
+ * Decimals of the mint. `None` when the mint was not read; the amount is then raw units only.
  */
-decimals: number
+decimals?: (number | null)
 /**
  * Solana address: 32 bytes in base58
  */

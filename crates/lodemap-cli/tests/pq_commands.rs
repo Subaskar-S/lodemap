@@ -54,3 +54,29 @@ fn pq_fit_missing_template_file_fails_with_path() {
     assert!(!out.status.success());
     assert!(String::from_utf8(out.stderr).unwrap().contains("/nonexistent/template.json"));
 }
+
+#[test]
+fn fixtures_record_rejects_an_invalid_address_without_network_access() {
+    let out = run(&["fixtures", "record", "not-an-address", "--out", "/tmp/lodemap-never-written"]);
+    assert!(!out.status.success());
+    let err = String::from_utf8(out.stderr).unwrap();
+    assert!(err.contains("not a valid Solana address"), "{err}");
+    assert!(!std::path::Path::new("/tmp/lodemap-never-written").exists());
+}
+
+#[test]
+fn fixtures_record_refuses_a_plain_http_endpoint() {
+    let out = run(&[
+        "fixtures",
+        "record",
+        "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "--out",
+        "/tmp/lodemap-never-written-2",
+        "--rpc",
+        "http://example.invalid",
+    ]);
+    assert!(!out.status.success());
+    let err = String::from_utf8(out.stderr).unwrap();
+    assert!(err.contains("https://"), "{err}");
+    assert!(!std::path::Path::new("/tmp/lodemap-never-written-2").exists());
+}

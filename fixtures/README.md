@@ -22,16 +22,19 @@ Recorded on 12 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized
 | `pyusd_token2022_mint_*.json` | PYUSD mint `2b1kV6Dk...4GXo` | Token-2022 mint with many extension authorities |
 
 ## `mainnet/2026-12-13/`
-Recorded on 13 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized` commitment, slots 481,303,442 to 481,303,516, by a one-off Phase 3 script. All requests use `base64` encoding.
+Recorded on 13 Dec 2026 from `https://api.mainnet-beta.solana.com` at `finalized` commitment, slots 481,303,456 to 481,307,217, by a one-off Phase 3 script. All requests use `base64` encoding.
 
 | File | Account | Why it matters |
 |---|---|---|
-| `get_slot_finalized.json` | n/a | Slot reference |
 | `stake_account_base64.json` | `BgKUXdS2...6KFL` | Stake program account, 200 bytes, state 1 (initialized, not delegated). Staker and withdrawer are the same address. Found as the reserve of a public SPL stake pool. A delegated stake account is not covered yet |
 | `squads_v4_multisig_base64.json` | `13jf4wtZ...jTau` | Squads v4 multisig, 231 bytes, threshold 2 of 3 members, time lock 0, no config authority. Found by listing program accounts with the account discriminator and taking the first account with at least 3 members. Layout length checked: 8 + 32 + 32 + 2 + 4 + 8 + 8 + 33 + 1 + 4 + 3 * 33 = 231 |
-| `wallet_account_base64.json` | `5eosrve6...mGTF` | System-owned wallet with a SOL balance. Found as a key stored in a public stake pool account |
+| `wallet_account_base64.json` | `5eosrve6...mGTF` | System-owned account with a SOL balance. The address is off the Ed25519 curve (a PDA). Found as a key stored in a public stake pool account |
 | `wallet_token_accounts_base64.json` | same wallet | 58 SPL Token accounts of 165 bytes each |
 | `wallet_token2022_accounts_base64.json` | same wallet | One Token-2022 account of 182 bytes |
+| `jupiter_upgrade_authority_account_base64.json` | `CvQZZ23q...ipQ` | Full account of the Jupiter upgrade authority (the 2026-12-12 recording used an empty data slice) |
+| `pyusd_mint_authority_account_base64.json` | `DRXA1H9S...ApX` | PYUSD mint authority: a Token-2022 multisig, 1 of 6 signers |
+| `pyusd_extension_authority_account_base64.json` | `2apBGMsS...Jjk` | System account that holds the freeze and extension authorities of PYUSD |
+| `stake_authority_account_base64.json` | `6iQKfEyh...VSS` | System account that is both staker and withdrawer of the stake fixture (off-curve) |
 
 The wallet and the multisig are real third-party accounts. Their addresses are public chain data. No result may name or judge their owners (see `.kiro/steering/product.md`).
 

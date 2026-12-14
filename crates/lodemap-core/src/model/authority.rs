@@ -17,6 +17,18 @@ pub enum Cluster {
     Custom,
 }
 
+impl Cluster {
+    /// Name used in messages and reports.
+    #[must_use]
+    pub const fn as_str(&self) -> &'static str {
+        match self {
+            Self::MainnetBeta => "mainnet-beta",
+            Self::Devnet => "devnet",
+            Self::Custom => "custom",
+        }
+    }
+}
+
 /// What kind of account the scanned address is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
@@ -67,6 +79,10 @@ pub enum AuthorityRole {
     TokenOwner,
     /// Holds a Token-2022 extension authority. The extension is named in the evidence note.
     ExtensionAuthority,
+    /// Controls the SOL balance and the token accounts of a wallet.
+    WalletKey,
+    /// One of the signers of a multisig account that was scanned directly.
+    MultisigSigner,
 }
 
 /// Authority classes defined in ADR 0003.
@@ -190,8 +206,8 @@ pub struct TokenAmount {
     pub mint: Address,
     /// Amount in the mint's smallest unit.
     pub raw_amount: RawAmount,
-    /// Decimals of the mint.
-    pub decimals: u8,
+    /// Decimals of the mint. `None` when the mint was not read; the amount is then raw units only.
+    pub decimals: Option<u8>,
 }
 
 /// Value an authority can reach, in raw units. No price is ever assumed.
