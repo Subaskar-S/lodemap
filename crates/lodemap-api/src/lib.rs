@@ -6,11 +6,14 @@
 //!
 //! Nothing here reads a key or sends a transaction. The RPC endpoint is chosen by the server from
 //! the cluster name, never from the request, so a caller cannot point the scan at another host.
+mod openapi;
 use lodemap_core::analyze::build_report;
 use lodemap_core::model::{Address, Cluster};
 use lodemap_core::rpc::{HttpConfig, HttpTransport, Rpc, RpcError, Transport};
 use lodemap_core::scan::{ScanError, SignatureScanOptions, scan, scan_signature_dependencies};
 use lodemap_report::{Format, RenderOptions, render};
+pub use openapi::{API_SCHEMA_VERSION, openapi_document};
+use schemars::JsonSchema;
 use serde::Deserialize;
 use serde_json::json;
 use std::time::Duration;
@@ -27,7 +30,7 @@ const BUSY_RETRY_SECONDS: u64 = 3;
 const RPC_RETRY_SECONDS: u64 = 10;
 
 /// Output formats the endpoint can write. JSON is the default and the only one the web app parses.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum ApiFormat {
@@ -64,7 +67,7 @@ impl ApiFormat {
     }
 }
 /// Clusters the endpoint accepts.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[non_exhaustive]
 pub enum ApiCluster {
@@ -180,11 +183,14 @@ pub fn authorize(header: Option<&str>, expected: Option<&str>) -> Result<(), Api
 }
 
 /// The accepted request body. Unknown fields are refused.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
-struct ScanRequest {
+pub struct ScanRequest {
+    /// Solana address to scan, in base58.
     address: String,
+    /// Cluster to read. The server chooses the RPC endpoint from this name.
     cluster: ApiCluster,
+    /// Output format. Defaults to `json`.
     #[serde(default)]
     format: ApiFormat,
 }

@@ -1,0 +1,1119 @@
+{
+  "components": {
+    "schemas": {
+      "Address": {
+        "description": "Solana address: 32 bytes in base58",
+        "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+        "type": "string"
+      },
+      "ApiCluster": {
+        "description": "Clusters the endpoint accepts.",
+        "oneOf": [
+          {
+            "const": "mainnet-beta",
+            "description": "Solana mainnet-beta.",
+            "type": "string"
+          },
+          {
+            "const": "devnet",
+            "description": "Solana devnet.",
+            "type": "string"
+          }
+        ]
+      },
+      "ApiFormat": {
+        "description": "Output formats the endpoint can write. JSON is the default and the only one the web app parses.",
+        "oneOf": [
+          {
+            "const": "json",
+            "description": "The report as schema-versioned JSON.",
+            "type": "string"
+          },
+          {
+            "const": "markdown",
+            "description": "Markdown.",
+            "type": "string"
+          },
+          {
+            "const": "html",
+            "description": "One static HTML file.",
+            "type": "string"
+          },
+          {
+            "const": "sarif",
+            "description": "SARIF 2.1.0.",
+            "type": "string"
+          },
+          {
+            "const": "cbom",
+            "description": "`CycloneDX` 1.6 cryptographic bill of materials.",
+            "type": "string"
+          }
+        ]
+      },
+      "Authority": {
+        "additionalProperties": false,
+        "description": "A key or structure that can act on a target.",
+        "properties": {
+          "control": {
+            "$ref": "#/components/schemas/ControlStructure",
+            "description": "How it is controlled."
+          },
+          "evidence": {
+            "description": "Evidence. Every authority has at least one entry in a real report.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Address"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Authority address. Absent when the authority is immutable."
+          },
+          "role": {
+            "$ref": "#/components/schemas/AuthorityRole",
+            "description": "What the authority can do."
+          }
+        },
+        "required": [
+          "role",
+          "control",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "AuthorityClass": {
+        "description": "Authority classes defined in ADR 0003.",
+        "oneOf": [
+          {
+            "const": "direct-key",
+            "description": "One Ed25519 private key controls it.",
+            "type": "string"
+          },
+          {
+            "const": "spl-multisig",
+            "description": "SPL Token multisig of Ed25519 signers.",
+            "type": "string"
+          },
+          {
+            "const": "pda",
+            "description": "Off-curve address. Control passes to a program. Never treated as safe.",
+            "type": "string"
+          },
+          {
+            "const": "program",
+            "description": "Executable account.",
+            "type": "string"
+          },
+          {
+            "const": "immutable",
+            "description": "Authority option is `None`; nobody can use it.",
+            "type": "string"
+          },
+          {
+            "const": "unknown",
+            "description": "Anything else. Reported, never guessed.",
+            "type": "string"
+          }
+        ]
+      },
+      "AuthorityRole": {
+        "description": "What a key is allowed to do.",
+        "oneOf": [
+          {
+            "const": "upgrade-authority",
+            "description": "Can replace a program's code.",
+            "type": "string"
+          },
+          {
+            "const": "mint-authority",
+            "description": "Can mint new tokens.",
+            "type": "string"
+          },
+          {
+            "const": "freeze-authority",
+            "description": "Can freeze token accounts.",
+            "type": "string"
+          },
+          {
+            "const": "staker",
+            "description": "Can delegate and manage a stake account.",
+            "type": "string"
+          },
+          {
+            "const": "withdrawer",
+            "description": "Can withdraw from a stake account.",
+            "type": "string"
+          },
+          {
+            "const": "token-owner",
+            "description": "Owns a token account.",
+            "type": "string"
+          },
+          {
+            "const": "extension-authority",
+            "description": "Holds a Token-2022 extension authority. The extension is named in the evidence note.",
+            "type": "string"
+          },
+          {
+            "const": "wallet-key",
+            "description": "Controls the SOL balance and the token accounts of a wallet.",
+            "type": "string"
+          },
+          {
+            "const": "multisig-signer",
+            "description": "One of the signers of a multisig account that was scanned directly.",
+            "type": "string"
+          }
+        ]
+      },
+      "Basis": {
+        "description": "Whether a finding was seen on-chain or inferred.",
+        "oneOf": [
+          {
+            "const": "observed",
+            "description": "Read directly from on-chain data.",
+            "type": "string"
+          },
+          {
+            "const": "heuristic",
+            "description": "Inferred. Never presented as confirmed.",
+            "type": "string"
+          }
+        ]
+      },
+      "BasisPoints": {
+        "description": "A score or factor in basis points, from 0 to 10,000.",
+        "format": "uint16",
+        "maximum": 10000,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "BinaryPattern": {
+        "description": "A byte pattern searched for in a program binary.",
+        "oneOf": [
+          {
+            "const": "ed25519-program-id",
+            "description": "The 32-byte id of the Ed25519 precompile program.",
+            "type": "string"
+          },
+          {
+            "const": "instructions-sysvar-id",
+            "description": "The 32-byte id of the Instructions sysvar. Programs that read the precompile's\ninstruction do this, but so do other programs.",
+            "type": "string"
+          },
+          {
+            "const": "curve-syscall-name",
+            "description": "The text `sol_curve_`, the prefix of the curve syscalls.",
+            "type": "string"
+          },
+          {
+            "const": "ed25519-text",
+            "description": "The text `ed25519`, ignoring case.",
+            "type": "string"
+          },
+          {
+            "const": "curve25519-text",
+            "description": "The text `curve25519`, ignoring case.",
+            "type": "string"
+          }
+        ]
+      },
+      "BinaryReference": {
+        "additionalProperties": false,
+        "description": "How many times one pattern appears in the binary.",
+        "properties": {
+          "matches": {
+            "description": "Number of matches. At least 1.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pattern": {
+            "$ref": "#/components/schemas/BinaryPattern",
+            "description": "The pattern."
+          }
+        },
+        "required": [
+          "pattern",
+          "matches"
+        ],
+        "type": "object"
+      },
+      "Cluster": {
+        "description": "Solana cluster a scan ran against.",
+        "oneOf": [
+          {
+            "const": "mainnet-beta",
+            "description": "Mainnet-beta.",
+            "type": "string"
+          },
+          {
+            "const": "devnet",
+            "description": "Devnet.",
+            "type": "string"
+          },
+          {
+            "const": "custom",
+            "description": "A user-supplied RPC endpoint.",
+            "type": "string"
+          }
+        ]
+      },
+      "ControlStructure": {
+        "description": "How an authority is controlled.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "description": "One Ed25519 private key.",
+            "properties": {
+              "class": {
+                "const": "direct-key",
+                "type": "string"
+              }
+            },
+            "required": [
+              "class"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "m-of-n SPL Token multisig. Still Ed25519; not quantum-safe.",
+            "properties": {
+              "class": {
+                "const": "spl-multisig",
+                "type": "string"
+              },
+              "members": {
+                "description": "Signers.",
+                "items": {
+                  "$ref": "#/components/schemas/MultisigMember"
+                },
+                "type": "array"
+              },
+              "threshold": {
+                "description": "Signatures required.",
+                "format": "uint8",
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "class",
+              "threshold",
+              "members"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Off-curve address. `unresolved` stays true until the controlling program is identified.",
+            "properties": {
+              "class": {
+                "const": "pda",
+                "type": "string"
+              },
+              "unresolved": {
+                "description": "True when the controlling program is not identified.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "class",
+              "unresolved"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Executable account.",
+            "properties": {
+              "class": {
+                "const": "program",
+                "type": "string"
+              }
+            },
+            "required": [
+              "class"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "No authority is set.",
+            "properties": {
+              "class": {
+                "const": "immutable",
+                "type": "string"
+              }
+            },
+            "required": [
+              "class"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "description": "Not recognised.",
+            "properties": {
+              "class": {
+                "const": "unknown",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why the account could not be classified.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "class",
+              "reason"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "DependencyKind": {
+        "description": "What kind of signature dependency a result describes.",
+        "oneOf": [
+          {
+            "const": "ed25519-precompile-use",
+            "description": "Sampled transactions that involve the program also contain an Ed25519 precompile instruction.",
+            "type": "string"
+          },
+          {
+            "const": "binary-reference",
+            "description": "The program binary contains byte patterns associated with signature checks.",
+            "type": "string"
+          }
+        ]
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "description": "One piece of on-chain evidence for a finding.",
+        "properties": {
+          "account": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Account that was read."
+          },
+          "note": {
+            "description": "What this evidence shows.",
+            "type": "string"
+          },
+          "rpc_method": {
+            "description": "JSON-RPC method used, such as `getAccountInfo`.",
+            "type": "string"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot",
+            "description": "Slot of the response."
+          }
+        },
+        "required": [
+          "rpc_method",
+          "account",
+          "slot",
+          "note"
+        ],
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "description": "One authority with its value, basis and score.",
+        "properties": {
+          "authority": {
+            "$ref": "#/components/schemas/Authority",
+            "description": "The authority this finding is about."
+          },
+          "basis": {
+            "$ref": "#/components/schemas/Basis",
+            "description": "Observed or heuristic."
+          },
+          "factors": {
+            "$ref": "#/components/schemas/ScoreFactors",
+            "description": "The factors that produce `score`."
+          },
+          "id": {
+            "description": "Stable identifier, such as `LODE-UPG-001`.",
+            "type": "string"
+          },
+          "score": {
+            "$ref": "#/components/schemas/BasisPoints",
+            "description": "Risk score in basis points."
+          },
+          "value": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValueExposure"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value the authority can reach, if known."
+          }
+        },
+        "required": [
+          "id",
+          "authority",
+          "basis",
+          "score",
+          "factors"
+        ],
+        "type": "object"
+      },
+      "Lamports": {
+        "description": "lamports as a decimal string (unsigned 64-bit)",
+        "pattern": "^[0-9]{1,20}$",
+        "type": "string"
+      },
+      "MultisigMember": {
+        "additionalProperties": false,
+        "description": "A signer of a multisig and how that signer is itself classified.",
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/AuthorityClass",
+            "description": "Classification of the signer."
+          },
+          "key": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Signer address."
+          }
+        },
+        "required": [
+          "key",
+          "class"
+        ],
+        "type": "object"
+      },
+      "PlanStep": {
+        "additionalProperties": false,
+        "description": "One ordered migration action.",
+        "properties": {
+          "action": {
+            "description": "What to do.",
+            "type": "string"
+          },
+          "finding_id": {
+            "description": "Finding this step addresses.",
+            "type": "string"
+          },
+          "order": {
+            "description": "Position in the plan, starting at 1.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rationale": {
+            "description": "Why, with a reference to the evidence.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order",
+          "finding_id",
+          "action",
+          "rationale"
+        ],
+        "type": "object"
+      },
+      "Problem": {
+        "additionalProperties": false,
+        "description": "Every error answer is JSON with a short message that says what to do.",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
+      "RawAmount": {
+        "description": "raw token amount as a decimal string (unsigned 64-bit)",
+        "pattern": "^[0-9]{1,20}$",
+        "type": "string"
+      },
+      "Report": {
+        "additionalProperties": false,
+        "description": "A complete scan result.",
+        "properties": {
+          "findings": {
+            "description": "Findings, one per authority.",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array"
+          },
+          "formula_version": {
+            "description": "Version of the scoring formula.",
+            "type": "string"
+          },
+          "limitations": {
+            "description": "Stated limits of this report.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "plan": {
+            "description": "Ordered migration plan.",
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            },
+            "type": "array"
+          },
+          "schema_version": {
+            "description": "Version of this schema.",
+            "type": "string"
+          },
+          "signature_dependencies": {
+            "description": "Where the program may rely on Ed25519 signature checks. Not scored. Empty when the\ncheck was not run or the target is not a program.",
+            "items": {
+              "$ref": "#/components/schemas/SignatureDependency"
+            },
+            "type": "array"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot",
+            "description": "Slot the scan read from."
+          },
+          "target": {
+            "$ref": "#/components/schemas/Target",
+            "description": "What was scanned."
+          },
+          "tool_version": {
+            "description": "Version of the tool that produced the report.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tool_version",
+          "formula_version",
+          "target",
+          "slot",
+          "findings",
+          "plan",
+          "signature_dependencies",
+          "limitations"
+        ],
+        "type": "object"
+      },
+      "ScanRequest": {
+        "additionalProperties": false,
+        "description": "The accepted request body. Unknown fields are refused.",
+        "properties": {
+          "address": {
+            "description": "Solana address to scan, in base58.",
+            "type": "string"
+          },
+          "cluster": {
+            "$ref": "#/components/schemas/ApiCluster",
+            "description": "Cluster to read. The server chooses the RPC endpoint from this name."
+          },
+          "format": {
+            "$ref": "#/components/schemas/ApiFormat",
+            "description": "Output format. Defaults to `json`."
+          }
+        },
+        "required": [
+          "address",
+          "cluster"
+        ],
+        "type": "object"
+      },
+      "ScoreFactors": {
+        "additionalProperties": false,
+        "description": "The three factors behind a score, in basis points (see `docs/methodology.md`).\n\n`score = role_weight * control_factor * value_factor / 10_000^2`, rounded down.",
+        "properties": {
+          "control_factor": {
+            "$ref": "#/components/schemas/BasisPoints",
+            "description": "How directly one Ed25519 key controls the authority."
+          },
+          "role_weight": {
+            "$ref": "#/components/schemas/BasisPoints",
+            "description": "Weight of the authority role."
+          },
+          "value_factor": {
+            "$ref": "#/components/schemas/BasisPoints",
+            "description": "Factor from the value the authority can reach."
+          },
+          "value_input": {
+            "$ref": "#/components/schemas/ValueInput",
+            "description": "Where the value factor came from."
+          }
+        },
+        "required": [
+          "role_weight",
+          "control_factor",
+          "value_factor",
+          "value_input"
+        ],
+        "type": "object"
+      },
+      "SignatureDependency": {
+        "additionalProperties": false,
+        "description": "One signature-dependency result.",
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/Basis",
+            "description": "Observed or heuristic."
+          },
+          "bytes_examined": {
+            "description": "Bytes of the program binary that were read. Present for `binary-reference`.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence": {
+            "description": "RPC calls behind the result.",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Stable identifier, such as `LODE-DEP-001`.",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DependencyKind",
+            "description": "What the result describes."
+          },
+          "references": {
+            "description": "Pattern matches. Present for `binary-reference`; empty when nothing matched.",
+            "items": {
+              "$ref": "#/components/schemas/BinaryReference"
+            },
+            "type": "array"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignatureSample"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sample details. Present for `ed25519-precompile-use`."
+          },
+          "summary": {
+            "description": "What was found and what it does not show.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "basis",
+          "summary",
+          "references",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "SignatureSample": {
+        "additionalProperties": false,
+        "description": "What was sampled for an observed precompile result.",
+        "properties": {
+          "examined": {
+            "description": "Successful transactions that were read and checked.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "matching": {
+            "description": "Examined transactions that contain an Ed25519 precompile instruction.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "matching_signatures": {
+            "description": "Up to five signatures of matching transactions, newest first.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "newest_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Slot of the newest examined transaction."
+          },
+          "oldest_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Slot of the oldest examined transaction."
+          },
+          "requested": {
+            "description": "Most recent signatures asked for.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requested",
+          "examined",
+          "matching",
+          "matching_signatures"
+        ],
+        "type": "object"
+      },
+      "Slot": {
+        "description": "A Solana slot number. Serialised as a JSON number (slots stay far below 2^53).",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "Target": {
+        "additionalProperties": false,
+        "description": "The address a report is about.",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Scanned address."
+          },
+          "cluster": {
+            "$ref": "#/components/schemas/Cluster",
+            "description": "Cluster scanned."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TargetKind",
+            "description": "Kind of account found at the address."
+          }
+        },
+        "required": [
+          "address",
+          "kind",
+          "cluster"
+        ],
+        "type": "object"
+      },
+      "TargetKind": {
+        "description": "What kind of account the scanned address is.",
+        "oneOf": [
+          {
+            "const": "system-wallet",
+            "description": "System-owned wallet.",
+            "type": "string"
+          },
+          {
+            "const": "upgradeable-program",
+            "description": "Upgradeable program.",
+            "type": "string"
+          },
+          {
+            "const": "token-mint",
+            "description": "Token or Token-2022 mint.",
+            "type": "string"
+          },
+          {
+            "const": "stake-account",
+            "description": "Stake account.",
+            "type": "string"
+          },
+          {
+            "const": "multisig",
+            "description": "Multisig account.",
+            "type": "string"
+          },
+          {
+            "const": "unknown",
+            "description": "Not recognised. Never guessed.",
+            "type": "string"
+          }
+        ]
+      },
+      "TokenAmount": {
+        "additionalProperties": false,
+        "description": "Token holding of one mint.",
+        "properties": {
+          "decimals": {
+            "description": "Decimals of the mint. `None` when the mint was not read; the amount is then raw units only.",
+            "format": "uint8",
+            "maximum": 255,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mint": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Token mint."
+          },
+          "raw_amount": {
+            "$ref": "#/components/schemas/RawAmount",
+            "description": "Amount in the mint's smallest unit."
+          }
+        },
+        "required": [
+          "mint",
+          "raw_amount"
+        ],
+        "type": "object"
+      },
+      "ValueExposure": {
+        "additionalProperties": false,
+        "description": "Value an authority can reach, in raw units. No price is ever assumed.",
+        "properties": {
+          "lamports": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Lamports"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "SOL balance, if read."
+          },
+          "tokens": {
+            "description": "Token holdings, if read.",
+            "items": {
+              "$ref": "#/components/schemas/TokenAmount"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tokens"
+        ],
+        "type": "object"
+      },
+      "ValueInput": {
+        "description": "How the value factor of a score was obtained.",
+        "oneOf": [
+          {
+            "const": "not-applicable",
+            "description": "The role does not depend on a balance, so the factor is fixed at full weight.",
+            "type": "string"
+          },
+          {
+            "const": "measured",
+            "description": "A balance was read and the factor follows from it.",
+            "type": "string"
+          },
+          {
+            "const": "unavailable",
+            "description": "The role depends on a balance that was not read. A neutral factor is used.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "description": "A shared secret held by the website's server. It is never sent to a browser.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Read-only. Scans one Solana address and answers with a report. The server chooses the RPC endpoint from the cluster name, so a caller cannot point a scan at another host. No transaction is signed or sent.",
+    "license": {
+      "identifier": "Apache-2.0",
+      "name": "Apache-2.0"
+    },
+    "title": "Lodemap scan API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/scan": {
+      "post": {
+        "operationId": "scan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "description": "A `Report` for `json`; a SARIF 2.1.0 or CycloneDX 1.6 document for `sarif` and `cbom`.",
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The report. The default format is JSON and matches the `Report` schema.",
+            "headers": {
+              "x-lodemap-data-mode": {
+                "description": "Whether the data was read from a cluster during this request (`live`) or replayed from recordings (`recorded`).",
+                "required": true,
+                "schema": {
+                  "enum": [
+                    "live",
+                    "recorded"
+                  ],
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The body, address or format is not valid. The message says which."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The bearer token is missing or wrong."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "No account exists at this address on this cluster."
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The method is not POST."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The account has a layout the scanner does not support. Nothing was guessed."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "A scan is already running, or the RPC endpoint is rate limiting. Wait the number of seconds in `retry-after`.",
+            "headers": {
+              "retry-after": {
+                "description": "Seconds to wait.",
+                "schema": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The scan or the report writer failed."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The RPC endpoint failed. Try again shortly."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The server has no access token configured."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The scan or the RPC endpoint took too long."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Scan one address"
+      }
+    }
+  }
+}

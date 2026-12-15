@@ -1681,6 +1681,7 @@ dependencies = [
  "http-body-util",
  "lodemap-core",
  "lodemap-report",
+ "schemars",
  "serde",
  "serde_json",
  "subtle",
