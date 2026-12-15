@@ -52,4 +52,8 @@ describe('ReportWorkspace', () => {
       `${String(report.findings.length)} of`,
     );
   });
+  it('does not show the revoked notice while an authority has a key', () => {
+    setup();
+    expect(screen.queryByRole('note')).toBeNull();
+  });
 });

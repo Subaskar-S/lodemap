@@ -112,6 +112,7 @@ Changes of direction:
 - 8.7: live integration and all states.
 - 8.8: export menu, print polish, permalinks, finding deep links.
 - 8.9: Playwright end-to-end tests, axe, Lighthouse budgets, visual baselines, `eslint-plugin-import` ordering.
+- Report page: a notice appears when every authority is revoked (for example a token mint with both authorities set to none), so an empty-looking result reads as a good outcome. Helper `allAuthoritiesRevoked` in `web/lib/report-stats.ts`.
 - Risk label for scores from 70 is "High" (decided 15 Dec 2026: it is the engine's word in the CLI and SARIF; `frontend.md` updated).
 
 ## Next

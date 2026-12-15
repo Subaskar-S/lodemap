@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import multisig from '@/fixtures/token-mint-multisig.report.json';
 import token2022 from '@/fixtures/token-2022-mint.report.json';
 import stake from '@/fixtures/stake-account.report.json';
-import { keyStats } from '@/lib/report-stats';
+import { allAuthoritiesRevoked, keyStats } from '@/lib/report-stats';
 import { parseReport } from '@/lib/report';
 
 describe('keyStats', () => {
@@ -27,5 +27,25 @@ describe('keyStats', () => {
       authoritiesWithKeys: 0,
       programDerived: 0,
     });
+  });
+});
+
+describe('allAuthoritiesRevoked', () => {
+  const report = parseReport(multisig);
+  const revoke = (finding: (typeof report.findings)[number]) => ({
+    ...finding,
+    authority: { ...finding.authority, key: null, control: { class: 'immutable' as const } },
+  });
+  it('is true when every finding is immutable', () => {
+    expect(allAuthoritiesRevoked({ findings: report.findings.map(revoke) })).toBe(true);
+  });
+  it('is false when one authority still has a key', () => {
+    const findings = report.findings.map((finding, index) =>
+      index === 0 ? finding : revoke(finding),
+    );
+    expect(allAuthoritiesRevoked({ findings })).toBe(false);
+  });
+  it('is false for a report with no findings', () => {
+    expect(allAuthoritiesRevoked({ findings: [] })).toBe(false);
   });
 });
