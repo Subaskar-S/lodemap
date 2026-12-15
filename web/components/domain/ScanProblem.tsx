@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { SCAN_TIMEOUT_SECONDS } from '@/lib/scan-limits';
-import type { ScanCluster } from '@/lib/api';
-import type { LiveScanOutcome } from '@/lib/api';
+import type { ScanCluster, LiveScanOutcome } from '@/lib/api';
 
 type Problem = Exclude<LiveScanOutcome, { kind: 'ok' }>;
 

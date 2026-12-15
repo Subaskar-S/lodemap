@@ -2,8 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useId, useState } from 'react';
-import type { SyntheticEvent } from 'react';
 import { checkAddress } from '@/lib/address';
+import type { SyntheticEvent } from 'react';
 
 const CLUSTER_CHOICES = ['mainnet-beta', 'devnet'] as const;
 

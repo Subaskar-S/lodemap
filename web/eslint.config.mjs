@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import importPlugin from 'eslint-plugin-import';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import testingLibrary from 'eslint-plugin-testing-library';
@@ -28,6 +29,22 @@ export default tseslint.config(
     },
   },
   jsxA11y.flatConfigs.recommended,
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    plugins: { import: importPlugin },
+    rules: {
+      'import/order': [
+        'error',
+        {
+          groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index'], 'type'],
+          pathGroups: [{ pattern: '@/**', group: 'internal' }],
+          pathGroupsExcludedImportTypes: ['type'],
+          'newlines-between': 'never',
+        },
+      ],
+      'import/no-duplicates': 'error',
+    },
+  },
   { files: ['**/*.test.tsx'], ...testingLibrary.configs['flat/react'] },
   reactHooks.configs.flat.recommended,
   {

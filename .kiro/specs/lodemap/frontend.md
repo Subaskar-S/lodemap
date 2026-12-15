@@ -29,7 +29,7 @@ A measuring instrument, not a crypto landing page. Light-first, because reports 
 
 Contrast verified on 12 Dec 2026 with a WCAG 2.x script (relative luminance): `kelp` on `fog` 13.24, on `paper` 14.52; `tide` on `fog` 5.17, on `paper` 5.67; `flare` on `fog` 4.85, on `paper` 5.32; `beacon-ink` on `fog` 4.63, on `paper` 5.08 (changed from `#A8650A` on 14 Dec 2026: it measured 4.11 on `fog`, and axe flagged it as body text); `line-strong` on `fog` 3.30, on `paper` 3.62; `paper` on `tide` 5.67; `kelp` on `beacon` 7.90. The first palette failed three checks (`flare` 4.31 on `fog`; `beacon` 1.68 to 1.84 as a marker; `line` 1.54 as a control border), so those tokens were changed. Re-run after any colour change.
 
-Risk scale is a single ordered ramp (low to critical) paired with text labels and distinct marker shapes, so it works for colour-blind users and in grayscale print. No gradients as decoration. No Solana-brand gradient imitation.
+Risk scale is a single ordered ramp (low, elevated, high; the highest level is called "High" in the UI because the engine, the CLI and SARIF use `high`; the colour token keeps the name `risk-critical`) paired with text labels and distinct marker shapes, so it works for colour-blind users and in grayscale print. No gradients as decoration. No Solana-brand gradient imitation.
 
 ### Dark theme (designed separately, not an inversion)
 
@@ -81,7 +81,7 @@ Scan page (desktop)
 |                                                              |
 | Result summary (left)            Authority Map (right)       |
 | Highest risk: Upgrade authority        . . . . . .           |
-| 1 critical, 2 elevated, 3 low         .   (o)   .            |
+| 1 high, 2 elevated, 3 low             .   (o)   .            |
 | Based on slot 412,550,193            . [T]  o     .          |
 |                                       .    o    .            |
 | Findings                               . . . . .             |

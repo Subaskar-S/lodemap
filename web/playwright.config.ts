@@ -7,6 +7,8 @@ const API_PORT = 4010;
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.ts',
+  // Pixel baselines are checked locally only, see e2e/visual.spec.ts.
+  ...(process.env.CI === undefined ? {} : { testIgnore: '**/visual.spec.ts' }),
   fullyParallel: true,
   retries: 0,
   reporter: [['list']],
