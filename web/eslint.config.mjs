@@ -11,6 +11,7 @@ export default tseslint.config(
       'node_modules/**',
       'coverage/**',
       'playwright-report/**',
+      '.lighthouseci/**',
       'next-env.d.ts',
       'lib/generated/**',
     ],

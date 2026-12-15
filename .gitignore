@@ -31,3 +31,4 @@ crates/*/fuzz/corpus/
 crates/*/fuzz/artifacts/
 # Playwright MCP session output
 .playwright-mcp/
+.lighthouseci
