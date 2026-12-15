@@ -46,6 +46,7 @@ export default function HomePage() {
     <main id="main" className="mx-auto max-w-6xl px-6 py-14">
       <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
         <div className="flex flex-col gap-8 lg:pt-6">
+          <p className="text-primary -mb-4 font-medium">Post-quantum readiness for Solana</p>
           <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance">
             Know which keys control your Solana program or token
           </h1>
@@ -55,6 +56,21 @@ export default function HomePage() {
             migration plan. Every score links to its evidence.
           </p>
           <AddressInput recordedPaths={recordedPaths} liveEnabled={liveEnabled} />
+          <nav aria-label="Recorded example reports" className="-mt-2">
+            <p className="text-muted mb-2 text-sm">No address at hand? Open a recorded report:</p>
+            <ul className="flex flex-wrap gap-2">
+              {examples.slice(0, 3).map((example) => (
+                <li key={example.id}>
+                  <Link
+                    href={`/scan/${example.id}`}
+                    className="border-line-strong hover:bg-panel inline-flex min-h-11 items-center rounded border px-3 text-sm sm:min-h-8"
+                  >
+                    {example.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <p className="text-muted text-sm">
             {liveEnabled
               ? 'Scans run on the server through the Lodemap API, read-only. The recorded reports below are real mainnet-beta responses replayed offline.'

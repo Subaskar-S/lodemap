@@ -20,7 +20,8 @@ export function riskLabel(level: RiskLevel): string {
   return LABELS[level];
 }
 
-function Marker({ level }: { readonly level: RiskLevel }) {
+/** Shape that marks a risk level without colour: circle, triangle, diamond. */
+export function RiskMarker({ level }: { readonly level: RiskLevel }) {
   // Distinct shapes so the level is readable without colour: circle, triangle, diamond.
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
@@ -40,7 +41,7 @@ export function RiskBadge({ scoreBp }: { readonly scoreBp: number }) {
   const level = riskLevel(scoreBp);
   return (
     <span className={`inline-flex items-center gap-2 font-medium ${COLOURS[level]}`}>
-      <Marker level={level} />
+      <RiskMarker level={level} />
       <span>{LABELS[level]}</span>
       <span className="font-mono tabular-nums">{formatScore(scoreBp)}</span>
     </span>

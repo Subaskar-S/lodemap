@@ -26,6 +26,7 @@ export function SizeHighlights({
   if (!baseline) {
     return null;
   }
+  const widest = Math.max(...rows.map((row) => row.signature_len), legacyLimit);
   return (
     <section aria-labelledby="sizes-title" className="border-line mt-16 border-t pt-10">
       <h2 id="sizes-title" className="text-xl font-semibold">
@@ -53,7 +54,8 @@ export function SizeHighlights({
                 Compared with Ed25519
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
-                Alone, against the legacy limit
+                Alone, against the legacy limit (bar ends at the largest signature, the dark tick is
+                the limit)
               </th>
             </tr>
           </thead>
@@ -70,15 +72,41 @@ export function SizeHighlights({
                   {multipleOf(row.signature_len, baseline.signature_len)}
                 </td>
                 <td className="px-4 py-3">
-                  {row.signature_len > legacyLimit
-                    ? 'Larger than the limit'
-                    : 'Smaller than the limit'}
+                  <svg
+                    viewBox="0 0 100 8"
+                    preserveAspectRatio="none"
+                    className="h-2 w-40"
+                    aria-hidden="true"
+                  >
+                    <rect width="100" height="8" className="fill-line" />
+                    <rect
+                      width={String((row.signature_len * 100) / widest)}
+                      height="8"
+                      className={
+                        row.signature_len > legacyLimit ? 'fill-risk-elevated' : 'fill-primary'
+                      }
+                    />
+                    <rect
+                      x={String((legacyLimit * 100) / widest)}
+                      width="1"
+                      height="8"
+                      className="fill-current"
+                    />
+                  </svg>
+                  <span className="mt-1 block">
+                    {row.signature_len > legacyLimit
+                      ? 'Larger than the limit'
+                      : 'Smaller than the limit'}
+                  </span>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <p className="text-muted mt-3 text-sm">
+        Each bar is a signature on one scale. The dark tick marks the legacy limit.
+      </p>
       <p className="mt-4 text-sm">
         Fit depends on how keys and signatures would be carried, which no public specification
         defines yet. The{' '}
