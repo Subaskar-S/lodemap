@@ -92,8 +92,8 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 
 ## Phase 8: API and web dashboard (follows `frontend.md` build order; starts after Phase 5 passes, in parallel with Phase 6 and 7 if time allows)
 
-- [ ] 8.1 `lodemap-api`: endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI. Done (ADR 0010): `POST /scan` function with typed errors (400, 401, 404, 422, 429, 502, 503, 504), bearer token, 1 KiB body limit, server-chosen RPC endpoints, two scans at a time per instance, 55 s deadline, 15 offline tests. Open: per-visitor rate limit (belongs in the platform firewall), replay mode, OpenAPI document and generated client (8.2).
-- [ ] 8.2 Generate TypeScript client; contract drift check in CI.
+- [ ] 8.1 `lodemap-api`: endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI. Done (ADR 0010): `POST /scan` function with typed errors (400, 401, 404, 422, 429, 502, 503, 504), bearer token, 1 KiB body limit, server-chosen RPC endpoints, two scans at a time per instance, 55 s deadline, 15 offline tests. OpenAPI 3.1 document `docs/schema/openapi.json` generated from the Rust types with a drift test. Open: per-visitor rate limit (belongs in the platform firewall), replay mode.
+- [x] 8.2 Generate TypeScript client; contract drift check in CI. Done: `lib/generated/api.ts` is generated from the OpenAPI document by `pnpm gen:types`, `gen:types:check` runs in CI, and a compile-time check ties the web cluster and format lists to it.
 - [x] 8.3 Tokens, type scale, layout, `AddressInput`, badges. Also theme toggle, CSP with nonces, `/method` and `/about`.
 - [x] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`. Five recorded reports; signature-dependency section for programs.
 - [x] 8.5 `AuthorityMap` with table alternative and keyboard support. Signer dots for multisigs.

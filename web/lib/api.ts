@@ -2,11 +2,13 @@
 // The API address comes from `LODEMAP_API_URL` and never reaches the browser.
 import { parseReport, ReportParseError } from '@/lib/report';
 import { SCAN_TIMEOUT_MS } from '@/lib/scan-limits';
+import type { ScanRequest } from '@/lib/generated/api';
 import type { Report } from '@/lib/generated/report';
 
 /** Clusters a visitor can pick. `custom` exists in reports but is not offered as an input. */
-export const SCAN_CLUSTERS = ['mainnet-beta', 'devnet'] as const;
-export type ScanCluster = (typeof SCAN_CLUSTERS)[number];
+export const SCAN_CLUSTERS = ['mainnet-beta', 'devnet'] as const satisfies readonly ScanCluster[];
+/** Clusters the API accepts. The type is generated from the Rust request type. */
+export type ScanCluster = ScanRequest['cluster'];
 
 /** Header the API must send so the page can say whether data is live or recorded. */
 export const DATA_MODE_HEADER = 'x-lodemap-data-mode';
@@ -74,7 +76,7 @@ export function parseRetryAfter(value: string | null): number | null {
  * checks it again. The response is parsed against the schema generated from the Rust types.
  */
 export async function scanLive(
-  request: { readonly address: string; readonly cluster: ScanCluster },
+  request: Pick<ScanRequest, 'address' | 'cluster'>,
   deps: ScanDependencies,
 ): Promise<LiveScanOutcome> {
   if (deps.baseUrl === undefined) return { kind: 'unconfigured' };
@@ -172,8 +174,15 @@ export function parseCluster(value: string | undefined): ScanCluster | undefined
   return SCAN_CLUSTERS.find((cluster) => cluster === value);
 }
 /** Formats the API can write. The report page parses only `json`; the others are passed through. */
-export const EXPORT_FORMATS = ['json', 'markdown', 'html', 'sarif', 'cbom'] as const;
-export type ExportFormat = (typeof EXPORT_FORMATS)[number];
+export const EXPORT_FORMATS = [
+  'json',
+  'markdown',
+  'html',
+  'sarif',
+  'cbom',
+] as const satisfies readonly ExportFormat[];
+/** Formats the API accepts. The type is generated from the Rust request type. */
+export type ExportFormat = NonNullable<ScanRequest['format']>;
 /** Narrows a query value to an export format, or `undefined`. */
 export function parseExportFormat(value: string | undefined): ExportFormat | undefined {
   return EXPORT_FORMATS.find((format) => format === value);
@@ -187,11 +196,7 @@ export type ExportOutcome =
  * scan, so its slot can differ from a report shown earlier.
  */
 export async function exportLive(
-  request: {
-    readonly address: string;
-    readonly cluster: ScanCluster;
-    readonly format: ExportFormat;
-  },
+  request: Required<ScanRequest>,
   deps: ScanDependencies,
 ): Promise<ExportOutcome> {
   if (deps.baseUrl === undefined) return { kind: 'unconfigured' };
@@ -233,3 +238,9 @@ export async function exportLive(
     contentType: response.headers.get('content-type') ?? 'application/octet-stream',
   };
 }
+// Compile-time checks: a cluster or format added in Rust fails the build until these lists follow.
+type MissingClusters = Exclude<ScanCluster, (typeof SCAN_CLUSTERS)[number]>;
+type MissingFormats = Exclude<ExportFormat, (typeof EXPORT_FORMATS)[number]>;
+export const LISTS_ARE_COMPLETE: [MissingClusters, MissingFormats] extends [never, never]
+  ? true
+  : never = true;
