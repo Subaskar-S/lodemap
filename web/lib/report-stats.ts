@@ -1,4 +1,4 @@
-import type { Report } from '@/lib/generated/report';
+import type { Finding, Report } from '@/lib/generated/report';
 
 export interface KeyStats {
   /** Distinct addresses that are single Ed25519 keys, by the curve check, among authorities and multisig signers. */
@@ -34,4 +34,17 @@ export function keyStats(report: Pick<Report, 'findings'>): KeyStats {
     }
   }
   return { ed25519Keys: keys.size, authoritiesWithKeys, programDerived };
+}
+
+/**
+ * True when the report has findings and every authority is revoked (control class `immutable`).
+ * No key controls such a target, so there is nothing to migrate.
+ */
+export function allAuthoritiesRevoked(report: {
+  readonly findings: Report['findings'] | readonly Finding[];
+}): boolean {
+  return (
+    report.findings.length > 0 &&
+    report.findings.every(({ authority }) => authority.control.class === 'immutable')
+  );
 }
