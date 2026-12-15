@@ -4,9 +4,9 @@ import { EvidenceProvider } from '@/components/domain/EvidenceProvider';
 import { ExportMenu } from '@/components/domain/ExportMenu';
 import { FindingsTable } from '@/components/domain/FindingsTable';
 import { LimitationsPanel } from '@/components/domain/LimitationsPanel';
+import { ReportDashboard } from '@/components/domain/ReportDashboard';
 import { PlanList } from '@/components/domain/PlanList';
 import { ReportMeta } from '@/components/domain/ReportMeta';
-import { RiskBadge, riskLabel } from '@/components/domain/RiskBadge';
 import { SignatureDependencies } from '@/components/domain/SignatureDependencies';
 import { explorerAddressUrl } from '@/lib/explorer';
 import { ROLE_LABELS, describeControl } from '@/lib/labels';
@@ -38,7 +38,7 @@ export function ReportView({
   lookAt,
   findingBasePath,
 }: ReportViewProps) {
-  const { counts, top } = summarize(report.findings);
+  const { top } = summarize(report.findings);
   const keys = keyStats(report);
   const explorer = explorerAddressUrl(report.target.address, report.target.cluster);
   return (
@@ -87,19 +87,11 @@ export function ReportView({
                     Highest finding: {ROLE_LABELS[top.authority.role].toLowerCase()},{' '}
                     {describeControl(top.authority.control).toLowerCase()}.
                   </p>
-                  <p>
-                    <RiskBadge scoreBp={top.score} />
-                  </p>
                 </>
               ) : (
                 <p className="max-w-[60ch] text-lg">No authority was found in this scan.</p>
               )}
-              <p className="text-muted text-sm">
-                {report.findings.length} {report.findings.length === 1 ? 'finding' : 'findings'}:{' '}
-                {counts.high} {riskLabel('high').toLowerCase()}, {counts.elevated}{' '}
-                {riskLabel('elevated').toLowerCase()}, {counts.low} {riskLabel('low').toLowerCase()}
-                .
-              </p>
+              <ReportDashboard findings={report.findings} keys={keys} />
               <KeySummary keys={keys} />
               {lookAt ? <p className="text-muted max-w-[60ch] text-sm">{lookAt}</p> : null}
             </section>

@@ -76,7 +76,7 @@ Done:
 
 - GitHub Action (`action.yml`, `action/run.sh`) that builds from source, scans a list, uploads SARIF and fails with the scan's exit code. The script was run locally against a live endpoint (exit codes 0 and 1, SARIF with a physical location). It has not yet run on GitHub. Example workflow `.github/workflows/lodemap-example.yml`. See `docs/github-action.md`.
 - `docs/architecture.md`, `docs/threat-model.md`, `docs/limitations.md`, `docs/writeup.md`, `docs/demo.md` and `scripts/demo.sh` (offline, reproducible from recorded fixtures).
-Open (need the maintainer):
+  Open (need the maintainer):
 - 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
 - 7.6 Demo video.
 - First run of the Action on GitHub, and a check that a stranger can reproduce the demo in under 10 minutes on a clean machine.
@@ -102,11 +102,12 @@ Done (recorded data only, nothing is fetched live):
 - Private RPC endpoint set on the API project on 14 Dec 2026 (`LODEMAP_RPC_URL_MAINNET_BETA`). One timing from the maintainer's machine, through the website: an upgradeable program scan took 4.7 s (27 to 31 s on the public endpoint), and three wallet scans in a row took about 0.8 s each with no 429. These are single measurements, not a benchmark.
 - OpenAPI 3.1 document for `POST /scan` (`docs/schema/openapi.json`), generated from the Rust types and guarded by a drift test. The web request types are generated from it, so `lib/api.ts` no longer hand-writes them. Done: 8.2.
 - Lighthouse run on 14 Dec 2026 against the production site (default mobile emulation, headless Chrome, one run per page, not a CI budget): `/` performance 98, `/scan/token-2022-mint` 100, `/lab` 100; accessibility, best practices and SEO 100 on all three; largest contentful paint 1.0 to 1.2 s; layout shift 0; total blocking time 0 to 10 ms. Lighthouse CI budgets (`web/lighthouserc.json`) passed locally on 15 Dec 2026 (3 runs on 3 pages) and run in CI; the Playwright suite also runs in CI. Neither CI job has run on GitHub yet.
-Changes of direction:
+- Report dashboard (15 Dec 2026): risk ring with the finding count, four figures computed from the findings (highest score, distinct keys, program-derived, observed and heuristic), size bars against the legacy limit on the home page, recorded-report links and a one-line positioning tag in the hero. Axe and the 48 browser tests pass.
+  Changes of direction:
 - Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
 - Pages render per request (nonce CSP), so they are not static.
-Open:
+  Open:
 - 8.1 and 8.2: `lodemap-api` (axum), OpenAPI, generated TypeScript client. Live scans from the website depend on them.
 - 8.7: live integration and all states.
 - 8.8: export menu, print polish, permalinks, finding deep links.
