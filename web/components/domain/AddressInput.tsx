@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useId, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { checkAddress } from '@/lib/address';
 import type { SyntheticEvent } from 'react';
 
@@ -55,11 +57,11 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-2">
-      <label htmlFor={inputId} className="font-medium">
+      <label htmlFor={inputId} className="sr-only">
         Solana address
       </label>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+        <Input
           id={inputId}
           name="address"
           type="text"
@@ -78,40 +80,37 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           placeholder="Paste a program, mint or wallet address"
-          className="border-line-strong bg-panel placeholder:text-muted min-h-12 w-full flex-1 rounded border px-4 font-mono text-sm"
+          className="h-11 font-mono text-sm sm:h-10"
         />
-        <button
-          type="submit"
-          className="bg-primary text-on-primary min-h-12 rounded px-6 font-medium hover:opacity-90"
-        >
+        {liveEnabled ? (
+          <>
+            <label htmlFor={clusterId} className="sr-only">
+              Cluster
+            </label>
+            <select
+              id={clusterId}
+              value={cluster}
+              onChange={(event) => {
+                setCluster(event.target.value === 'devnet' ? 'devnet' : 'mainnet-beta');
+              }}
+              className="border-input bg-background h-11 rounded-md border px-3 text-sm sm:h-10"
+            >
+              {CLUSTER_CHOICES.map((choice) => (
+                <option key={choice} value={choice}>
+                  {choice}
+                </option>
+              ))}
+            </select>
+          </>
+        ) : null}
+        <Button type="submit" size="lg" className="h-11 px-5 sm:h-10">
           Scan address
-        </button>
+        </Button>
       </div>
-      {liveEnabled ? (
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <label htmlFor={clusterId} className="text-muted">
-            Cluster
-          </label>
-          <select
-            id={clusterId}
-            value={cluster}
-            onChange={(event) => {
-              setCluster(event.target.value === 'devnet' ? 'devnet' : 'mainnet-beta');
-            }}
-            className="border-line-strong bg-panel min-h-11 rounded border px-3 sm:min-h-9"
-          >
-            {CLUSTER_CHOICES.map((choice) => (
-              <option key={choice} value={choice}>
-                {choice}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
       <p
         id={messageId}
         role={error ? 'alert' : 'status'}
-        className={`min-h-6 text-sm ${error ? 'text-risk-critical' : 'text-muted'}`}
+        className={`min-h-5 text-sm ${error ? 'text-risk-critical' : 'text-muted-foreground'}`}
       >
         {message}
       </p>

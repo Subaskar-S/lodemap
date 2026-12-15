@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PageShell } from '@/components/domain/PageShell';
 import { DataModeBanner } from '@/components/domain/DataModeBanner';
 import { FindingDetail } from '@/components/domain/FindingDetail';
 import { PlanList } from '@/components/domain/PlanList';
@@ -32,7 +33,7 @@ export default async function FindingPage({ params }: PageProps) {
   const { report } = example;
   const steps = report.plan.filter((step) => step.finding_id === finding.id);
   return (
-    <main id="main" className="mx-auto flex max-w-3xl flex-col gap-10 px-6 py-10">
+    <PageShell contentClassName="max-w-3xl gap-10">
       <DataModeBanner
         cluster={report.target.cluster}
         slot={report.slot}
@@ -58,6 +59,6 @@ export default async function FindingPage({ params }: PageProps) {
         </h2>
         <PlanList steps={steps} />
       </section>
-    </main>
+    </PageShell>
   );
 }

@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeToggle } from '@/components/domain/ThemeToggle';
-import { parsePreference, resolveTheme } from '@/lib/theme';
+import { nextPreference, parsePreference, resolveTheme } from '@/lib/theme';
 
 beforeEach(() => {
   localStorage.clear();
@@ -19,31 +19,42 @@ beforeEach(() => {
 });
 
 describe('ThemeToggle', () => {
-  it('applies and saves the dark theme', async () => {
-    const user = userEvent.setup();
+  it('starts on dark and says what the next press does', () => {
     render(<ThemeToggle />);
-    await user.click(screen.getByRole('button', { name: 'Dark' }));
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(localStorage.getItem('lodemap-theme')).toBe('dark');
-    expect(screen.getByRole('button', { name: 'Dark' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Theme: Dark. Switch to Light.' })).toBeTruthy();
   });
 
-  it('follows the system setting when System is chosen', async () => {
+  it('steps through light and system, saving each choice', async () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
-    await user.click(screen.getByRole('button', { name: 'System' }));
+    await user.click(screen.getByRole('button'));
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('lodemap-theme')).toBe('light');
+    await user.click(screen.getByRole('button'));
+    expect(localStorage.getItem('lodemap-theme')).toBe('system');
+    // The mocked system setting is light.
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    await user.click(screen.getByRole('button'));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });
 
 describe('theme helpers', () => {
-  it('treat unknown stored values as system', () => {
-    expect(parsePreference('purple')).toBe('system');
-    expect(parsePreference(null)).toBe('system');
-    expect(parsePreference('dark')).toBe('dark');
+  it('treat unknown or missing stored values as dark', () => {
+    expect(parsePreference('purple')).toBe('dark');
+    expect(parsePreference(null)).toBe('dark');
+    expect(parsePreference('system')).toBe('system');
+    expect(parsePreference('light')).toBe('light');
   });
+
   it('resolve the system preference', () => {
     expect(resolveTheme('system', true)).toBe('dark');
     expect(resolveTheme('light', true)).toBe('light');
+  });
+
+  it('cycle dark, light, system', () => {
+    expect(nextPreference('dark')).toBe('light');
+    expect(nextPreference('light')).toBe('system');
+    expect(nextPreference('system')).toBe('dark');
   });
 });

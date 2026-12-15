@@ -10,6 +10,7 @@ import {
   percentOf,
   rowsForModel,
   schemeName,
+  smallestPqSignature,
 } from '@/lib/pq-lab';
 import { PqLabParseError, parsePqLab } from '@/lib/pq-lab-parse';
 
@@ -101,5 +102,17 @@ describe('benchRowFor', () => {
     const row = benchRowFor(data, 'ed25519');
     expect(row).toBeDefined();
     if (row) expect(row.sign.min_ns).toBeLessThanOrEqual(row.sign.median_ns);
+  });
+});
+
+describe('smallestPqSignature', () => {
+  it('picks the smallest measured post-quantum signature and ignores Ed25519', () => {
+    const best = smallestPqSignature(data.sizes);
+    const pq = data.sizes.filter((row) => row.scheme !== 'ed25519');
+    expect(best?.bytes).toBe(Math.min(...pq.map((row) => row.signature_len)));
+  });
+
+  it('is null without a post-quantum row', () => {
+    expect(smallestPqSignature([])).toBeNull();
   });
 });

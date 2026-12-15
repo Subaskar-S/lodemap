@@ -1,170 +1,109 @@
 'use client';
-
-import { useState } from 'react';
 import { BasisBadge } from '@/components/domain/BasisBadge';
 import { useEvidence } from '@/components/domain/EvidenceProvider';
 import { RiskBadge } from '@/components/domain/RiskBadge';
-import { DEFAULT_VIEW, rolesPresent, viewFindings } from '@/lib/findings';
+import { Button } from '@/components/ui/button';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { DEFAULT_VIEW, viewFindings } from '@/lib/findings';
 import { ROLE_LABELS, describeControl } from '@/lib/labels';
-import type { BasisFilter, FindingsView, RoleFilter, SortDirection } from '@/lib/findings';
 import type { Finding } from '@/lib/generated/report';
 
 interface FindingsTableProps {
+  /** The findings that pass the filters. They are sorted here, highest score first. */
   readonly findings: readonly Finding[];
+  /** All findings of the report, before filters. */
+  readonly total: number;
+  /** Switches every filter back on. */
+  readonly onReset: () => void;
 }
 
-const SELECT_CLASS = 'border-line-strong bg-panel min-h-11 rounded border px-3 text-sm sm:min-h-9';
-
-/** Findings with filters and sort. A row opens its evidence in a drawer. */
-export function FindingsTable({ findings }: FindingsTableProps) {
+/** Findings with their risk, basis and a button that opens the evidence drawer. */
+export function FindingsTable({ findings, total, onReset }: FindingsTableProps) {
   const { open } = useEvidence();
-  const [view, setView] = useState<FindingsView>(DEFAULT_VIEW);
-  const shown = viewFindings(findings, view);
-
-  if (findings.length === 0) {
+  const shown = viewFindings(findings, DEFAULT_VIEW);
+  if (total === 0) {
     return (
-      <p className="border-line bg-panel rounded border p-6">
+      <p className="text-sm">
         No authority was found for this address. That is a result of this scan only. See the
         limitations for what the scan does not cover.
       </p>
     );
   }
-
+  if (shown.length === 0) {
+    return (
+      <div className="flex flex-col items-start gap-3 text-sm">
+        <p>No finding matches these filters.</p>
+        <Button type="button" variant="outline" onClick={onReset}>
+          Clear filters
+        </Button>
+      </div>
+    );
+  }
   return (
     <>
-      <div className="no-print flex flex-wrap items-end gap-4 text-sm">
-        <label className="flex flex-col gap-1">
-          <span className="text-muted">Authority</span>
-          <select
-            className={SELECT_CLASS}
-            value={view.role}
-            onChange={(event) => {
-              setView({ ...view, role: event.target.value as RoleFilter });
-            }}
-          >
-            <option value="all">All authorities</option>
-            {rolesPresent(findings).map((role) => (
-              <option key={role} value={role}>
-                {ROLE_LABELS[role]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-muted">Basis</span>
-          <select
-            className={SELECT_CLASS}
-            value={view.basis}
-            onChange={(event) => {
-              setView({ ...view, basis: event.target.value as BasisFilter });
-            }}
-          >
-            <option value="all">Observed and heuristic</option>
-            <option value="observed">Observed</option>
-            <option value="heuristic">Heuristic</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-muted">Sort by risk</span>
-          <select
-            className={SELECT_CLASS}
-            value={view.direction}
-            onChange={(event) => {
-              setView({ ...view, direction: event.target.value as SortDirection });
-            }}
-          >
-            <option value="desc">Highest first</option>
-            <option value="asc">Lowest first</option>
-          </select>
-        </label>
-        <p role="status" className="text-muted pb-2">
-          Showing {shown.length} of {findings.length}
-        </p>
-      </div>
-
-      {shown.length === 0 ? (
-        <div className="border-line bg-panel flex flex-col items-start gap-3 rounded border p-6">
-          <p>No finding matches these filters.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setView(DEFAULT_VIEW);
-            }}
-            className="border-line-strong text-primary min-h-11 rounded border px-4 font-medium"
-          >
-            Clear filters
-          </button>
-        </div>
-      ) : (
-        <>
-          <ul className="flex flex-col gap-3 md:hidden" aria-label="Findings">
+      <ul className="flex flex-col gap-2 md:hidden" aria-label="Findings">
+        {shown.map((finding) => (
+          <li key={finding.id} className="border-border flex flex-col gap-2 rounded-md border p-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-medium">{ROLE_LABELS[finding.authority.role]}</p>
+                <p className="text-muted-foreground font-mono text-xs">{finding.id}</p>
+              </div>
+              <RiskBadge scoreBp={finding.score} />
+            </div>
+            <p className="text-sm">{describeControl(finding.authority.control)}</p>
+            <div className="flex items-center justify-between gap-2">
+              <BasisBadge basis={finding.basis} />
+              <EvidenceButton finding={finding} onOpen={open} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden md:block">
+        <Table>
+          <caption className="sr-only">
+            Findings for this address. Each row has a button that opens its evidence.
+          </caption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Risk</TableHead>
+              <TableHead>Authority</TableHead>
+              <TableHead>
+                <span className="sr-only">Evidence</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {shown.map((finding) => (
-              <li
-                key={finding.id}
-                className="border-line bg-panel flex flex-col gap-3 rounded border p-4"
-              >
-                <div>
-                  <p className="font-medium">{ROLE_LABELS[finding.authority.role]}</p>
-                  <p className="text-muted font-mono text-xs">{finding.id}</p>
-                </div>
-                <p className="text-sm">{describeControl(finding.authority.control)}</p>
-                <div className="flex flex-wrap items-center gap-3">
+              <TableRow key={finding.id}>
+                <TableCell>
                   <RiskBadge scoreBp={finding.score} />
-                  <BasisBadge basis={finding.basis} />
-                </div>
-                <EvidenceButton finding={finding} onOpen={open} />
-              </li>
+                </TableCell>
+                <TableCell className="whitespace-normal">
+                  <span className="font-medium">{ROLE_LABELS[finding.authority.role]}</span>
+                  <span className="text-muted-foreground block text-xs">
+                    {describeControl(finding.authority.control)}
+                  </span>
+                  <span className="mt-1 flex items-center gap-2">
+                    <span className="text-muted-foreground font-mono text-xs">{finding.id}</span>
+                    <BasisBadge basis={finding.basis} />
+                  </span>
+                </TableCell>
+                <TableCell className="text-right">
+                  <EvidenceButton finding={finding} onOpen={open} />
+                </TableCell>
+              </TableRow>
             ))}
-          </ul>
-          <div className="border-line bg-panel hidden overflow-x-auto rounded border md:block">
-            <table className="w-full min-w-[30rem] text-left text-sm">
-              <caption className="sr-only">
-                Findings for this address. Each row has a button that opens its evidence.
-              </caption>
-              <thead className="border-line text-muted border-b">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Authority
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Risk
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Basis
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    <span className="sr-only">Evidence</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((finding) => (
-                  <tr key={finding.id} className="border-line border-b last:border-b-0">
-                    <th scope="row" className="px-4 py-3 font-medium">
-                      {ROLE_LABELS[finding.authority.role]}
-                      <span className="text-muted block text-sm font-normal">
-                        {describeControl(finding.authority.control)}
-                      </span>
-                      <span className="text-muted block font-mono text-xs font-normal">
-                        {finding.id}
-                      </span>
-                    </th>
-                    <td className="px-4 py-3">
-                      <RiskBadge scoreBp={finding.score} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <BasisBadge basis={finding.basis} />
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <EvidenceButton finding={finding} onOpen={open} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
+          </TableBody>
+        </Table>
+      </div>
     </>
   );
 }
@@ -177,15 +116,17 @@ function EvidenceButton({
   readonly onOpen: (id: string) => void;
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="sm"
+      className="h-9 md:h-7"
       onClick={() => {
         onOpen(finding.id);
       }}
       aria-label={`Evidence for ${finding.id}, ${ROLE_LABELS[finding.authority.role]}`}
-      className="border-line-strong text-primary hover:bg-bg min-h-11 rounded border px-4 font-medium max-md:w-full"
     >
       Evidence
-    </button>
+    </Button>
   );
 }

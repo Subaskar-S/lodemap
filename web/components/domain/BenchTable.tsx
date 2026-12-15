@@ -5,7 +5,7 @@ function Timing({ timing }: { readonly timing: TimingSummary }) {
   return (
     <td className="px-4 py-3 text-right align-top">
       <span className="font-mono tabular-nums">{formatDuration(timing.median_ns)}</span>
-      <span className="text-muted block font-mono text-xs tabular-nums">
+      <span className="text-muted-foreground block font-mono text-xs tabular-nums">
         {formatDuration(timing.min_ns)} to {formatDuration(timing.max_ns)}
       </span>
     </td>
@@ -23,16 +23,16 @@ export function BenchTable({
   return (
     <div className="flex flex-col gap-4">
       <dl className="grid max-w-3xl grid-cols-[8rem_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt className="text-muted">Machine</dt>
+        <dt className="text-muted-foreground">Machine</dt>
         <dd>{bench.machine}</dd>
-        <dt className="text-muted">Build</dt>
+        <dt className="text-muted-foreground">Build</dt>
         <dd>{bench.build}</dd>
-        <dt className="text-muted">Runs</dt>
+        <dt className="text-muted-foreground">Runs</dt>
         <dd>
           {bench.iterations} per operation. The table shows the median, then the fastest and slowest
           run.
         </dd>
-        <dt className="text-muted">Libraries</dt>
+        <dt className="text-muted-foreground">Libraries</dt>
         <dd className="font-mono text-xs">
           {bench.libraries.map((lib) => `${lib.name} ${lib.version}`).join(', ')}
         </dd>
@@ -48,7 +48,7 @@ export function BenchTable({
           <caption className="sr-only">
             Median time of key generation, signing and verification for each scheme.
           </caption>
-          <thead className="border-line text-muted border-b">
+          <thead className="border-line text-muted-foreground border-b">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">
                 Scheme
@@ -78,7 +78,7 @@ export function BenchTable({
           </tbody>
         </table>
       </div>
-      <p className="text-muted max-w-[68ch] text-sm">
+      <p className="text-muted-foreground max-w-[68ch] text-sm">
         Single-process wall-clock timings on the machine above. They show how the schemes compare
         here. They are not Solana validator performance and they say nothing about other hardware.
       </p>

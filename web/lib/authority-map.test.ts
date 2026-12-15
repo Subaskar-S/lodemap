@@ -8,6 +8,7 @@ import {
   layoutNodes,
   markerPath,
   markerRadius,
+  placeRingLabels,
   ringLabelDegrees,
   ringPoint,
   satellitePoints,
@@ -140,6 +141,34 @@ describe('ringLabelDegrees', () => {
       const at = ringPoint(level, ringLabelDegrees(nodes, level));
       for (const node of nodes.filter((n) => n.level === level)) {
         expect(Math.hypot(at.x - node.x, at.y - node.y)).toBeGreaterThan(node.radius);
+      }
+    }
+  });
+});
+
+describe('placeRingLabels', () => {
+  it('keeps every ring label clear of markers, their text and other labels in all recorded reports', async () => {
+    const { listExamples } = await import('@/lib/examples');
+    for (const example of listExamples()) {
+      const nodes = layoutNodes(example.report.findings);
+      const width = example.report.findings.length <= 8 ? 120 : 56;
+      const labels = placeRingLabels(nodes, width);
+      const boxes = Object.values(labels).map((p) => ({
+        left: p.x - 35,
+        right: p.x + 35,
+        top: p.y - 10,
+        bottom: p.y + 10,
+      }));
+      for (const box of boxes) {
+        for (const node of nodes) {
+          const reach = node.radius + 8;
+          const hitsMarker =
+            box.left < node.x + reach &&
+            box.right > node.x - reach &&
+            box.top < node.y + reach &&
+            box.bottom > node.y - reach;
+          expect(hitsMarker, `${example.id} ${node.id}`).toBe(false);
+        }
       }
     }
   });

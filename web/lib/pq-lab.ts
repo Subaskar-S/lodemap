@@ -1,4 +1,4 @@
-import type { BenchRow, FitRow, FitTable, LabData } from '@/lib/generated/pq-lab';
+import type { BenchRow, FitRow, FitTable, LabData, SizeRow } from '@/lib/generated/pq-lab';
 
 type Scheme = FitRow['scheme'];
 type Model = NonNullable<FitRow['model']>;
@@ -78,4 +78,18 @@ export function formatHeadroom(headroom: number): string {
   }
   const abs = Math.abs(headroom).toLocaleString('en-US');
   return `${headroom < 0 ? '-' : '+'}${abs} B`;
+}
+
+/** The post-quantum scheme with the smallest measured signature. Ed25519 is not a candidate. */
+export function smallestPqSignature(
+  rows: readonly SizeRow[],
+): { readonly name: string; readonly bytes: number } | null {
+  let best: { name: string; bytes: number } | null = null;
+  for (const row of rows) {
+    if (row.scheme === 'ed25519') continue;
+    if (best === null || row.signature_len < best.bytes) {
+      best = { name: row.name, bytes: row.signature_len };
+    }
+  }
+  return best;
 }

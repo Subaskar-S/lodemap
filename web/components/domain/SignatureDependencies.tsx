@@ -32,7 +32,7 @@ export function SignatureDependencies({ dependencies, cluster }: SignatureDepend
         <h2 id="deps-title" className="text-lg font-semibold">
           Signature dependencies
         </h2>
-        <p className="text-muted text-sm">
+        <p className="text-muted-foreground text-sm">
           Places where this program may rely on Ed25519 signature checks. A key registry cannot
           migrate these on its own, so a reviewer wants to know where they are. They are not part of
           any score.
@@ -42,7 +42,7 @@ export function SignatureDependencies({ dependencies, cluster }: SignatureDepend
         {dependencies.map((dependency) => (
           <li key={dependency.id} className="border-line border-l-2 pl-5">
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-muted font-mono text-xs">{dependency.id}</p>
+              <p className="text-muted-foreground font-mono text-xs">{dependency.id}</p>
               <BasisBadge basis={dependency.basis} />
             </div>
             <h3 className="mt-1 font-medium">{KIND_LABELS[dependency.kind]}</h3>
@@ -67,17 +67,17 @@ function Facts({
     <div className="mt-3 flex flex-col gap-3 text-sm">
       {sample ? (
         <dl className="grid max-w-md grid-cols-[10rem_1fr] gap-x-4 gap-y-1">
-          <dt className="text-muted">Transactions read</dt>
+          <dt className="text-muted-foreground">Transactions read</dt>
           <dd className="font-mono tabular-nums">
             {sample.examined} of {sample.requested} requested
           </dd>
-          <dt className="text-muted">With the precompile</dt>
+          <dt className="text-muted-foreground">With the precompile</dt>
           <dd className="font-mono tabular-nums">
             {sample.matching} of {sample.examined}
           </dd>
           {sample.oldest_slot && sample.newest_slot ? (
             <>
-              <dt className="text-muted">Slot range</dt>
+              <dt className="text-muted-foreground">Slot range</dt>
               <dd className="font-mono tabular-nums">
                 {sample.oldest_slot.toLocaleString('en-US')} to{' '}
                 {sample.newest_slot.toLocaleString('en-US')}
@@ -89,7 +89,7 @@ function Facts({
 
       {dependency.references.length > 0 ? (
         <div>
-          <p className="text-muted">
+          <p className="text-muted-foreground">
             Patterns found
             {dependency.bytes_examined ? (
               <>
@@ -123,7 +123,7 @@ function Facts({
           {dependency.evidence.map((item) => (
             <li key={`${item.rpc_method}-${item.note}`} className="border-line border-l-2 pl-4">
               <p>{item.note}</p>
-              <p className="text-muted font-mono text-xs break-all">
+              <p className="text-muted-foreground font-mono text-xs break-all">
                 {item.rpc_method} on {item.account} at slot {item.slot.toLocaleString('en-US')}
               </p>
             </li>

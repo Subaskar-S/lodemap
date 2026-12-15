@@ -30,7 +30,7 @@ export function ByteBudget({ data, table }: ByteBudgetProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <p className="text-muted flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <p className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <span>Bar: version 1 size</span>
         <span>Dashed line: legacy and v0 limit, {formatBytes(legacyLimit)}</span>
         <span>Solid line: version 1 limit, {formatBytes(v1Limit)}</span>
@@ -92,7 +92,7 @@ function BudgetRow({ data, row, axisMax, legacyLimit, v1Limit }: BudgetRowProps)
     <li className="flex flex-col gap-1">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
         <span className="font-medium">{name}</span>
-        <span className="text-muted font-mono tabular-nums">
+        <span className="text-muted-foreground font-mono tabular-nums">
           v1 {formatBytes(row.v1.size)}, legacy {formatBytes(row.legacy.size)}
         </span>
       </div>
@@ -128,18 +128,20 @@ function BudgetRow({ data, row, axisMax, legacyLimit, v1Limit }: BudgetRowProps)
       <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
         <span>
           Version 1: <FitBadge fit={row.v1} />{' '}
-          <span className="text-muted font-mono tabular-nums">
+          <span className="text-muted-foreground font-mono tabular-nums">
             {formatHeadroom(row.v1.headroom)}
           </span>
         </span>
         <span>
           Legacy: <FitBadge fit={row.legacy} />{' '}
-          <span className="text-muted font-mono tabular-nums">
+          <span className="text-muted-foreground font-mono tabular-nums">
             {formatHeadroom(row.legacy.headroom)}
           </span>
         </span>
       </p>
-      {row.v1.violation ? <p className="text-muted text-sm">{row.v1.violation}</p> : null}
+      {row.v1.violation ? (
+        <p className="text-muted-foreground text-sm">{row.v1.violation}</p>
+      ) : null}
     </li>
   );
 }

@@ -5,8 +5,6 @@ import { expect, test } from '@playwright/test';
 const PAGES = ['/', '/scan/token-2022-mint', '/lab'] as const;
 const WIDTHS = [360, 768, 1440] as const;
 
-test.use({ colorScheme: 'light' });
-
 for (const path of PAGES) {
   for (const width of WIDTHS) {
     test(`${path} looks the same at ${String(width)} px`, async ({ page }) => {

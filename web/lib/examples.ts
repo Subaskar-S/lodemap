@@ -11,6 +11,8 @@ export interface RecordedExample {
   readonly id: string;
   /** What the account is, in neutral words. Never a judgement of its owner. */
   readonly title: string;
+  /** A few words for buttons. */
+  readonly shortTitle: string;
   /** One sentence on what to look at in the report. */
   readonly lookAt: string;
   readonly report: Report;
@@ -22,6 +24,7 @@ export interface RecordedExample {
 const EXAMPLES: readonly RecordedExample[] = [
   {
     id: 'token-2022-mint',
+    shortTitle: 'Token-2022 mint',
     title: 'Token-2022 mint with extension authorities',
     lookAt: 'Many authorities on one mint. Count how few distinct keys hold them.',
     report: parseReport(token2022),
@@ -29,6 +32,7 @@ const EXAMPLES: readonly RecordedExample[] = [
   },
   {
     id: 'token-mint-multisig',
+    shortTitle: 'Mint with multisig',
     title: 'Token mint with multisig authorities',
     lookAt:
       'Mint and freeze authority are 2-of-4 multisigs. A multisig of Ed25519 keys is still Ed25519.',
@@ -37,6 +41,7 @@ const EXAMPLES: readonly RecordedExample[] = [
   },
   {
     id: 'upgradeable-program',
+    shortTitle: 'Upgradeable program',
     title: 'Upgradeable program with a program-derived authority',
     lookAt: 'The upgrade authority has no private key. Two signature-dependency checks also ran.',
     report: parseReport(program),
@@ -44,6 +49,7 @@ const EXAMPLES: readonly RecordedExample[] = [
   },
   {
     id: 'stake-account',
+    shortTitle: 'Stake account',
     title: 'Stake account with program-derived authorities',
     lookAt:
       'Staker and withdrawer are program-derived. Control passes to a program, so the risk is indirect.',
@@ -52,6 +58,7 @@ const EXAMPLES: readonly RecordedExample[] = [
   },
   {
     id: 'wallet',
+    shortTitle: 'System wallet',
     title: 'System wallet at a program-derived address',
     lookAt: 'The wallet key itself is program-derived, so the scan cannot name who signs for it.',
     report: parseReport(wallet),

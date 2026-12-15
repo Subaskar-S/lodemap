@@ -67,7 +67,7 @@ export function ExportMenu({
       </div>
       {liveDownloads ? (
         <div className="text-sm">
-          <p className="text-muted max-w-[60ch]">
+          <p className="text-muted-foreground max-w-[60ch]">
             Other formats come from the Lodemap Rust renderers. Each download runs a new scan, so
             its slot can differ from the one shown here.
           </p>
@@ -89,7 +89,7 @@ export function ExportMenu({
         <summary className="text-primary min-h-11 cursor-pointer py-2 font-medium">
           {liveDownloads ? 'Command line equivalents' : 'Markdown, HTML, SARIF and CBOM'}
         </summary>
-        <p className="text-muted mt-2 max-w-[60ch]">
+        <p className="text-muted-foreground mt-2 max-w-[60ch]">
           These formats come from the Lodemap command line tool, so they match the Rust renderers
           exactly. Run the command for the format you need.
         </p>

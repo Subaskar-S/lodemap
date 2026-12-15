@@ -38,3 +38,27 @@
     --border-strong: #60808a;
   }
 }
+
+/*
+ * shadcn/ui semantic names, mapped onto the tokens above so both themes follow. Components from
+ * `components/ui` use these names. Nothing here adds a colour.
+ */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--panel);
+  --card-foreground: var(--text);
+  --popover: var(--panel);
+  --popover-foreground: var(--text);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--primary) 12%, var(--panel));
+  --muted-foreground: var(--text-muted);
+  --accent: color-mix(in srgb, var(--primary) 16%, var(--panel));
+  --accent-foreground: var(--text);
+  --destructive: var(--risk-critical);
+  --input: var(--border-strong);
+  --ring: var(--primary);
+  --radius: 0.375rem;
+}

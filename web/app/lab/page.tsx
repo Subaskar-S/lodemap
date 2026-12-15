@@ -1,3 +1,4 @@
+import { PageShell } from '@/components/domain/PageShell';
 import { BenchTable } from '@/components/domain/BenchTable';
 import { PqLabExplorer } from '@/components/domain/PqLabExplorer';
 import { SizeTable } from '@/components/domain/SizeTable';
@@ -14,10 +15,10 @@ export default function LabPage() {
   const { data, recordedOn } = loadRecordedLab();
 
   return (
-    <main id="main" className="mx-auto flex max-w-6xl flex-col gap-14 px-6 py-10">
+    <PageShell contentClassName="max-w-6xl gap-14">
       <header className="flex max-w-[68ch] flex-col gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">PQ lab</h1>
-        <p className="text-muted text-lg">
+        <p className="text-muted-foreground text-lg">
           How large are post-quantum signatures, and what would they do to a Solana transaction?
           Sizes are measured from real keys. Fit results depend on stated assumptions, because no
           public wire format for post-quantum signatures exists.
@@ -36,7 +37,7 @@ export default function LabPage() {
         <h2 id="sizes-title" className="text-xl font-semibold">
           Measured sizes
         </h2>
-        <p className="text-muted max-w-[68ch] text-sm">
+        <p className="text-muted-foreground max-w-[68ch] text-sm">
           Each row comes from generating a real key, signing a message, verifying it, and checking
           that a tampered message fails. Falcon-512 is a draft standard.
         </p>
@@ -62,6 +63,6 @@ export default function LabPage() {
           </p>
         )}
       </section>
-    </main>
+    </PageShell>
   );
 }

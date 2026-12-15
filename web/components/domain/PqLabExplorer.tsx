@@ -40,7 +40,7 @@ export function PqLabExplorer({ data }: { readonly data: LabData }) {
             </option>
           ))}
         </select>
-        <p className="text-muted text-sm">
+        <p className="text-muted-foreground text-sm">
           {template.signers} signer{template.signers === 1 ? '' : 's'}, {template.addresses}{' '}
           addresses, {template.instructions.length} instruction
           {template.instructions.length === 1 ? '' : 's'}. Illustrative counts, not a real

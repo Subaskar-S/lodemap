@@ -102,9 +102,9 @@ Done (recorded data only, nothing is fetched live):
 - Private RPC endpoint set on the API project on 14 Dec 2026 (`LODEMAP_RPC_URL_MAINNET_BETA`). One timing from the maintainer's machine, through the website: an upgradeable program scan took 4.7 s (27 to 31 s on the public endpoint), and three wallet scans in a row took about 0.8 s each with no 429. These are single measurements, not a benchmark.
 - OpenAPI 3.1 document for `POST /scan` (`docs/schema/openapi.json`), generated from the Rust types and guarded by a drift test. The web request types are generated from it, so `lib/api.ts` no longer hand-writes them. Done: 8.2.
 - Lighthouse run on 14 Dec 2026 against the production site (default mobile emulation, headless Chrome, one run per page, not a CI budget): `/` performance 98, `/scan/token-2022-mint` 100, `/lab` 100; accessibility, best practices and SEO 100 on all three; largest contentful paint 1.0 to 1.2 s; layout shift 0; total blocking time 0 to 10 ms. Lighthouse CI budgets (`web/lighthouserc.json`) passed locally on 15 Dec 2026 (3 runs on 3 pages) and run in CI; the Playwright suite also runs in CI. Neither CI job has run on GitHub yet. Pixel baselines (first screen of home, a report and the lab at 360, 768 and 1440 px, macOS only) run with `pnpm e2e:visual`, and `eslint-plugin-import` ordering is enforced.
-- Report dashboard (15 Dec 2026): risk ring with the finding count, four figures computed from the findings (highest score, distinct keys, program-derived, observed and heuristic), size bars against the legacy limit on the home page, recorded-report links and a one-line positioning tag in the hero. Axe and the 48 browser tests pass.
-  Changes of direction:
-- Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
+- Dashboard redesign (15 Dec 2026, ADR 0011): shadcn/ui on the dark tokens, dark default, scan bar, key figures, filter rail, map and findings in one workspace, panels everywhere, new severity shapes. 171 Vitest and 57 Playwright tests pass; Lighthouse budgets pass locally.
+Changes of direction:
+- shadcn/ui is used since 15 Dec 2026 (ADR 0011). Parts that set inline styles (Tabs, Checkbox) are replaced because of the Content-Security-Policy. Native `<dialog>` and `<select>` stay.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
 - Pages render per request (nonce CSP), so they are not static.
   Open:

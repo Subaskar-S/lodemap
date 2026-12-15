@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageShell } from '@/components/domain/PageShell';
 import { REPO_URL, repoPath } from '@/lib/links';
 import type { Metadata } from 'next';
 
@@ -43,10 +44,10 @@ const STATUS = [
 
 export default function AboutPage() {
   return (
-    <main id="main" className="mx-auto flex max-w-4xl flex-col gap-14 px-6 py-10">
+    <PageShell contentClassName="max-w-4xl gap-14">
       <header className="flex max-w-[68ch] flex-col gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">About Lodemap</h1>
-        <p className="text-muted text-lg">
+        <p className="text-muted-foreground text-lg">
           Lodemap is an open-source, read-only post-quantum readiness scanner for Solana. It is a
           scanner and a lab. It is not a wallet, a vault or a token, and it never asks for a key.
         </p>
@@ -60,7 +61,7 @@ export default function AboutPage() {
           {STATUS.map(([label, text]) => (
             <div key={label} className="contents">
               <dt className="font-semibold">{label}</dt>
-              <dd className="text-muted">{text}</dd>
+              <dd className="text-muted-foreground">{text}</dd>
             </div>
           ))}
         </dl>
@@ -168,6 +169,6 @@ export default function AboutPage() {
           </li>
         </ul>
       </section>
-    </main>
+    </PageShell>
   );
 }

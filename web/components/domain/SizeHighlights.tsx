@@ -28,21 +28,21 @@ export function SizeHighlights({
   }
   const widest = Math.max(...rows.map((row) => row.signature_len), legacyLimit);
   return (
-    <section aria-labelledby="sizes-title" className="border-line mt-16 border-t pt-10">
-      <h2 id="sizes-title" className="text-xl font-semibold">
+    <section aria-labelledby="sizes-title" className="flex flex-col gap-3">
+      <h2 id="sizes-title" className="text-lg font-semibold">
         What post-quantum signatures cost in bytes
       </h2>
-      <p className="text-muted mt-2 max-w-[64ch] text-sm">
+      <p className="text-muted-foreground max-w-[64ch] text-sm">
         Measured by generating real keys and signatures with the libraries Lodemap uses. A legacy
         Solana transaction is limited to {formatBytes(legacyLimit)}.
       </p>
-      <div className="border-line bg-panel mt-6 overflow-x-auto rounded border">
+      <div className="border-border overflow-x-auto rounded-md border">
         <table className="w-full min-w-[34rem] text-left text-sm">
           <caption className="sr-only">
             Measured signature size of each scheme, compared with Ed25519 and with the legacy
             transaction limit.
           </caption>
-          <thead className="border-line text-muted border-b">
+          <thead className="border-border text-muted-foreground border-b">
             <tr>
               <th scope="col" className="px-4 py-3 font-medium">
                 Scheme
@@ -54,14 +54,13 @@ export function SizeHighlights({
                 Compared with Ed25519
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
-                Alone, against the legacy limit (bar ends at the largest signature, the dark tick is
-                the limit)
+                Alone, against the legacy limit
               </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.scheme} className="border-line border-b last:border-b-0">
+              <tr key={row.scheme} className="border-border border-b last:border-b-0">
                 <th scope="row" className="px-4 py-3 font-medium">
                   {row.name}
                 </th>
@@ -90,7 +89,7 @@ export function SizeHighlights({
                       x={String((legacyLimit * 100) / widest)}
                       width="1"
                       height="8"
-                      className="fill-current"
+                      className="fill-foreground"
                     />
                   </svg>
                   <span className="mt-1 block">
@@ -104,10 +103,10 @@ export function SizeHighlights({
           </tbody>
         </table>
       </div>
-      <p className="text-muted mt-3 text-sm">
-        Each bar is a signature on one scale. The dark tick marks the legacy limit.
+      <p className="text-muted-foreground text-sm">
+        Each bar is a signature on one scale. The tick marks the legacy limit.
       </p>
-      <p className="mt-4 text-sm">
+      <p className="text-sm">
         Fit depends on how keys and signatures would be carried, which no public specification
         defines yet. The{' '}
         <Link href="/lab" className="text-primary font-medium underline underline-offset-4">
