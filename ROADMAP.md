@@ -99,6 +99,7 @@ Done (recorded data only, nothing is fetched live):
 - CycloneDX 1.6 CBOM export in `lodemap-report` and `lodemap scan --format cbom` (ADR 0005, implementation notes). Output is validated against the official schema, committed under `fixtures/schemas/`.
 - Quality gates run on 14 Dec 2026: `markdownlint` (now a CI job) and coverage with `cargo llvm-cov nextest` (needs the `llvm-tools-preview` component). Line coverage is 89.7% for `lodemap-core` and 91.4% for `lodemap-pq`, above the 80% target. The lowest file is `rpc/fixture.rs` at 73%. Coverage is not a CI job yet.
 - Downloads for live scans: the API takes an optional `format` (json, markdown, html, sarif, cbom), and the site route `GET /scan/live/download` sends the file as an attachment. Each download runs a new scan, and the menu says so. Recorded reports keep the CLI commands.
+- Private RPC endpoint set on the API project on 14 Dec 2026 (`LODEMAP_RPC_URL_MAINNET_BETA`). One timing from the maintainer's machine, through the website: an upgradeable program scan took 4.7 s (27 to 31 s on the public endpoint), and three wallet scans in a row took about 0.8 s each with no 429. These are single measurements, not a benchmark.
 Changes of direction:
 - Radix and shadcn are not used. Native `<dialog>`, `<select>` and `<button>` do the job so far.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
