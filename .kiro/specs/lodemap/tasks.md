@@ -100,7 +100,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [x] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page. Data from `lodemap pq lab`, with a committed JSON Schema.
 - [ ] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited). Done and checked against the deployed API on 14 Dec 2026: a wallet scan, an upgradeable program scan (27 s, with signature dependencies) and a missing account. Open: `ScanProgress` and partial results (one request today).
 - [ ] 8.8 Export, print stylesheet, permalinks. Done: JSON download, print button, CLI commands for Markdown, HTML and SARIF, finding pages for recorded reports. Markdown, HTML, SARIF and CBOM downloads for live scans (API `format` option, `GET /scan/live/download`, ADR 0009 addendum). Open: permalinks for live scans (need stored snapshots).
-- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Done: Playwright on a production build with axe (WCAG A and AA, 10 routes, light and dark), no sideways scroll at 360, 768 and 1440 px, clean console. Open: manual screen reader pass, Lighthouse budgets, pixel baselines, e2e in CI.
+- [ ] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Done: Playwright on a production build with axe (WCAG A and AA, 10 routes, light and dark), no sideways scroll at 360, 768 and 1440 px, clean console. Lighthouse measured once on production (scores in `ROADMAP.md`). Open: manual screen reader pass, Lighthouse CI budgets, pixel baselines, e2e in CI.
 - **Exit:** acceptance criteria in `frontend.md` section 9 pass.
 
 ## Phase 8b: Deployment
