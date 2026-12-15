@@ -2,13 +2,16 @@
 // Loaded as a blocking script from the root layout. Keep it tiny and free of dependencies.
 // The storage key and values must match lib/theme.ts.
 (function () {
-  var theme = 'light';
+  // Dark is the default. Only a saved choice of light, or of system with a light system, differs.
+  var theme = 'dark';
   try {
     var stored = localStorage.getItem('lodemap-theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (stored !== 'light' && systemDark)) theme = 'dark';
+    if (stored === 'light') theme = 'light';
+    if (stored === 'system' && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'light';
+    }
   } catch {
-    theme = 'light';
+    theme = 'dark';
   }
   document.documentElement.setAttribute('data-theme', theme);
 })();

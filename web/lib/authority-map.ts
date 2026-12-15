@@ -101,16 +101,19 @@ export function layoutNodes(findings: readonly Finding[]): MapNode[] {
   return nodes;
 }
 
-/** SVG path for a marker: diamond (high), triangle (elevated), circle outline (low and none). */
+/** SVG path for a marker: triangle (high), diamond (elevated), square (low and none). */
 export function markerPath(level: RiskLevel, radius: number): string {
   const r = radius;
-  if (level === 'high') return `M0 ${String(-r)}L${String(r)} 0L0 ${String(r)}L${String(-r)} 0Z`;
-  if (level === 'elevated') {
+  if (level === 'high') {
     const x = round2(r * 0.95);
     const y = round2(r * 0.8);
     return `M0 ${String(-r)}L${String(x)} ${String(y)}L${String(-x)} ${String(y)}Z`;
   }
-  return `M${String(-r)} 0a${String(r)} ${String(r)} 0 1 0 ${String(2 * r)} 0a${String(r)} ${String(r)} 0 1 0 ${String(-2 * r)} 0Z`;
+  if (level === 'elevated') {
+    return `M0 ${String(-r)}L${String(r)} 0L0 ${String(r)}L${String(-r)} 0Z`;
+  }
+  const h = round2(r * 0.8);
+  return `M${String(-h)} ${String(-h)}L${String(h)} ${String(-h)}L${String(h)} ${String(h)}L${String(-h)} ${String(h)}Z`;
 }
 
 /** One sentence for people who cannot see the drawing. Counts are per ring. */
@@ -185,4 +188,73 @@ export function ringPoint(level: RiskLevel, degrees: number): Point {
     x: round2(MAP_CENTRE + RING_RADIUS[level] * Math.cos(radians)),
     y: round2(MAP_CENTRE + RING_RADIUS[level] * Math.sin(radians)),
   };
+}
+
+/** Size of the text box of a ring label, in SVG units. "Elevated" at 15 units is about 62 wide. */
+export const RING_LABEL_BOX = { width: 70, height: 20 } as const;
+
+interface Box {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+function boxAround(x: number, y: number, width: number, height: number): Box {
+  return { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 };
+}
+
+function overlapArea(a: Box, b: Box): number {
+  const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  return width > 0 && height > 0 ? width * height : 0;
+}
+
+/** Boxes a marker occupies: the marker with a margin, and the text under it. */
+function nodeBoxes(node: MapNode, textWidth: number): Box[] {
+  const reach = node.radius + 8;
+  return [
+    boxAround(node.x, node.y, reach * 2, reach * 2),
+    {
+      left: node.x - textWidth / 2,
+      right: node.x + textWidth / 2,
+      top: node.y + node.radius + 6,
+      bottom: node.y + node.radius + 28,
+    },
+  ];
+}
+
+/**
+ * Places the three ring labels so that none overlaps a marker, the text under a marker, or another
+ * ring label. Candidates sit every 5 degrees; among those without overlap the one closest to the
+ * middle of the widest gap on the ring wins. When nothing is free the least overlap wins.
+ * `textWidth` is the width reserved under each marker for its label.
+ */
+export function placeRingLabels(
+  nodes: readonly MapNode[],
+  textWidth: number,
+): Readonly<Record<'high' | 'elevated' | 'low', Point>> {
+  const occupied = nodes.flatMap((node) => nodeBoxes(node, textWidth));
+  const placed: Record<'high' | 'elevated' | 'low', Point> = {
+    high: { x: 0, y: 0 },
+    elevated: { x: 0, y: 0 },
+    low: { x: 0, y: 0 },
+  };
+  for (const level of RING_LEVELS) {
+    const preferred = ringLabelDegrees(nodes, level);
+    let best = { degrees: preferred, overlap: Number.POSITIVE_INFINITY, distance: 0 };
+    for (let degrees = 0; degrees < 360; degrees += 5) {
+      const point = ringPoint(level, degrees);
+      const box = boxAround(point.x, point.y, RING_LABEL_BOX.width, RING_LABEL_BOX.height);
+      const overlap = occupied.reduce((sum, other) => sum + overlapArea(box, other), 0);
+      const apart = Math.abs(((degrees - preferred + 540) % 360) - 180);
+      if (overlap < best.overlap || (overlap === best.overlap && apart < best.distance)) {
+        best = { degrees, overlap, distance: apart };
+      }
+    }
+    const point = ringPoint(level, best.degrees);
+    placed[level] = point;
+    occupied.push(boxAround(point.x, point.y, RING_LABEL_BOX.width, RING_LABEL_BOX.height));
+  }
+  return placed;
 }

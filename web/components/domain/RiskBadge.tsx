@@ -9,7 +9,7 @@ const LABELS: Readonly<Record<RiskLevel, string>> = {
 };
 
 const COLOURS: Readonly<Record<RiskLevel, string>> = {
-  none: 'text-muted',
+  none: 'text-muted-foreground',
   low: 'text-risk-low',
   elevated: 'text-risk-elevated',
   high: 'text-risk-critical',
@@ -20,17 +20,16 @@ export function riskLabel(level: RiskLevel): string {
   return LABELS[level];
 }
 
-/** Shape that marks a risk level without colour: circle, triangle, diamond. */
+/** Shape that marks a risk level without colour: triangle (high), diamond (elevated), square. */
 export function RiskMarker({ level }: { readonly level: RiskLevel }) {
-  // Distinct shapes so the level is readable without colour: circle, triangle, diamond.
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
       {level === 'high' ? (
-        <path d="M7 1 13 7 7 13 1 7Z" fill="currentColor" />
-      ) : level === 'elevated' ? (
         <path d="M7 1.5 13 12H1Z" fill="currentColor" />
+      ) : level === 'elevated' ? (
+        <path d="M7 1 13 7 7 13 1 7Z" fill="currentColor" />
       ) : (
-        <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M2.5 2.5H11.5V11.5H2.5Z" fill="currentColor" />
       )}
     </svg>
   );

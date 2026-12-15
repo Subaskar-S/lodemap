@@ -43,11 +43,11 @@ export function FindingDetail({
     <div className="flex min-h-full flex-col gap-8">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-muted font-mono text-sm">{finding.id}</p>
+          <p className="text-muted-foreground font-mono text-sm">{finding.id}</p>
           <Title id={titleId} className="text-xl font-semibold">
             {ROLE_LABELS[authority.role]}
           </Title>
-          <p className="text-muted mt-1 text-sm">{ROLE_DESCRIPTIONS[authority.role]}</p>
+          <p className="text-muted-foreground mt-1 text-sm">{ROLE_DESCRIPTIONS[authority.role]}</p>
         </div>
         {action}
       </header>
@@ -56,9 +56,9 @@ export function FindingDetail({
           Authority
         </h3>
         <dl className="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted">Control</dt>
+          <dt className="text-muted-foreground">Control</dt>
           <dd>{describeControl(authority.control)}</dd>
-          <dt className="text-muted">Address</dt>
+          <dt className="text-muted-foreground">Address</dt>
           <dd className="flex flex-wrap items-center gap-2">
             {authority.key ? (
               <>
@@ -69,7 +69,7 @@ export function FindingDetail({
               <span>No key. The authority is immutable.</span>
             )}
           </dd>
-          <dt className="text-muted">Basis</dt>
+          <dt className="text-muted-foreground">Basis</dt>
           <dd>
             <BasisBadge basis={finding.basis} />
           </dd>
@@ -87,11 +87,11 @@ export function FindingDetail({
                 className="border-line flex flex-wrap justify-between gap-2 border-b pb-2"
               >
                 <span className="font-mono break-all">{member.key}</span>
-                <span className="text-muted">{CONTROL_LABELS[member.class]}</span>
+                <span className="text-muted-foreground">{CONTROL_LABELS[member.class]}</span>
               </li>
             ))}
           </ul>
-          <p className="text-muted text-sm">
+          <p className="text-muted-foreground text-sm">
             Signer classes use the Ed25519 curve check only. A multisig of Ed25519 keys is still
             Ed25519.
           </p>
@@ -106,7 +106,7 @@ export function FindingDetail({
         </p>
         <table className="w-full text-sm">
           <caption className="sr-only">Score factors in basis points</caption>
-          <thead className="text-muted text-left">
+          <thead className="text-muted-foreground text-left">
             <tr>
               <th scope="col" className="py-1 font-medium">
                 Factor
@@ -122,7 +122,7 @@ export function FindingDetail({
             <FactorRow label="Value factor" bp={factors.value_factor} />
           </tbody>
         </table>
-        <p className="text-muted text-sm">{VALUE_INPUT_LABELS[factors.value_input]}</p>
+        <p className="text-muted-foreground text-sm">{VALUE_INPUT_LABELS[factors.value_input]}</p>
         <p className="text-sm">
           Recomputed from the factors: <span className="font-mono">{formatScore(recomputed)}</span>.{' '}
           {matches
@@ -142,11 +142,11 @@ export function FindingDetail({
             >
               <p>{item.note}</p>
               <dl className="mt-2 grid grid-cols-[6rem_1fr] gap-x-4 gap-y-1">
-                <dt className="text-muted">RPC method</dt>
+                <dt className="text-muted-foreground">RPC method</dt>
                 <dd className="font-mono">{item.rpc_method}</dd>
-                <dt className="text-muted">Account</dt>
+                <dt className="text-muted-foreground">Account</dt>
                 <dd className="font-mono break-all">{item.account}</dd>
-                <dt className="text-muted">Slot</dt>
+                <dt className="text-muted-foreground">Slot</dt>
                 <dd className="font-mono tabular-nums">{item.slot.toLocaleString('en-US')}</dd>
               </dl>
             </li>
@@ -164,7 +164,8 @@ function FactorRow({ label, bp }: { readonly label: string; readonly bp: number 
         {label}
       </th>
       <td className="py-1 text-right">
-        {formatPercent(bp)} <span className="text-muted">({bp.toLocaleString('en-US')} bp)</span>
+        {formatPercent(bp)}{' '}
+        <span className="text-muted-foreground">({bp.toLocaleString('en-US')} bp)</span>
       </td>
     </tr>
   );

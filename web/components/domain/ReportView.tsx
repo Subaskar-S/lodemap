@@ -1,22 +1,26 @@
-import { AuthorityMap } from '@/components/domain/AuthorityMap';
+import { CommandPanel } from '@/components/domain/CommandPanel';
 import { CopyButton } from '@/components/domain/CopyButton';
 import { EvidenceProvider } from '@/components/domain/EvidenceProvider';
 import { ExportMenu } from '@/components/domain/ExportMenu';
-import { FindingsTable } from '@/components/domain/FindingsTable';
+import { KpiStrip } from '@/components/domain/KpiStrip';
 import { LimitationsPanel } from '@/components/domain/LimitationsPanel';
-import { ReportDashboard } from '@/components/domain/ReportDashboard';
+import { Panel } from '@/components/domain/Panel';
 import { PlanList } from '@/components/domain/PlanList';
 import { ReportMeta } from '@/components/domain/ReportMeta';
+import { ReportWorkspace } from '@/components/domain/ReportWorkspace';
 import { SignatureDependencies } from '@/components/domain/SignatureDependencies';
+import { Button } from '@/components/ui/button';
 import { explorerAddressUrl } from '@/lib/explorer';
-import { ROLE_LABELS, describeControl } from '@/lib/labels';
 import { keyStats } from '@/lib/report-stats';
-import { summarize } from '@/lib/summary';
 import type { DataMode } from '@/components/domain/ReportMeta';
 import type { Report } from '@/lib/generated/report';
+import type { CommandData } from '@/lib/page-context';
 import type { ReactNode } from 'react';
-
 interface ReportViewProps {
+  /** What the scan bar needs, loaded by the page on the server. */
+  readonly command: CommandData;
+  /** Smallest measured post-quantum signature, loaded by the page. `null` when unavailable. */
+  readonly smallestPq: { readonly name: string; readonly bytes: number } | null;
   readonly report: Report;
   readonly mode: DataMode;
   /** The data-mode banner for this page. Recorded and live pages use different ones. */
@@ -29,8 +33,10 @@ interface ReportViewProps {
   readonly findingBasePath?: string | undefined;
 }
 
-/** The whole report: summary, findings, plan, map and limitations. Shared by recorded and live pages. */
+/** The whole report as a dashboard: scan bar, key figures, filters, map, findings, plan, limits. */
 export function ReportView({
+  command,
+  smallestPq,
   report,
   mode,
   banner,
@@ -38,7 +44,6 @@ export function ReportView({
   lookAt,
   findingBasePath,
 }: ReportViewProps) {
-  const { top } = summarize(report.findings);
   const keys = keyStats(report);
   const explorer = explorerAddressUrl(report.target.address, report.target.cluster);
   return (
@@ -47,12 +52,16 @@ export function ReportView({
       formulaVersion={report.formula_version}
       findingBasePath={findingBasePath}
     >
-      <main id="main" className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-10">
+      <main
+        id="main"
+        className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-3 py-3 sm:px-4"
+      >
         {banner}
-        <header className="flex flex-col gap-3">
-          <p className="text-muted text-sm">{eyebrow}</p>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            <span className="font-mono text-lg break-all sm:text-2xl">{report.target.address}</span>
+        <CommandPanel data={command} />
+        <Panel>
+          <p className="text-muted-foreground text-sm">{eyebrow}</p>
+          <h1 className="font-mono text-lg font-semibold break-all sm:text-2xl">
+            {report.target.address}
           </h1>
           <ReportMeta
             cluster={report.target.cluster}
@@ -60,69 +69,60 @@ export function ReportView({
             slot={report.slot}
             formulaVersion={report.formula_version}
           />
-          <div className="no-print flex flex-wrap items-center gap-3">
+          <div className="no-print flex flex-wrap items-center gap-2">
             <CopyButton value={report.target.address} label="Copy address" />
             {explorer ? (
-              <a
-                href={explorer}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-line-strong hover:bg-bg inline-flex min-h-11 items-center rounded border px-3 text-xs sm:min-h-8 sm:px-2"
-              >
-                View on Solana Explorer
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              <Button asChild variant="outline" size="sm" className="h-9 sm:h-7">
+                <a href={explorer} target="_blank" rel="noopener noreferrer">
+                  View on Solana Explorer
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </Button>
             ) : null}
           </div>
-        </header>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_28rem]">
-          <div className="flex min-w-0 flex-col gap-12">
-            <section aria-labelledby="summary-title" className="flex flex-col gap-3">
-              <h2 id="summary-title" className="text-lg font-semibold">
-                Summary
-              </h2>
-              {top ? (
-                <>
-                  <p className="max-w-[60ch] text-lg">
-                    Highest finding: {ROLE_LABELS[top.authority.role].toLowerCase()},{' '}
-                    {describeControl(top.authority.control).toLowerCase()}.
-                  </p>
-                </>
-              ) : (
-                <p className="max-w-[60ch] text-lg">No authority was found in this scan.</p>
-              )}
-              <ReportDashboard findings={report.findings} keys={keys} />
-              <KeySummary keys={keys} />
-              {lookAt ? <p className="text-muted max-w-[60ch] text-sm">{lookAt}</p> : null}
-            </section>
-            <section aria-labelledby="findings-title" className="flex flex-col gap-4">
-              <h2 id="findings-title" className="text-lg font-semibold">
-                Findings
-              </h2>
-              <FindingsTable findings={report.findings} />
-            </section>
+          <KeySummary keys={keys} />
+          {lookAt ? <p className="text-muted-foreground max-w-[80ch] text-sm">{lookAt}</p> : null}
+        </Panel>
+        <KpiStrip
+          findings={report.findings}
+          keys={keys}
+          smallestPq={smallestPq}
+          slot={report.slot}
+          cluster={report.target.cluster}
+          mode={mode}
+        />
+        <ReportWorkspace target={report.target} findings={report.findings} />
+        <div className="grid gap-3 lg:grid-cols-3">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-2">
+            <Panel>
+              <section aria-labelledby="plan-title" className="flex flex-col gap-4">
+                <h2 id="plan-title" className="text-lg font-semibold">
+                  Migration plan
+                </h2>
+                <PlanList steps={report.plan} />
+              </section>
+            </Panel>
             {report.signature_dependencies.length > 0 ? (
-              <SignatureDependencies
-                dependencies={report.signature_dependencies}
-                cluster={report.target.cluster}
-              />
+              <Panel>
+                <SignatureDependencies
+                  dependencies={report.signature_dependencies}
+                  cluster={report.target.cluster}
+                />
+              </Panel>
             ) : null}
-            <section aria-labelledby="plan-title" className="flex flex-col gap-5">
-              <h2 id="plan-title" className="text-lg font-semibold">
-                Migration plan
-              </h2>
-              <PlanList steps={report.plan} />
-            </section>
           </div>
-          <div className="flex flex-col gap-8 lg:pt-1">
-            <AuthorityMap target={report.target} findings={report.findings} />
-            <ExportMenu
-              address={report.target.address}
-              cluster={report.target.cluster}
-              reportJson={JSON.stringify(report, null, 2)}
-              liveDownloads={mode === 'live'}
-            />
-            <LimitationsPanel limitations={report.limitations} />
+          <div className="flex min-w-0 flex-col gap-3">
+            <Panel>
+              <ExportMenu
+                address={report.target.address}
+                cluster={report.target.cluster}
+                reportJson={JSON.stringify(report, null, 2)}
+                liveDownloads={mode === 'live'}
+              />
+            </Panel>
+            <Panel>
+              <LimitationsPanel limitations={report.limitations} />
+            </Panel>
           </div>
         </div>
       </main>

@@ -10,7 +10,7 @@ function Cell({ fit }: { readonly fit: FormatFit }) {
       <span className="block">
         <FitBadge fit={fit} />
       </span>
-      <span className="text-muted font-mono text-xs tabular-nums">
+      <span className="text-muted-foreground font-mono text-xs tabular-nums">
         {formatHeadroom(fit.headroom)}
       </span>
     </td>
@@ -31,7 +31,7 @@ export function FitTableView({
         <caption className="sr-only">
           Transaction size and fit per scheme and model, for each transaction format.
         </caption>
-        <thead className="border-line text-muted border-b">
+        <thead className="border-line text-muted-foreground border-b">
           <tr>
             <th scope="col" className="px-4 py-3 font-medium">
               Scheme

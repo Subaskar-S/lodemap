@@ -5,8 +5,7 @@ import {
   MAP_SIZE,
   RING_LEVELS,
   RING_RADIUS,
-  ringLabelDegrees,
-  ringPoint,
+  placeRingLabels,
   SATELLITE_RADIUS,
   TARGET_RADIUS,
   layoutNodes,
@@ -40,7 +39,7 @@ const NODE_DELAY = [
 ] as const;
 
 const COLOUR: Readonly<Record<RiskLevel, string>> = {
-  none: 'text-muted',
+  none: 'text-muted-foreground',
   low: 'text-risk-low',
   elevated: 'text-risk-elevated',
   high: 'text-risk-critical',
@@ -72,6 +71,8 @@ interface AuthorityMapViewProps {
   readonly onSelect?: (findingId: string) => void;
   /** Heading above the map. Defaults to "Authority map". */
   readonly title?: string;
+  /** Set to `false` when the page already shows the heading. The map keeps it for screen readers. */
+  readonly showTitle?: boolean;
 }
 
 /**
@@ -80,27 +81,40 @@ interface AuthorityMapViewProps {
  * all markers have the same size and the caption says so. Small dots around a marker are the
  * signer keys of a multisig. With `onSelect`, each marker is a keyboard-operable button.
  */
-export function AuthorityMapView({ target, findings, onSelect, title }: AuthorityMapViewProps) {
+export function AuthorityMapView({
+  target,
+  findings,
+  onSelect,
+  title,
+  showTitle = true,
+}: AuthorityMapViewProps) {
   const nodes = layoutNodes(findings);
   const showRoles = findings.length <= ROLE_LABELS_UP_TO;
   const anySized = nodes.some((node) => node.sizedByValue);
   const anyMultisig = findings.some((f) => f.authority.control.class === 'spl-multisig');
   const summary = summariseMap(findings);
+  const ringLabels = placeRingLabels(nodes, showRoles ? 120 : 56);
   const interactive = onSelect !== undefined;
 
   return (
     <figure className="flex flex-col gap-3" aria-labelledby="map-title">
-      <figcaption id="map-title" className="text-lg font-semibold">
+      <figcaption id="map-title" className={showTitle ? 'text-lg font-semibold' : 'sr-only'}>
         {title ?? 'Authority map'}
       </figcaption>
       <svg
         viewBox={`0 0 ${String(MAP_SIZE)} ${String(MAP_SIZE)}`}
         role={interactive ? 'group' : 'img'}
         aria-label={`Authority map of ${target.address}. ${summary}`}
-        className="border-line bg-panel h-auto w-full rounded border"
+        className="bg-background border-line h-auto w-full rounded-md border"
       >
+        <path
+          d={`M${String(MAP_CENTRE)} 8V${String(MAP_SIZE - 8)}M8 ${String(MAP_CENTRE)}H${String(MAP_SIZE - 8)}`}
+          className="stroke-line"
+          strokeWidth={1}
+          aria-hidden="true"
+        />
         {RING_LEVELS.map((level, index) => {
-          const label = ringPoint(level, ringLabelDegrees(nodes, level));
+          const label = ringLabels[level];
           return (
             <g key={level}>
               <circle
@@ -116,7 +130,7 @@ export function AuthorityMapView({ target, findings, onSelect, title }: Authorit
                 x={label.x}
                 y={label.y + 5}
                 textAnchor="middle"
-                className="fill-muted stroke-panel stroke-4 [paint-order:stroke]"
+                className="fill-muted-foreground stroke-background stroke-4 [paint-order:stroke]"
                 fontSize={15}
                 aria-hidden="true"
               >
@@ -187,22 +201,13 @@ export function AuthorityMapView({ target, findings, onSelect, title }: Authorit
                 strokeWidth={3}
               />
               <circle r={node.radius + 10} className="fill-transparent" />
-              {node.level === 'high' || node.level === 'elevated' ? (
-                <path d={markerPath(node.level, node.radius)} fill="currentColor" />
-              ) : (
-                <path
-                  d={markerPath(node.level, node.radius)}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={3}
-                />
-              )}
+              <path d={markerPath(node.level, node.radius)} fill="currentColor" />
               <text
                 x={labelX(node.x, node.radius)}
                 y={node.radius + 22}
                 textAnchor={labelAnchor(node.x)}
                 fontSize={showRoles ? 16 : 13}
-                className="fill-text stroke-panel pointer-events-none stroke-4 [paint-order:stroke]"
+                className="fill-text stroke-background pointer-events-none stroke-4 [paint-order:stroke]"
               >
                 {showRoles ? role : shortId(finding.id)}
               </text>
@@ -240,7 +245,7 @@ export function AuthorityMapView({ target, findings, onSelect, title }: Authorit
         })}
       </svg>
       <p className="text-sm">{summary}</p>
-      <p className="text-muted text-sm">
+      <p className="text-muted-foreground text-sm">
         {anySized
           ? 'Marker size follows the balance that was read, in steps of 1, 10, 100 and 1,000 SOL.'
           : 'All markers have the same size because no balance was read for these authorities.'}

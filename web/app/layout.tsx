@@ -44,8 +44,8 @@ export default async function RootLayout({ children }: { readonly children: Reac
         </a>
         <SiteHeader />
         {children}
-        <footer className="border-line text-muted no-print mt-24 border-t py-8 text-sm">
-          <p className="mx-auto max-w-6xl px-6">
+        <footer className="border-border bg-card text-muted-foreground no-print mt-3 border-t py-4 text-sm">
+          <p className="mx-auto w-full max-w-[1440px] px-3 sm:px-4">
             Lodemap is open source (Apache-2.0), read-only, and never asks for a private key. A
             score describes how an authority is controlled. It does not claim that any quantum
             computer can break Ed25519 today.

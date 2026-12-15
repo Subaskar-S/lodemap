@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageShell } from '@/components/domain/PageShell';
 import { RiskBadge } from '@/components/domain/RiskBadge';
 import { findExample } from '@/lib/examples';
 import { ROLE_LABELS, VALUE_INPUT_LABELS } from '@/lib/labels';
@@ -23,10 +24,10 @@ export default function MethodPage() {
   const finding = example?.report.findings[0];
 
   return (
-    <main id="main" className="mx-auto flex max-w-4xl flex-col gap-14 px-6 py-10">
+    <PageShell contentClassName="max-w-4xl gap-14">
       <header className="flex max-w-[68ch] flex-col gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">Method</h1>
-        <p className="text-muted text-lg">
+        <p className="text-muted-foreground text-lg">
           A score ranks authorities for review. It does not predict an attack, and no quantum
           computer is known to break Ed25519 today.
         </p>
@@ -46,19 +47,19 @@ export default function MethodPage() {
         </p>
         <dl className="grid max-w-[68ch] gap-x-8 gap-y-4 text-sm sm:grid-cols-[10rem_1fr]">
           <dt className="font-semibold">Role weight</dt>
-          <dd className="text-muted">
+          <dd className="text-muted-foreground">
             How much damage a compromised key can do in that role. An upgrade authority can replace
             a program&apos;s code. A freeze authority cannot take funds. These weights are judgement
             calls, not measurements.
           </dd>
           <dt className="font-semibold">Control factor</dt>
-          <dd className="text-muted">
+          <dd className="text-muted-foreground">
             How directly one Ed25519 key controls the authority. A program-derived address has no
             private key, but control passes to a program, so it is scored as indirect risk and never
             as safe. A multisig of Ed25519 keys is still Ed25519.
           </dd>
           <dt className="font-semibold">Value factor</dt>
-          <dd className="text-muted">
+          <dd className="text-muted-foreground">
             The balance at stake, when one was read. When the role does not depend on a balance, or
             the balance was not read, the report says so and uses a fixed factor.
           </dd>
@@ -91,7 +92,7 @@ export default function MethodPage() {
           <div className="border-line bg-panel max-w-xl overflow-x-auto rounded border">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Factors of one finding and the score they give</caption>
-              <thead className="border-line text-muted border-b">
+              <thead className="border-line text-muted-foreground border-b">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">
                     Factor
@@ -137,7 +138,7 @@ export default function MethodPage() {
             basis points, which is <span className="font-mono">{formatScore(finding.score)}</span>{' '}
             on the display scale. <RiskBadge scoreBp={finding.score} />
           </p>
-          <p className="text-muted max-w-[68ch] text-sm">
+          <p className="text-muted-foreground max-w-[68ch] text-sm">
             {VALUE_INPUT_LABELS[finding.factors.value_input]}
           </p>
         </section>
@@ -211,11 +212,11 @@ export default function MethodPage() {
                 {source.name}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <span className="text-muted block">{source.supports}</span>
+              <span className="text-muted-foreground block">{source.supports}</span>
             </li>
           ))}
         </ul>
-        <p className="text-muted max-w-[68ch] text-sm">
+        <p className="text-muted-foreground max-w-[68ch] text-sm">
           Every source is recorded with the date it was read in{' '}
           <a
             href={repoPath('docs/sources.md')}
@@ -229,6 +230,6 @@ export default function MethodPage() {
           .
         </p>
       </section>
-    </main>
+    </PageShell>
   );
 }

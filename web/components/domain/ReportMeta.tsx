@@ -45,7 +45,7 @@ export function ReportMeta({ cluster, mode, slot, formulaVersion }: ReportMetaPr
       <span className="border-line-strong inline-block rounded-sm border px-2 py-0.5 text-xs font-medium">
         RPC: {mode === 'recorded' ? 'none, replay' : 'default'}
       </span>
-      <span className="text-muted">
+      <span className="text-muted-foreground">
         Slot <span className="font-mono tabular-nums">{slot.toLocaleString('en-US')}</span>, formula{' '}
         {formulaVersion}
       </span>

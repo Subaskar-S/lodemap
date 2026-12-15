@@ -85,7 +85,7 @@ export function ScanProblem({ problem, address, cluster }: ScanProblemProps) {
         {message.title}
       </h1>
       <p className="max-w-[60ch]">{message.body}</p>
-      <p className="text-muted font-mono text-sm break-all">{address}</p>
+      <p className="text-muted-foreground font-mono text-sm break-all">{address}</p>
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {message.retry ? (
           <li>

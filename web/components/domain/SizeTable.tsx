@@ -9,7 +9,7 @@ export function SizeTable({ rows }: { readonly rows: readonly SizeRow[] }) {
         <caption className="sr-only">
           Measured public key and signature sizes of each scheme, compared with its standard.
         </caption>
-        <thead className="border-line text-muted border-b">
+        <thead className="border-line text-muted-foreground border-b">
           <tr>
             <th scope="col" className="px-4 py-3 font-medium">
               Scheme
@@ -33,7 +33,7 @@ export function SizeTable({ rows }: { readonly rows: readonly SizeRow[] }) {
             <tr key={row.scheme} className="border-line border-b last:border-b-0">
               <th scope="row" className="px-4 py-3 font-medium">
                 {row.name}
-                <span className="text-muted block text-xs font-normal">
+                <span className="text-muted-foreground block text-xs font-normal">
                   {row.status === 'final' ? 'Final standard' : 'Draft standard'}
                 </span>
               </th>
@@ -45,7 +45,7 @@ export function SizeTable({ rows }: { readonly rows: readonly SizeRow[] }) {
               </td>
               <td className="px-4 py-3">
                 {row.standard}
-                <span className="text-muted block font-mono text-xs">
+                <span className="text-muted-foreground block font-mono text-xs">
                   {formatBytes(row.expected_public_key_len)} key,{' '}
                   {formatBytes(row.expected_signature_len)} signature
                 </span>

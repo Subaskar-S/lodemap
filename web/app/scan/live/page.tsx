@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { PageShell } from '@/components/domain/PageShell';
 import { LiveDataBanner } from '@/components/domain/LiveDataBanner';
 import { DataModeBanner } from '@/components/domain/DataModeBanner';
 import { ReportView } from '@/components/domain/ReportView';
+import { loadCommandData, loadSmallestPq } from '@/lib/page-context';
 import { ScanProblem } from '@/components/domain/ScanProblem';
 import { checkAddress } from '@/lib/address';
 import { apiBaseUrl, apiToken, parseCluster, scanLive } from '@/lib/api';
@@ -24,7 +26,7 @@ export default async function LiveScanPage({ searchParams }: PageProps) {
   const check = checkAddress(first(query.address) ?? '');
   if (!check.ok) {
     return (
-      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-4 px-6 py-10">
+      <PageShell contentClassName="max-w-3xl gap-4">
         <h1 className="text-xl font-semibold">This is not a Solana address</h1>
         <p role="alert" className="max-w-[60ch]">
           {check.reason}
@@ -34,7 +36,7 @@ export default async function LiveScanPage({ searchParams }: PageProps) {
             Enter another address
           </Link>
         </p>
-      </main>
+      </PageShell>
     );
   }
   const outcome = await scanLive(
@@ -43,14 +45,16 @@ export default async function LiveScanPage({ searchParams }: PageProps) {
   );
   if (outcome.kind !== 'ok') {
     return (
-      <main id="main" className="mx-auto flex max-w-3xl flex-col gap-4 px-6 py-10">
+      <PageShell contentClassName="max-w-3xl gap-4">
         <ScanProblem problem={outcome} address={check.address} cluster={cluster} />
-      </main>
+      </PageShell>
     );
   }
   const { report, mode } = outcome;
   return (
     <ReportView
+      command={loadCommandData()}
+      smallestPq={loadSmallestPq()}
       report={report}
       mode={mode}
       eyebrow={mode === 'live' ? 'Live scan' : 'Scan answered from recorded data'}

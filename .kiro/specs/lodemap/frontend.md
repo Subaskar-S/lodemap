@@ -190,3 +190,13 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 - Axe reports no serious or critical issues on all routes. Lighthouse budgets met.
 - Works fully with keyboard only. Works in print and grayscale.
 - Recorded and live data are never confusable.
+
+## 10. Dashboard revision (15 Dec 2026)
+
+Decided with the maintainer after the first review. This section changes sections 2 and 4 where they differ.
+
+- Dark is the default theme, with the tokens in section 2. A single icon button cycles dark, light and system. Print stays light.
+- Every block sits in a framed panel (`--panel` fill, `--border` line, 1 px). Controls use `--border-strong`. Spacing between panels is `gap-3`. The page is full width up to 1440 px.
+- Report layout: scan bar, four key figures (top risk score, authorities found, smallest measured PQ signature, snapshot slot), a 260 px filter rail (severity and basis with counts), the authority map (7 of 12 columns, with a ring and table switch) and the findings table (5 of 12). The zones stack below 1280 px.
+- Severity shapes: triangle (high), diamond (elevated), square (low). The label "High" is the engine's word and stays.
+- Components come from shadcn/ui, restyled to the tokens. Parts that need inline styles are replaced (ADR 0011).

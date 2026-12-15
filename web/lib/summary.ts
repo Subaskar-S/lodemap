@@ -19,17 +19,3 @@ export function summarize(findings: readonly Finding[]): ReportSummaryData {
   }
   return { counts, top };
 }
-
-/** Number of findings per basis. `observed` was seen on-chain, `heuristic` was inferred. */
-export function basisCounts(findings: readonly Finding[]): {
-  readonly observed: number;
-  readonly heuristic: number;
-} {
-  let observed = 0;
-  let heuristic = 0;
-  for (const finding of findings) {
-    if (finding.basis === 'observed') observed += 1;
-    else heuristic += 1;
-  }
-  return { observed, heuristic };
-}

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { DataModeBanner } from '@/components/domain/DataModeBanner';
 import { ReportView } from '@/components/domain/ReportView';
+import { loadCommandData, loadSmallestPq } from '@/lib/page-context';
 import { findExample, listExamples } from '@/lib/examples';
 import type { Metadata } from 'next';
 
@@ -25,6 +26,8 @@ export default async function ScanPage({ params }: PageProps) {
   const { report } = example;
   return (
     <ReportView
+      command={loadCommandData()}
+      smallestPq={loadSmallestPq()}
       report={report}
       mode="recorded"
       eyebrow={example.title}
