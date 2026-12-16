@@ -127,3 +127,17 @@ test('the first paint never fades from the wrong theme', async ({ page }) => {
   const colours = await page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen]);
   expect(colours).toEqual(['rgb(10, 27, 31)']);
 });
+
+test('the PQ lab compares the schemes in cards and shows one model at a time', async ({ page }) => {
+  await page.goto('/lab');
+  await expect(page.getByRole('group', { name: 'Falcon-512 (draft)' })).toContainText(
+    'Smallest signature',
+  );
+  await expect(page.getByRole('group', { name: 'Ed25519' })).toContainText(
+    'Today, not post-quantum',
+  );
+  await expect(page.getByRole('heading', { name: /^Model A:/ })).toBeVisible();
+  await page.getByRole('tab', { name: 'Model C' }).click();
+  await expect(page.getByRole('heading', { name: /^Model C:/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Model A:/ })).toHaveCount(0);
+});

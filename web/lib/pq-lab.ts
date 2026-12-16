@@ -93,3 +93,63 @@ export function smallestPqSignature(
   }
   return best;
 }
+
+/** What a scheme is best at among the post-quantum schemes in the recorded data. */
+export type Highlight = 'smallest-signature' | 'smallest-key' | 'fastest-verify' | 'fastest-sign';
+
+/** Badge text of each highlight. */
+export const HIGHLIGHT_LABELS: Readonly<Record<Highlight, string>> = {
+  'smallest-signature': 'Smallest signature',
+  'smallest-key': 'Smallest public key',
+  'fastest-verify': 'Fastest to verify',
+  'fastest-sign': 'Fastest to sign',
+};
+
+/** The scheme with the one lowest value, or `undefined` when nothing is measured or two tie. */
+function uniqueLowest(
+  entries: readonly { readonly scheme: Scheme; readonly value: number }[],
+): Scheme | undefined {
+  if (entries.length === 0) return undefined;
+  const lowest = Math.min(...entries.map((entry) => entry.value));
+  const winners = entries.filter((entry) => entry.value === lowest);
+  return winners.length === 1 ? winners[0]?.scheme : undefined;
+}
+
+/**
+ * Highlights per scheme, computed from the recorded data and never written by hand. Ed25519 is the
+ * baseline and does not compete. A highlight needs one clear winner, so a tie gives none. Timing
+ * highlights need a timing for every post-quantum scheme and a release build.
+ */
+export function schemeHighlights(data: LabData): Map<Scheme, Highlight[]> {
+  const result = new Map<Scheme, Highlight[]>();
+  const add = (scheme: Scheme | undefined, highlight: Highlight) => {
+    if (scheme === undefined) return;
+    result.set(scheme, [...(result.get(scheme) ?? []), highlight]);
+  };
+  const pq = data.sizes.filter((row) => row.scheme !== 'ed25519');
+  add(
+    uniqueLowest(pq.map((row) => ({ scheme: row.scheme, value: row.signature_len }))),
+    'smallest-signature',
+  );
+  add(
+    uniqueLowest(pq.map((row) => ({ scheme: row.scheme, value: row.public_key_len }))),
+    'smallest-key',
+  );
+  const timings = pq.map((row) => ({ scheme: row.scheme, bench: benchRowFor(data, row.scheme) }));
+  const complete = timings.every((timing) => timing.bench !== undefined);
+  if (data.bench && data.bench.build !== 'debug' && complete && timings.length > 0) {
+    add(
+      uniqueLowest(
+        timings.map((t) => ({ scheme: t.scheme, value: t.bench?.verify.median_ns ?? Infinity })),
+      ),
+      'fastest-verify',
+    );
+    add(
+      uniqueLowest(
+        timings.map((t) => ({ scheme: t.scheme, value: t.bench?.sign.median_ns ?? Infinity })),
+      ),
+      'fastest-sign',
+    );
+  }
+  return result;
+}

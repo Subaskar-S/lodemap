@@ -8,3 +8,12 @@ export function formatBytes(bytes: number): string {
   }
   return `${bytes.toLocaleString('en-US')} B`;
 }
+
+/** Signature size as a multiple of the baseline, with one decimal, using integer math. */
+export function multipleOf(value: number, baseline: number): string {
+  if (!Number.isInteger(value) || !Number.isInteger(baseline) || baseline <= 0) {
+    throw new RangeError('value and baseline must be integers and the baseline positive');
+  }
+  const tenths = Math.round((value * 10) / baseline);
+  return `${String(Math.floor(tenths / 10))}.${String(tenths % 10)}x`;
+}

@@ -1,4 +1,6 @@
+'use client';
 import { FitBadge } from '@/components/domain/FitBadge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatBytes } from '@/lib/format';
 import {
   MODEL_INFO,
@@ -53,25 +55,41 @@ export function ByteBudget({ data, table }: ByteBudgetProps) {
         </section>
       ) : null}
 
-      {MODEL_ORDER.map((model) => (
-        <section key={model} aria-labelledby={`budget-${model}`} className="flex flex-col gap-3">
-          <h3 id={`budget-${model}`} className="font-semibold">
-            Model {MODEL_INFO[model].letter}: {MODEL_INFO[model].description}
-          </h3>
-          <ul className="flex flex-col gap-4">
-            {rowsForModel(table, model).map((row) => (
-              <BudgetRow
-                key={row.scheme}
-                data={data}
-                row={row}
-                axisMax={axisMax}
-                legacyLimit={legacyLimit}
-                v1Limit={v1Limit}
-              />
+      <Tabs defaultValue={MODEL_ORDER[0] ?? 'signature-only'} className="gap-4">
+        <div className="flex flex-col gap-2">
+          <p id="model-label" className="font-medium">
+            Where would a post-quantum signature and key go?
+          </p>
+          <TabsList aria-labelledby="model-label" className="flex-wrap">
+            {MODEL_ORDER.map((model) => (
+              <TabsTrigger key={model} value={model}>
+                Model {MODEL_INFO[model].letter}
+              </TabsTrigger>
             ))}
-          </ul>
-        </section>
-      ))}
+          </TabsList>
+        </div>
+        {MODEL_ORDER.map((model) => (
+          <TabsContent key={model} value={model}>
+            <section aria-labelledby={`budget-${model}`} className="flex flex-col gap-3">
+              <h3 id={`budget-${model}`} className="font-semibold">
+                Model {MODEL_INFO[model].letter}: {MODEL_INFO[model].description}
+              </h3>
+              <ul className="flex flex-col gap-4">
+                {rowsForModel(table, model).map((row) => (
+                  <BudgetRow
+                    key={row.scheme}
+                    data={data}
+                    row={row}
+                    axisMax={axisMax}
+                    legacyLimit={legacyLimit}
+                    v1Limit={v1Limit}
+                  />
+                ))}
+              </ul>
+            </section>
+          </TabsContent>
+        ))}
+      </Tabs>
     </div>
   );
 }

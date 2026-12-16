@@ -1,6 +1,7 @@
 import { PageShell } from '@/components/domain/PageShell';
 import { BenchTable } from '@/components/domain/BenchTable';
 import { PqLabExplorer } from '@/components/domain/PqLabExplorer';
+import { SchemeCards } from '@/components/domain/SchemeCards';
 import { SizeTable } from '@/components/domain/SizeTable';
 import { loadRecordedLab } from '@/lib/pq-lab-data';
 import type { Metadata } from 'next';
@@ -33,6 +34,12 @@ export default function LabPage() {
         </div>
       </header>
 
+      <section aria-labelledby="cards-title" className="flex flex-col gap-4">
+        <h2 id="cards-title" className="text-xl font-semibold">
+          The schemes at a glance
+        </h2>
+        <SchemeCards data={data} recordedOn={recordedOn} />
+      </section>
       <section aria-labelledby="sizes-title" className="flex flex-col gap-4">
         <h2 id="sizes-title" className="text-xl font-semibold">
           Measured sizes
