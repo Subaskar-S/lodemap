@@ -44,6 +44,8 @@ export function ReportWorkspace({ target, findings }: ReportWorkspaceProps) {
           </p>
         </div>
       ) : null}
+      {/* The sticky filters and inspector live in their own grid, so they stop at its end and
+          never slide over the findings card below. */}
       <div className="grid gap-3 xl:grid-cols-[260px_minmax(0,1fr)_26rem]">
         <FacetRail
           counts={facetCounts(findings)}
@@ -58,22 +60,22 @@ export function ReportWorkspace({ target, findings }: ReportWorkspaceProps) {
         <div className="hidden min-w-0 xl:block">
           {wide ? <AuthorityInspector finding={active} /> : null}
         </div>
-        <Card className="min-w-0 xl:col-span-3">
-          <CardHeader>
-            <CardTitle className="text-base">Findings and evidence</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <FindingsTable
-              findings={shown}
-              total={findings.length}
-              selectedId={highlightId}
-              onReset={() => {
-                setFacets(ALL_FACETS);
-              }}
-            />
-          </CardContent>
-        </Card>
       </div>
+      <Card className="min-w-0">
+        <CardHeader>
+          <CardTitle className="text-base">Findings and evidence</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <FindingsTable
+            findings={shown}
+            total={findings.length}
+            selectedId={highlightId}
+            onReset={() => {
+              setFacets(ALL_FACETS);
+            }}
+          />
+        </CardContent>
+      </Card>
     </div>
   );
 }
