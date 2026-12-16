@@ -79,7 +79,7 @@ Done:
   Open (need the maintainer):
 - 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
 - 7.6 Demo video.
-- First run of the Action on GitHub, and a check that a stranger can reproduce the demo in under 10 minutes on a clean machine.
+- A check that a stranger can reproduce the demo in under 10 minutes on a clean machine. The first run of the Action on GitHub is done (16 Dec 2026): it failed once on an empty `rpc-url`, was fixed with a regression test, and then succeeded and uploaded SARIF.
 
 ## Phase 8 (in progress)
 
