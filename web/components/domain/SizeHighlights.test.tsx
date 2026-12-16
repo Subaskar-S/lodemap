@@ -2,7 +2,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { SizeHighlights, multipleOf } from '@/components/domain/SizeHighlights';
+import { SizeHighlights } from '@/components/domain/SizeHighlights';
+import { multipleOf } from '@/lib/format';
 import { loadRecordedLab } from '@/lib/pq-lab-data';
 
 describe('multipleOf', () => {

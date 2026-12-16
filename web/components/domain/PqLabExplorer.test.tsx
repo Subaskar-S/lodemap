@@ -15,11 +15,28 @@ describe('PqLabExplorer', () => {
     expect(screen.getByRole('note').textContent).toContain('not a Solana specification');
   });
 
-  it('shows all three models and the baseline', () => {
+  it('shows the baseline and a tab for each of the three models', () => {
     render(<PqLabExplorer data={data} />);
     expect(screen.getByRole('heading', { name: /Today: Ed25519/ })).toBeTruthy();
     for (const letter of ['A', 'B', 'C']) {
-      expect(screen.getByRole('heading', { name: new RegExp(`^Model ${letter}:`) })).toBeTruthy();
+      expect(screen.getByRole('tab', { name: `Model ${letter}` })).toBeTruthy();
+    }
+  });
+  it('shows one model at a time and switches with the tabs', async () => {
+    const user = userEvent.setup();
+    render(<PqLabExplorer data={data} />);
+    expect(screen.getByRole('heading', { name: /^Model A:/ })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /^Model B:/ })).toBeNull();
+    await user.click(screen.getByRole('tab', { name: 'Model B' }));
+    expect(screen.getByRole('heading', { name: /^Model B:/ })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /^Model A:/ })).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Model B' }).getAttribute('aria-selected')).toBe('true');
+  });
+  it('still lists every model in the table behind the chart', () => {
+    render(<PqLabExplorer data={data} />);
+    const table = screen.getByRole('table');
+    for (const letter of ['A', 'B', 'C']) {
+      expect(within(table).getAllByText(letter).length).toBeGreaterThan(0);
     }
   });
 

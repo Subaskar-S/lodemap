@@ -9,6 +9,7 @@ import {
   formatHeadroom,
   percentOf,
   rowsForModel,
+  schemeHighlights,
   schemeName,
   smallestPqSignature,
 } from '@/lib/pq-lab';
@@ -114,5 +115,49 @@ describe('smallestPqSignature', () => {
 
   it('is null without a post-quantum row', () => {
     expect(smallestPqSignature([])).toBeNull();
+  });
+});
+describe('schemeHighlights', () => {
+  it('gives the recorded data one winner per criterion', () => {
+    const highlights = schemeHighlights(data);
+    expect(highlights.get('falcon512')).toEqual([
+      'smallest-signature',
+      'fastest-verify',
+      'fastest-sign',
+    ]);
+    expect(highlights.get('slh-dsa-sha2-128s')).toEqual(['smallest-key']);
+    expect(highlights.get('ml-dsa44')).toBeUndefined();
+  });
+  it('agrees with the recorded numbers', () => {
+    const verify = (scheme: 'ml-dsa44' | 'falcon512') =>
+      benchRowFor(data, scheme)?.verify.median_ns ?? 0;
+    expect(verify('falcon512')).toBeLessThan(verify('ml-dsa44'));
+  });
+  it('never gives the baseline a highlight', () => {
+    expect(schemeHighlights(data).has('ed25519')).toBe(false);
+  });
+  it('gives no highlight to a tie', () => {
+    const tied = {
+      ...data,
+      sizes: data.sizes.map((row) =>
+        row.scheme === 'falcon512' ? { ...row, signature_len: 2420 } : row,
+      ),
+    };
+    const highlights = schemeHighlights(tied);
+    expect(highlights.get('falcon512')).not.toContain('smallest-signature');
+    expect(highlights.get('ml-dsa44')).toBeUndefined();
+  });
+  it('gives no timing highlight from a debug build', () => {
+    if (!data.bench) throw new Error('fixture has no timings');
+    const debug = { ...data, bench: { ...data.bench, build: 'debug' as const } };
+    const all = [...schemeHighlights(debug).values()].flat();
+    expect(all).not.toContain('fastest-verify');
+    expect(all).not.toContain('fastest-sign');
+    expect(all).toContain('smallest-signature');
+  });
+  it('gives no timing highlight without timings', () => {
+    const withoutBench = { ...data, bench: null };
+    const all = [...schemeHighlights(withoutBench).values()].flat();
+    expect(all).toEqual(['smallest-signature', 'smallest-key']);
   });
 });

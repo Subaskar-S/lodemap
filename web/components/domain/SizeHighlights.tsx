@@ -1,17 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useId, useState } from 'react';
-import { formatBytes } from '@/lib/format';
+import { formatBytes, multipleOf } from '@/lib/format';
 import type { SizeRow } from '@/lib/generated/pq-lab';
-
-/** Signature size as a multiple of the baseline, with one decimal, using integer math. */
-export function multipleOf(value: number, baseline: number): string {
-  if (!Number.isInteger(value) || !Number.isInteger(baseline) || baseline <= 0) {
-    throw new RangeError('value and baseline must be integers and the baseline positive');
-  }
-  const tenths = Math.round((value * 10) / baseline);
-  return `${String(Math.floor(tenths / 10))}.${String(tenths % 10)}x`;
-}
 
 type LimitChoice = 'legacy' | 'v1';
 
