@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { EvidenceProvider } from '@/components/domain/EvidenceProvider';
 import { FindingsTable } from '@/components/domain/FindingsTable';
+import tokenReport from '@/fixtures/token-2022-mint.report.json';
 import usdcReport from '@/fixtures/token-mint-multisig.report.json';
 import { parseReport } from '@/lib/report';
 
@@ -53,5 +54,45 @@ describe('FindingsTable', () => {
       </EvidenceProvider>,
     );
     expect(screen.getByText(/No authority was found/)).toBeTruthy();
+  });
+
+  describe('identical findings', () => {
+    const token = parseReport(tokenReport);
+    function setupToken(selectedId?: string) {
+      render(
+        <EvidenceProvider findings={token.findings} formulaVersion={token.formula_version}>
+          <FindingsTable
+            findings={token.findings}
+            total={token.findings.length}
+            onReset={vi.fn()}
+            selectedId={selectedId}
+          />
+        </EvidenceProvider>,
+      );
+    }
+    it('folds nine identical extension authorities into one row until it is opened', async () => {
+      const user = userEvent.setup();
+      setupToken();
+      const table = screen.getByRole('table', { hidden: true });
+      // Header, the mint authority, the group row and the freeze authority.
+      expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(4);
+      const toggle = within(table).getByRole('button', {
+        name: 'Show 9 extension authority findings',
+        hidden: true,
+      });
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      await user.click(toggle);
+      expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(13);
+      expect(
+        within(table)
+          .getByRole('button', { name: 'Hide 9 extension authority findings', hidden: true })
+          .getAttribute('aria-expanded'),
+      ).toBe('true');
+    });
+    it('opens the group that holds the selected finding', () => {
+      setupToken('LODE-EXT-004');
+      const table = screen.getByRole('table', { hidden: true });
+      expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(13);
+    });
   });
 });

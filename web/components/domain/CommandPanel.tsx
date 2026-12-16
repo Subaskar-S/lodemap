@@ -14,9 +14,14 @@ const TITLE = 'Scan a Solana address for post-quantum risk';
 interface CommandPanelProps {
   readonly data: CommandData;
   readonly asHeading?: boolean;
+  /**
+   * Hides the read-only note and the sample links on phones, so a report's result starts higher on
+   * the screen. They come back from the `sm` breakpoint up.
+   */
+  readonly compact?: boolean;
 }
 
-export function CommandPanel({ data, asHeading = false }: CommandPanelProps) {
+export function CommandPanel({ data, asHeading = false, compact = false }: CommandPanelProps) {
   const { liveEnabled, recordedPaths, samples } = data;
   return (
     <Card className="no-print">
@@ -27,10 +32,15 @@ export function CommandPanel({ data, asHeading = false }: CommandPanelProps) {
           ) : (
             <p className="text-lg font-semibold tracking-tight">{TITLE}</p>
           )}
-          <p className="text-muted-foreground text-sm">Read-only RPC. Nothing is signed or sent.</p>
+          <p className={`text-muted-foreground text-sm ${compact ? 'hidden sm:block' : ''}`}>
+            Read-only RPC. Nothing is signed or sent.
+          </p>
         </div>
         <AddressInput recordedPaths={recordedPaths} liveEnabled={liveEnabled} />
-        <nav aria-label="Recorded sample reports" className="flex flex-wrap items-center gap-2">
+        <nav
+          aria-label="Recorded sample reports"
+          className={`flex-wrap items-center gap-2 ${compact ? 'hidden sm:flex' : 'flex'}`}
+        >
           <span className="text-muted-foreground text-sm">Recorded samples:</span>
           {samples.map((sample) => (
             <Button key={sample.id} asChild variant="outline" size="sm" className="h-9 sm:h-7">

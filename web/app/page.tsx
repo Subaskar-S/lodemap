@@ -67,7 +67,7 @@ export default function HomePage() {
           </Panel>
         ) : null}
         <Panel className="min-w-0 xl:col-span-5">
-          <section aria-labelledby="examples-title" className="flex flex-col gap-3">
+          <section aria-labelledby="examples-title" className="flex flex-1 flex-col gap-3">
             <h2 id="examples-title" className="text-base font-semibold">
               Open a recorded report
             </h2>
@@ -75,15 +75,15 @@ export default function HomePage() {
               Real accounts, read from mainnet-beta on 12 to 14 December 2026 and replayed offline.
               Accounts are described by address and facts only.
             </p>
-            <ul className="divide-border divide-y">
+            <ul className="divide-border flex flex-1 flex-col divide-y">
               {examples.map((example) => {
                 const { top } = summarize(example.report.findings);
                 const keys = keyStats(example.report);
                 return (
-                  <li key={example.id}>
+                  <li key={example.id} className="flex flex-1">
                     <Link
                       href={`/scan/${example.id}`}
-                      className="hover:bg-muted hover:border-primary active:bg-accent flex flex-col gap-1 border-l-2 border-transparent px-2 py-3"
+                      className="hover:bg-muted hover:border-primary active:bg-accent flex w-full flex-col justify-center gap-1 border-l-2 border-transparent px-2 py-3"
                     >
                       <span className="flex items-start justify-between gap-3">
                         <span className="font-medium">{example.title}</span>

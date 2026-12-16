@@ -101,7 +101,9 @@ export function FindingDetail({
             <FactorRow label="Value factor" bp={factors.value_factor} />
           </tbody>
         </table>
-        <p className="text-muted-foreground text-sm">{VALUE_INPUT_LABELS[factors.value_input]}</p>
+        <p className="text-muted-foreground text-sm">
+          bp means basis points: 10,000 bp is 100%. {VALUE_INPUT_LABELS[factors.value_input]}
+        </p>
         <p className="font-mono text-sm break-words">
           {describeCalculation(
             {

@@ -33,7 +33,7 @@ const BASIS_LABEL: Readonly<Record<FacetBasis, string>> = {
  */
 export function FacetRail({ counts, facets, onChange, shown, total }: FacetRailProps) {
   return (
-    <Card className="no-print self-start" aria-label="Filters">
+    <Card className="no-print self-start xl:sticky xl:top-3" aria-label="Filters">
       <CardHeader className="flex items-center justify-between gap-2">
         <CardTitle className="text-sm">Filters</CardTitle>
         <Button
