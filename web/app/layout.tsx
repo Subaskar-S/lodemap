@@ -2,6 +2,7 @@ import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { connection } from 'next/server';
 import Script from 'next/script';
 import { SiteHeader } from '@/components/domain/SiteHeader';
+import { REPO_URL } from '@/lib/links';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
@@ -48,7 +49,16 @@ export default async function RootLayout({ children }: { readonly children: Reac
           <p className="mx-auto w-full max-w-[1440px] px-3 sm:px-4">
             Lodemap is open source (Apache-2.0), read-only, and never asks for a private key. A
             score describes how an authority is controlled. It does not claim that any quantum
-            computer can break Ed25519 today.
+            computer can break Ed25519 today.{' '}
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary inline-flex min-h-11 items-center underline underline-offset-4 sm:hidden"
+            >
+              Source
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
         </footer>
       </body>
