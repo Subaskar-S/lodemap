@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-
-// Pixel baselines (the first screen of each page) depend on the operating system's font rendering, so they are made and checked
-// on the maintainer's machine only (`pnpm e2e:visual`). CI skips this file (see the config).
+// Pixel baselines depend on the operating system's font rendering and the browser build. The
+// `-darwin` files are made on the maintainer's Mac (`pnpm e2e:visual`). The `-linux` files are made
+// and checked in the pinned Playwright container (see `docs/visual-baselines.md` and the `visual`
+// CI job), so a change of runner image cannot break them.
 const PAGES = ['/', '/scan/token-2022-mint', '/lab'] as const;
 const WIDTHS = [360, 768, 1440] as const;
 

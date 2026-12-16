@@ -3,18 +3,22 @@ import { defineConfig } from '@playwright/test';
 const WEB_PORT = 3111;
 const API_PORT = 4010;
 
-// The tests use the Google Chrome that is already installed, so no browser download is needed.
+// The behaviour tests use the Google Chrome that is already installed, so no browser download is
+// needed. The pixel tests run in the pinned Playwright container with its bundled Chromium
+// (`LODEMAP_BUNDLED_BROWSER=1`), so fonts and the browser build cannot drift with the runner image.
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.spec.ts',
-  // Pixel baselines are checked locally only, see e2e/visual.spec.ts.
-  ...(process.env.CI === undefined ? {} : { testIgnore: '**/visual.spec.ts' }),
+  // Pixel baselines need the pinned container, see e2e/visual.spec.ts. CI skips them elsewhere.
+  ...(process.env.CI === undefined || process.env.LODEMAP_VISUAL !== undefined
+    ? {}
+    : { testIgnore: '**/visual.spec.ts' }),
   fullyParallel: true,
   retries: 0,
   reporter: [['list']],
   use: {
     baseURL: `http://127.0.0.1:${String(WEB_PORT)}`,
-    channel: 'chrome',
+    ...(process.env.LODEMAP_BUNDLED_BROWSER === undefined ? { channel: 'chrome' } : {}),
     trace: 'retain-on-failure',
   },
   webServer: [
