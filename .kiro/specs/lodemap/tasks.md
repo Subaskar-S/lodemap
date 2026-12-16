@@ -109,7 +109,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [ ] 8b.2 Release workflow: binaries, SBOM, build attestations, checksums, crates.io dry run.
 - [ ] 8b.3 Publish through trusted publishing (no stored registry tokens) after the first manual publish.
 - [ ] 8b.4 Observability: logs, metrics, uptime and synthetic checks, alerts.
-- [ ] 8b.5 `docs/operations.md` runbook; rehearse rollback.
+- [ ] 8b.5 `docs/operations.md` runbook; rehearse rollback. Done: runbook written 16 Dec 2026. Open: rehearse rollback and the replay switch.
 - [ ] 8b.6 Container image (distroless, non-root) only if a container host is needed.
 - **Exit:** public site and release artifacts reachable; rollback rehearsed; replay fallback verified.
 

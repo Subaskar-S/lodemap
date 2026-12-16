@@ -118,6 +118,7 @@ Changes of direction:
 - PQ lab comparison (16 Dec 2026): a card per scheme with sizes, standard, status and median timings, and highlight badges computed from the recorded data (a tie gives none, a debug build gives no timing badge). Model A, B and C are tabs under the Ed25519 baseline. Spec: `frontend.md` section 12.
 - Web coverage gate (16 Dec 2026): `@vitest/coverage-v8` 5.1.2 (MIT, same version as Vitest, no advisories) measures `web/lib/`. On 16 Dec 2026 it was 95.5% of statements, 88.9% of branches, 96.4% of functions and 95.5% of lines, against the 80% minimum, which is now enforced by `pnpm test:coverage` in the CI web job. The lowest file is `lib/page-context.ts` (server loader, no unit test, covered by the browser tests). Rust coverage is still not a CI job.
 - Risk label for scores from 70 is "High" (decided 15 Dec 2026: it is the engine's word in the CLI and SARIF; `frontend.md` updated).
+- Audit and polish (16 Dec 2026): production site and live scan checked in a browser. The home page now shows the recorded result and the size table before the four-ways block. Repeated plan actions are written once and later steps say "Same action as step N". The footer has a Source link on small screens. The home pixel baselines were regenerated. A stray Vercel project (`lodemap-6g45`, HTTP 500) was deleted. `docs/operations.md` records the hosted setup; rollback and replay switch are `[VERIFY]` until rehearsed. Neither Vercel project is connected to Git, so there are no pull request previews yet.
 
 ## Next
 
