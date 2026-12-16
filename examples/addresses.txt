@@ -1,5 +1,8 @@
 # Example list for the Lodemap GitHub Action. Replace these with your own addresses.
 # One Solana address per line. Lines that start with # and blank lines are ignored.
-# Both addresses are public and appear in the project's test fixtures.
-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
-JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
+# Both are Solana protocol addresses, not a third-party project. Each has no authority set,
+# so both score 0.0 (checked live on 16 December 2026).
+# Wrapped SOL, the native token mint.
+So11111111111111111111111111111111111111112
+# The SPL Token program.
+TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
