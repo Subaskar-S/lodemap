@@ -95,8 +95,8 @@ jobs:
         run: pnpm gen:types:check
       - name: Types
         run: pnpm typecheck
-      - name: Unit tests
-        run: pnpm test
+      - name: Unit tests with coverage (80 percent minimum on lib)
+        run: pnpm test:coverage
       - name: Build
         run: pnpm build
       - name: Lighthouse budgets (production build, Chrome from the runner image)
