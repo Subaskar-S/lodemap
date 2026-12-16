@@ -106,7 +106,7 @@ export function UseCases() {
           scan into your terminal or your CI when you want it to repeat.
         </p>
       </div>
-      <ul className="grid gap-3 lg:grid-cols-2">
+      <ul className="grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
         {USE_CASES.map((useCase) => (
           <UseCaseCard key={useCase.id} useCase={useCase} />
         ))}

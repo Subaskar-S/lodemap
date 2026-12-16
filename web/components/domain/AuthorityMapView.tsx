@@ -134,7 +134,7 @@ export function AuthorityMapView({
                 y={label.y + 5}
                 textAnchor="middle"
                 className="fill-muted-foreground stroke-background stroke-4 tracking-widest uppercase [paint-order:stroke]"
-                fontSize={11}
+                fontSize={13}
                 aria-hidden="true"
               >
                 {riskLabel(level)}
@@ -217,7 +217,7 @@ export function AuthorityMapView({
                 x={labelX(node.x, node.radius)}
                 y={node.radius + 22}
                 textAnchor={labelAnchor(node.x)}
-                fontSize={showRoles ? 16 : 13}
+                fontSize={showRoles ? 16 : 15}
                 className="fill-text stroke-background pointer-events-none stroke-4 [paint-order:stroke]"
               >
                 {showRoles ? role : shortId(finding.id)}
