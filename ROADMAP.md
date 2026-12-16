@@ -113,6 +113,7 @@ Changes of direction:
 - 8.8: export menu, print polish, permalinks, finding deep links.
 - 8.9: Playwright end-to-end tests, axe, Lighthouse budgets, visual baselines, `eslint-plugin-import` ordering.
 - Report page: a notice appears when every authority is revoked (for example a token mint with both authorities set to none), so an empty-looking result reads as a good outcome. Helper `allAuthoritiesRevoked` in `web/lib/report-stats.ts`.
+- Home page clarity (16 Dec 2026): a plain-words hero, a "Four ways to use Lodemap" block (website, command line, GitHub Action, HTTP API, each with its exact state and a copyable example), a how-to-read note on the authority map, a marked current page in the header, hover and press transitions, a spinner while a scan opens, and real elapsed time on the loading page. The About status list was corrected. Spec: `frontend.md` section 11. A page-change fade was tried and removed because it pushed Largest Contentful Paint over the 2.5 s budget.
 - Risk label for scores from 70 is "High" (decided 15 Dec 2026: it is the engine's word in the CLI and SARIF; `frontend.md` updated).
 
 ## Next

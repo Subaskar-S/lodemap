@@ -56,4 +56,8 @@ describe('ReportWorkspace', () => {
     setup();
     expect(screen.queryByRole('note')).toBeNull();
   });
+  it('explains how to read the authority map', () => {
+    setup();
+    expect(screen.getByText(/How to read it/)).toBeTruthy();
+  });
 });

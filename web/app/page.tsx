@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import { CommandPanel } from '@/components/domain/CommandPanel';
+import { HomeHero } from '@/components/domain/HomeHero';
+import { MapReadingNote } from '@/components/domain/MapReadingNote';
 import { Panel } from '@/components/domain/Panel';
-import { Tile } from '@/components/domain/KpiStrip';
-import { formatBytes } from '@/lib/format';
+import { UseCases } from '@/components/domain/UseCases';
 import { loadCommandData } from '@/lib/page-context';
-import { smallestPqSignature } from '@/lib/pq-lab';
 import { AuthorityMapView } from '@/components/domain/AuthorityMapView';
 import { RiskBadge } from '@/components/domain/RiskBadge';
 import { shortAddress } from '@/lib/address';
@@ -40,52 +39,18 @@ export default function HomePage() {
   const examples = listExamples();
   const lab = loadRecordedLab().data;
   const legacyLimit = lab.fits[0]?.rows[0]?.legacy.limit;
-  const smallest = smallestPqSignature(lab.sizes);
-  const largest = lab.sizes
-    .filter((row) => row.scheme !== 'ed25519')
-    .reduce<{ name: string; bytes: number } | null>(
-      (best, row) =>
-        best === null || row.signature_len > best.bytes
-          ? { name: row.name, bytes: row.signature_len }
-          : best,
-      null,
-    );
   const hero = findExample('token-2022-mint') ?? examples[0];
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-3 py-3 sm:px-4">
-      <CommandPanel data={loadCommandData()} asHeading />
-      <section aria-label="Measured figures" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile label="Recorded reports" note="Real mainnet-beta responses, replayed">
-          <span className="font-mono text-xl font-semibold tabular-nums sm:text-2xl">
-            {examples.length}
-          </span>
-        </Tile>
-        <Tile
-          label="Smallest PQ signature"
-          note={smallest ? `${smallest.name}, measured` : 'Unavailable: no lab data'}
-        >
-          <span className="font-mono text-xl font-semibold tabular-nums sm:text-2xl">
-            {smallest ? formatBytes(smallest.bytes) : 'Unavailable'}
-          </span>
-        </Tile>
-        <Tile
-          label="Largest PQ signature"
-          note={largest ? `${largest.name}, measured` : 'Unavailable: no lab data'}
-        >
-          <span className="font-mono text-xl font-semibold tabular-nums sm:text-2xl">
-            {largest ? formatBytes(largest.bytes) : 'Unavailable'}
-          </span>
-        </Tile>
-        <Tile label="Legacy transaction limit" note="Bytes, from the Solana transaction format">
-          <span className="font-mono text-xl font-semibold tabular-nums sm:text-2xl">
-            {legacyLimit === undefined ? 'Unavailable' : formatBytes(legacyLimit)}
-          </span>
-        </Tile>
-      </section>
+      <HomeHero data={loadCommandData()} />
+      <Panel>
+        <UseCases />
+      </Panel>
       <div className="grid gap-3 xl:grid-cols-12">
         {hero ? (
           <Panel className="min-w-0 xl:col-span-7">
-            <h2 className="text-base font-semibold">Authority map, recorded example</h2>
+            <h2 className="text-base font-semibold">What a result looks like (recorded example)</h2>
+            <MapReadingNote />
             <AuthorityMapView
               target={hero.report.target}
               findings={hero.report.findings}
@@ -106,7 +71,7 @@ export default function HomePage() {
         <Panel className="min-w-0 xl:col-span-5">
           <section aria-labelledby="examples-title" className="flex flex-col gap-3">
             <h2 id="examples-title" className="text-base font-semibold">
-              Recorded reports
+              Open a recorded report
             </h2>
             <p className="text-muted-foreground text-sm">
               Real accounts, read from mainnet-beta on 12 to 14 December 2026 and replayed offline.
@@ -120,7 +85,7 @@ export default function HomePage() {
                   <li key={example.id}>
                     <Link
                       href={`/scan/${example.id}`}
-                      className="hover:bg-muted flex flex-col gap-1 px-2 py-3"
+                      className="hover:bg-muted hover:border-primary active:bg-accent flex flex-col gap-1 border-l-2 border-transparent px-2 py-3"
                     >
                       <span className="flex items-start justify-between gap-3">
                         <span className="font-medium">{example.title}</span>
@@ -155,6 +120,12 @@ export default function HomePage() {
       {legacyLimit === undefined ? null : (
         <Panel>
           <SizeHighlights rows={lab.sizes} legacyLimit={legacyLimit} />
+          <p className="text-sm">
+            <Link href="/lab" className="text-primary font-medium underline underline-offset-4">
+              Open the PQ lab
+            </Link>{' '}
+            to compare schemes and check whether each one fits a transaction.
+          </p>
         </Panel>
       )}
       <div className="grid gap-3 lg:grid-cols-2">
@@ -201,10 +172,18 @@ export default function HomePage() {
               How a scan works
             </h2>
             <ol className="flex flex-col gap-3 text-sm">
-              {STEPS.map((step) => (
-                <li key={step.name}>
-                  <strong className="block font-semibold">{step.name}</strong>
-                  <span className="text-muted-foreground">{step.text}</span>
+              {STEPS.map((step, index) => (
+                <li key={step.name} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="bg-primary/15 text-primary flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
+                  >
+                    {index + 1}
+                  </span>
+                  <span>
+                    <strong className="block font-semibold">{step.name}</strong>
+                    <span className="text-muted-foreground">{step.text}</span>
+                  </span>
                 </li>
               ))}
             </ol>

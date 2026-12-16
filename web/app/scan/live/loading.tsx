@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageShell } from '@/components/domain/PageShell';
+import { ScanElapsed } from '@/components/domain/ScanElapsed';
 import { SCAN_TIMEOUT_SECONDS } from '@/lib/scan-limits';
 
 /** Shown while the API scans. The scan runs on the server, so there is no per-scanner progress. */
@@ -14,6 +15,7 @@ export default function Loading() {
           {SCAN_TIMEOUT_SECONDS} seconds.
         </p>
       </div>
+      <ScanElapsed limitSeconds={SCAN_TIMEOUT_SECONDS} />
       <div aria-hidden="true" className="flex flex-col gap-3">
         <div className="bg-panel border-line h-8 w-2/3 animate-pulse rounded border" />
         <div className="bg-panel border-line h-24 w-full animate-pulse rounded border" />
