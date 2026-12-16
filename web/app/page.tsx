@@ -51,12 +51,14 @@ export default function HomePage() {
             <h2 className="text-base font-semibold">What a result looks like (recorded example)</h2>
             <Verdict findings={hero.report.findings} />
             <MapReadingNote />
-            <AuthorityMapView
-              target={hero.report.target}
-              findings={hero.report.findings}
-              title="Recorded example"
-              showTitle={false}
-            />
+            <div className="mx-auto w-full max-w-[600px]">
+              <AuthorityMapView
+                target={hero.report.target}
+                findings={hero.report.findings}
+                title="Recorded example"
+                showTitle={false}
+              />
+            </div>
             <p className="text-sm">
               {hero.title}.{' '}
               <Link
