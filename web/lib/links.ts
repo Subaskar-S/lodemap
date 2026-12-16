@@ -1,3 +1,5 @@
+/** Address of the hosted website. Used for absolute link-preview URLs. */
+export const SITE_URL = 'https://lodemap-pq.vercel.app';
 /** Public repository. */
 export const REPO_URL = 'https://github.com/Subaskar-S/lodemap';
 
