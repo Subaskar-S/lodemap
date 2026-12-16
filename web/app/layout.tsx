@@ -1,7 +1,7 @@
 import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { connection } from 'next/server';
 import { SiteHeader } from '@/components/domain/SiteHeader';
-import { REPO_URL } from '@/lib/links';
+import { REPO_URL, SITE_URL } from '@/lib/links';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
@@ -17,10 +17,27 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
+const DESCRIPTION =
+  'Open, verifiable post-quantum key inventory for Solana. Read-only. Every number links to evidence.';
+const PREVIEW_ALT =
+  'Lodemap home page: a scan bar for a Solana address and a recorded example of an authority map.';
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Lodemap', template: '%s | Lodemap' },
-  description:
-    'Open, verifiable post-quantum key inventory for Solana. Read-only. Every number links to evidence.',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Lodemap',
+    title: 'Lodemap: which Solana keys matter most for post-quantum readiness',
+    description: DESCRIPTION,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: PREVIEW_ALT }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lodemap: which Solana keys matter most for post-quantum readiness',
+    description: DESCRIPTION,
+    images: [{ url: '/og.png', alt: PREVIEW_ALT }],
+  },
 };
 
 export default async function RootLayout({ children }: { readonly children: ReactNode }) {
