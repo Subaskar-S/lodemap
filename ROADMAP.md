@@ -15,7 +15,7 @@ Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records pro
 | 6 Signature dependencies | Done | Observed and heuristic, never scored. |
 | 7 Integration and packaging | Mostly done | Open: curated public scan (7.3), demo video (7.6). Both need the maintainer. |
 | 8 API and web | Mostly done | Live scans, reports, lab, exports, accessibility and performance gates. Open: partial results, live permalinks, manual screen reader pass. |
-| 8b Deployment | Partial | Open: release workflow, observability, rollback rehearsal. |
+| 8b Deployment | Partial | Rollback rehearsed. Open: release workflow, observability, the replay switch on production. |
 | 9 Growth | Not started | Registry integration waits for a public specification. |
 
 CI on GitHub passed for commit `4cdacb5` on 16 December 2026: Rust gates, web gates, browser tests, markdown lint and workflow lint. The pixel-baseline job is manual and has not run.
