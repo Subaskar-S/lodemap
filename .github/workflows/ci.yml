@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: "Write new Linux pixel baselines and upload them as an artifact"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -126,6 +132,8 @@ jobs:
         run: pnpm e2e
   visual:
     name: Pixel baselines (pinned container)
+    # Manual until the -linux baselines are committed (docs/visual-baselines.md).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -148,4 +156,11 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - name: Pixel baselines (Linux, bundled Chromium)
-        run: pnpm e2e:visual
+        run: pnpm e2e:visual ${{ inputs.update_baselines && '--update-snapshots' || '' }}
+      - name: Upload new baselines
+        if: ${{ inputs.update_baselines }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-baselines
+          path: web/e2e/visual.spec.ts-snapshots/*-linux.png
+          if-no-files-found: error

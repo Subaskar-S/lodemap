@@ -9,20 +9,20 @@ Pixels depend on the operating system's font rendering and on the browser build.
 | Files | Made in | Checked by |
 |---|---|---|
 | `*-darwin.png` | The maintainer's Mac, with the installed Google Chrome | `pnpm e2e:visual` on that Mac |
-| `*-linux.png` | The pinned Playwright container, with its bundled Chromium | The `visual` job in CI, and `scripts/visual-baselines-linux.sh check` |
+| `*-linux.png` | The pinned Playwright container on GitHub, with its bundled Chromium | The `visual` job in CI |
 
-The CI `e2e` job (behaviour and accessibility tests) skips this file, because the runner's Chrome changes with the runner image. The `visual` job runs it inside `mcr.microsoft.com/playwright:v1.66.0-noble`, pinned by digest in `.github/workflows/ci.yml`. The image carries the browser and the fonts, so a runner update cannot change a pixel.
+The CI `e2e` job (behaviour and accessibility tests) skips this file, because the runner's Chrome changes with the runner image. The `visual` job runs it inside `mcr.microsoft.com/playwright:v1.66.0-noble`, pinned by digest in `.github/workflows/ci.yml`. The image carries the browser and the fonts, so a runner update cannot change a pixel. No Docker is needed on the maintainer's machine.
 
-## Make or check the Linux baselines
+## Make the Linux baselines
 
-Docker is needed. The script reads the image from `ci.yml`, copies the sources into a `linux/amd64` container, installs the pinned Node and pnpm, builds the site and runs the tests.
+The `visual` job runs only when started by hand, until the `-linux` files are complete.
 
-```sh
-scripts/visual-baselines-linux.sh update   # write the -linux.png files
-scripts/visual-baselines-linux.sh check    # compare, like CI
-```
+1. Push the branch. In GitHub, open Actions, choose CI, and run the workflow on that branch with `update_baselines` ticked.
+2. Download the `linux-baselines` artifact when the run ends.
+3. Copy the images into `web/e2e/visual.spec.ts-snapshots/`, review them, and commit them.
+4. Remove the `if: github.event_name == 'workflow_dispatch'` line from the `visual` job, so it runs on every push and pull request.
 
-Run `update` after an intended visual change, and review the changed images in the pull request. When Playwright is upgraded in `web/package.json`, change the image tag and digest in `ci.yml` to the same version, then run `update`.
+Repeat steps 1 to 3 after an intended visual change. When Playwright is upgraded in `web/package.json`, change the image tag and digest in `ci.yml` to the same version first.
 
 ## Tolerance
 
@@ -30,4 +30,4 @@ A test fails when more than 1 percent of pixels differ (`maxDiffPixelRatio: 0.01
 
 ## Status
 
-The Linux baselines were made and checked locally on 16 December 2026 on an Apple Silicon Mac, with the container running as `linux/amd64`. The `visual` job has not run on GitHub yet. `[VERIFY]` after the first run.
+Six `-linux` files (home and a report at three widths) exist from a local container run on 16 December 2026. The three PQ lab files were removed because the page layout changed afterwards. Nothing has run on GitHub yet. `[VERIFY]` the whole flow on the first manual run.
