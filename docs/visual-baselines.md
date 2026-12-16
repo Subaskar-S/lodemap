@@ -30,4 +30,4 @@ A test fails when more than 1 percent of pixels differ (`maxDiffPixelRatio: 0.01
 
 ## Status
 
-Three `-linux` files (home at three widths) exist from a local container run on 16 December 2026. The report and PQ lab `-linux` files were removed because those layouts changed afterwards; generate them again with the manual `visual` job. The macOS files are current. Nothing has run on GitHub yet. `[VERIFY]` the whole flow on the first manual run.
+No `-linux` files are committed. The home page and report layouts changed on 16 December 2026 (a "Review first" line and a one-row scan bar on reports), so the earlier home files were removed. Generate all of them with the manual `visual` job. The macOS files are current. Nothing has run on GitHub yet. `[VERIFY]` the whole flow on the first manual run.
