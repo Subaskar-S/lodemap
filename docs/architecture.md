@@ -12,10 +12,14 @@ flowchart LR
     NET[(Solana JSON-RPC over https)] --> RPC
     FIX[(recorded fixtures)] --> RPC
     ANALYZE --> MODEL[model: Report]
-    MODEL --> REPORT[lodemap-report: JSON, Markdown, HTML, SARIF]
+    MODEL --> REPORT[lodemap-report: JSON, Markdown, HTML, SARIF, CBOM]
     CLI --> REPORT
+    API[lodemap-api: POST /scan] --> SCAN
+    API --> REPORT
     CLI --> PQ[lodemap-pq: sizes, fit, bench]
-    MODEL --> SCHEMA[JSON Schema] --> TS[TypeScript types in web/]
+    MODEL --> SCHEMA[JSON Schema and OpenAPI] --> TS[TypeScript types in web/]
+    WEB[web: Next.js site] -->|server side, bearer token| API
+    ACTION[GitHub Action] --> CLI
 ```
 
 ## Crates
@@ -24,9 +28,11 @@ flowchart LR
 | --- | --- |
 | `lodemap-core` | Domain model, RPC layer, scanners, scoring, plan, limitations. No printing, no files. |
 | `lodemap-pq` | Real keygen, sign and verify for Ed25519, ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512 (draft). Signature sizes and the transaction-fit analyzer. Independent of the scanners. |
-| `lodemap-report` | Pure renderers from `Report` to JSON, Markdown, HTML and SARIF. |
-| `lodemap-cli` | The `lodemap` binary. The only crate that prints, reads files or starts a runtime. |
-| `web/` | Next.js skeleton. Its types are generated from the report schema. |
+| `lodemap-report` | Pure renderers from `Report` to JSON, Markdown, HTML, SARIF and CycloneDX CBOM. |
+| `lodemap-cli` | The `lodemap` binary. Prints, reads files and starts the runtime for command-line use. |
+| `lodemap-api` | One function, `POST /scan`, behind a bearer token. It reuses the CLI's scan, signature-dependency check and renderers. Typed errors, a 1 KiB body limit, server-chosen RPC endpoints, two scans at a time per instance and a 55 s deadline (ADR 0010). |
+| `web/` | The Next.js website: recorded and live reports, the authority map, the PQ lab, method and about pages. Types are generated from the report schema and the OpenAPI document. |
+| `action.yml` | A composite GitHub Action. It builds the CLI from source, scans a list of addresses, uploads SARIF and fails with the scan's exit code. |
 
 ## Data flow of `lodemap scan`
 
@@ -44,6 +50,18 @@ flowchart LR
 - **Contract first.** Rust types produce the JSON Schema. A test fails if the committed schema drifts. The TypeScript types are generated and checked in CI.
 - **Fail loudly.** Every error is a typed value with a message that says what to do. A check that cannot run becomes a limitation in the report, never a silent gap.
 - **Bounded.** Every network call has a timeout, retries with backoff and jitter, a response size limit and a shared rate limit. Lists, samples and binary reads have hard caps.
+
+## Web and API
+
+The browser never talks to an RPC node or to the API. Pages render on the server per request, so a Content-Security-Policy nonce can be applied (ADR 0008).
+
+1. A visitor opens `/scan/live?address=...&cluster=...`. The server validates the address (base58, 32 bytes) and the cluster.
+2. The server calls `POST /scan` on `lodemap-api` with a bearer token that never reaches the browser (ADR 0009). The API picks the RPC endpoint itself.
+3. The answer is checked against the generated JSON Schema with Ajv before any component sees it. A failure is shown as a typed state: not configured, not found, rate limited, timed out, unreachable or invalid answer.
+4. Recorded reports (`/scan/<id>`) come from committed JSON fixtures through the same components and say they are recordings.
+5. Downloads for live scans run a new scan in the requested format. Recorded reports show the CLI command instead.
+
+Without `LODEMAP_API_URL` the site serves recorded reports only and says live scanning is not configured. Hosting, environment variables and the deploy steps are in [operations.md](operations.md).
 
 ## Offline replay
 
