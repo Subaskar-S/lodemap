@@ -59,8 +59,9 @@ The full list is in `docs/limitations.md`. The threat model is in `docs/threat-m
 
 ## Open items
 
-- CycloneDX CBOM export is implemented in the CLI (`--format cbom`, ADR 0005). The website does not offer it as a download yet.
+- CycloneDX CBOM export is implemented in the CLI (`--format cbom`, ADR 0005). The website offers it as a download for live scans.
 - Following PDAs and Squads multisigs.
-- Web dashboard.
-- Coverage measurement with `cargo llvm-cov` and `markdownlint`.
+- Open access to the hosted API. It needs a token today.
+- A published binary release. The tool is built from source today.
+- Coverage of the Rust crates as a CI job. It was measured once on 14 Dec 2026.
 - A first run of the GitHub Action on GitHub.
