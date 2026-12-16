@@ -115,3 +115,10 @@ test('a download with a bad format or address is refused and a missing account i
     (await request.get(`/scan/live/download?address=${SYSTEM_PROGRAM}&format=json`)).status(),
   ).toBe(404);
 });
+test('a live example button on the home page opens a scan without typing', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Live example scans' });
+  await nav.getByRole('link', { name: 'Scan token-2022 mint live' }).click();
+  await expect(page).toHaveURL(/\/scan\/live\?address=2b1k.*&cluster=mainnet-beta/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(TOKEN_2022);
+});

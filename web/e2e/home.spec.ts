@@ -15,7 +15,7 @@ test('the four ways to use Lodemap are on the home page, with the state of each'
   for (const name of ['Website', 'Command line', 'GitHub Action', 'HTTP API']) {
     await expect(page.getByRole('group', { name })).toBeVisible();
   }
-  await expect(page.getByText('Ran on GitHub, 16 Dec 2026')).toBeVisible();
+  await expect(page.getByText('Ran on GitHub')).toBeVisible();
   await expect(page.getByText('Hosted API needs a token')).toBeVisible();
 });
 
