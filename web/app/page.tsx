@@ -44,9 +44,6 @@ export default function HomePage() {
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-3 py-3 sm:px-4">
       <HomeHero data={loadCommandData()} />
-      <Panel>
-        <UseCases />
-      </Panel>
       <div className="grid gap-3 xl:grid-cols-12">
         {hero ? (
           <Panel className="min-w-0 xl:col-span-7">
@@ -129,6 +126,9 @@ export default function HomePage() {
           </p>
         </Panel>
       )}
+      <Panel>
+        <UseCases />
+      </Panel>
       <div className="grid gap-3 lg:grid-cols-2">
         <Panel>
           <section aria-labelledby="why-title" className="flex flex-col gap-3">
