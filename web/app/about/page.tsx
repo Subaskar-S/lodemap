@@ -38,7 +38,7 @@ const STATUS = [
   ],
   [
     'Ran once on GitHub',
-    'The GitHub Action built from source, scanned the example list and uploaded SARIF to code scanning on 16 December 2026, with the public RPC endpoint. It has run once.',
+    'The GitHub Action built from source, scanned the example list and uploaded SARIF to code scanning, using the public RPC endpoint. It has not run on a schedule.',
   ],
   [
     'Not built yet',
