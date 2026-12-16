@@ -61,7 +61,7 @@ export const USE_CASES: readonly UseCase[] = [
     id: 'action',
     title: 'GitHub Action',
     state: 'works',
-    stateLabel: 'Ran on GitHub, 16 Dec 2026',
+    stateLabel: 'Ran on GitHub',
     summary:
       'Scan a list of addresses on a schedule and send the result to code scanning as SARIF.',
     code: `- uses: Subaskar-S/lodemap@<commit SHA>\n  with:\n    addresses-file: lodemap-addresses.txt\n    fail-on: "70"`,

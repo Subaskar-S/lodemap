@@ -17,7 +17,7 @@ describe('USE_CASES', () => {
   });
   it('says when the Action last ran on GitHub and that the API needs a token', () => {
     const labels = Object.fromEntries(USE_CASES.map((useCase) => [useCase.id, useCase.stateLabel]));
-    expect(labels.action).toMatch(/Ran on GitHub, 16 Dec 2026/);
+    expect(labels.action).toMatch(/Ran on GitHub/);
     expect(labels.api).toMatch(/needs a token/);
   });
   it('keeps the hosting vendor out of public copy', () => {
