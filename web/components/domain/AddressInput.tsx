@@ -91,7 +91,7 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
           }}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          placeholder="Paste a program, mint or wallet address"
+          placeholder="Paste a Solana address"
           className="h-11 font-mono text-sm sm:h-10"
         />
         {liveEnabled ? (

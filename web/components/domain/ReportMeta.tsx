@@ -43,7 +43,7 @@ export function ReportMeta({ cluster, mode, slot, formulaVersion }: ReportMetaPr
       <ClusterBadge cluster={cluster} />
       <DataModeBadge mode={mode} />
       <span className="border-line-strong inline-block rounded-sm border px-2 py-0.5 text-xs font-medium">
-        RPC: {mode === 'recorded' ? 'none, replay' : 'default'}
+        Network: {mode === 'recorded' ? 'none (replayed from a recording)' : 'live read-only RPC'}
       </span>
       <span className="text-muted-foreground">
         Slot <span className="font-mono tabular-nums">{slot.toLocaleString('en-US')}</span>, formula{' '}

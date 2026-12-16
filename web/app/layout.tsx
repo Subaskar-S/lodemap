@@ -1,6 +1,5 @@
 import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { connection } from 'next/server';
-import Script from 'next/script';
 import { SiteHeader } from '@/components/domain/SiteHeader';
 import { REPO_URL } from '@/lib/links';
 import type { Metadata } from 'next';
@@ -31,10 +30,14 @@ export default async function RootLayout({ children }: { readonly children: Reac
     <html
       lang="en"
       className={`${grotesk.variable} ${jetbrains.variable}`}
+      data-theme="dark"
       suppressHydrationWarning
     >
       <head>
-        <Script src="/theme-init.js" strategy="beforeInteractive" />
+        {/* A plain blocking script: it must run before first paint, which next/script does not
+            promise. The server already sends data-theme="dark", the default, so only a visitor
+            who chose light or a light system theme is switched here. */}
+        <script src="/theme-init.js" />
       </head>
       <body>
         <a

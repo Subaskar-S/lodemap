@@ -57,7 +57,7 @@ export function ReportView({
         className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-3 py-3 sm:px-4"
       >
         {banner}
-        <CommandPanel data={command} />
+        <CommandPanel data={command} compact />
         <Panel>
           <p className="text-muted-foreground text-sm">{eyebrow}</p>
           <h1 className="font-mono text-lg font-semibold break-all sm:text-2xl">

@@ -25,16 +25,18 @@ export default function LabPage() {
         { id: 'bench-title', label: 'Timings' },
       ]}
     >
-      <header className="flex max-w-[68ch] flex-col gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">PQ lab</h1>
-        <p className="text-muted-foreground text-lg">
-          How large are post-quantum signatures, and what would they do to a Solana transaction?
-          Sizes are measured from real keys. Fit results depend on stated assumptions, because no
-          public wire format for post-quantum signatures exists.
-        </p>
+      <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-12">
+        <div className="flex max-w-[68ch] flex-col gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight">PQ lab</h1>
+          <p className="text-muted-foreground text-lg">
+            How large are post-quantum signatures, and what would they do to a Solana transaction?
+            Sizes are measured from real keys. Fit results depend on stated assumptions, because no
+            public wire format for post-quantum signatures exists.
+          </p>
+        </div>
         <div
           role="note"
-          className="border-line-strong bg-panel rounded border border-dashed px-4 py-3 text-sm"
+          className="border-line-strong bg-panel rounded border border-dashed px-4 py-3 text-sm lg:mt-9"
         >
           <strong className="font-semibold">Recorded data.</strong> Produced by{' '}
           <span className="font-mono">lodemap pq lab</span> version {data.tool_version} on{' '}
