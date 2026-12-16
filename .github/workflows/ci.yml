@@ -33,6 +33,8 @@ jobs:
         uses: docker://rhysd/actionlint:1.7.12
         with:
           args: -color
+      - name: Action script test
+        run: bash action/run.test.sh
 
   docs:
     name: Markdown lint

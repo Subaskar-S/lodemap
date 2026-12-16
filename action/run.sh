@@ -15,6 +15,10 @@ set -euo pipefail
 
 if [ -n "${LODEMAP_RPC_URL:-}" ]; then
   echo "::add-mask::${LODEMAP_RPC_URL}"
+else
+  # An unset secret reaches this script as an empty string. The CLI rejects an empty URL as
+  # invalid, so remove the variable and let it use the default public endpoint.
+  unset LODEMAP_RPC_URL
 fi
 
 args=(
