@@ -54,5 +54,5 @@ Type numbers and layouts for these extensions were checked against the recorded 
 ## Testing
 
 - Scanners run offline against recorded fixtures (`fixtures/mainnet/`). Expected token totals were computed independently with a Python decoder.
-- Decoders are covered by truncation tests, property tests on random and mutated bytes, and a `cargo fuzz` target: `cd crates/lodemap-core && cargo +nightly fuzz run decoders`. The target ran 967,134 inputs in 60 seconds on 13 Dec 2026 without a crash. That is a smoke run, not a fuzzing campaign.
+- Decoders are covered by truncation tests, property tests on random and mutated bytes, and a `cargo fuzz` target: `cd crates/lodemap-core && cargo +nightly fuzz run decoders`. The target ran 967,134 inputs in 60 seconds without a crash. That is a smoke run, not a fuzzing campaign.
 - `lodemap fixtures record <ADDRESS> --out DIR` scans a live address and saves the RPC responses it needed.
