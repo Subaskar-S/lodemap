@@ -7,11 +7,20 @@ Lodemap is an open-source scanner. Give it a Solana address and it reads the cha
 [![CI](https://github.com/Subaskar-S/lodemap/actions/workflows/ci.yml/badge.svg)](https://github.com/Subaskar-S/lodemap/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
-**[Live demo](https://lodemap-pq.vercel.app)** · [Write-up](docs/writeup.md) · [How scores work](docs/methodology.md) · [Architecture](docs/architecture.md) · [Limitations](docs/limitations.md)
+Built for the Quantum Solana hackathon, Readiness category.
+
+**[Live demo](https://lodemap-pq.vercel.app)** · [Write-up](docs/writeup.md) · [How scores work](docs/methodology.md) · [Architecture](docs/architecture.md) · [Limitations](docs/limitations.md) · [Changelog](CHANGELOG.md)
 
 ![A Lodemap report for a Token-2022 mint: key figures, an authority map, and the selected authority with its score worked out](docs/images/report.png)
 
 > Nothing here is a security product. A score ranks authorities for review. It does not predict an attack, and no quantum computer is known to break Ed25519 today.
+
+## Evaluate it in three minutes
+
+1. Open the [live demo](https://lodemap-pq.vercel.app) and choose **Token-2022 mint**. The report opens with a "Review first" line. Select any authority to see its score worked out and its evidence.
+2. Paste any Solana address and press **Scan address**. A wallet takes a few seconds. An upgradeable program can take longer and adds signature dependencies.
+3. Open the [PQ lab](https://lodemap-pq.vercel.app/lab) for measured signature sizes and transaction fit.
+4. Or run it offline: `scripts/demo.sh` (needs [rustup](https://rustup.rs)).
 
 ## Why
 
@@ -62,7 +71,7 @@ For example, the mint authority of a recorded Token-2022 mint is held by a 1-of-
 ## How it is verified
 
 - **Rust:** 201 tests run offline on recorded mainnet responses: unit, property (`proptest`), snapshot (`insta`), known-answer tests for the PQ schemes (NIST ACVP and RFC 8032), and a cross-check of two ML-DSA implementations. Decoders that parse untrusted bytes have fuzz targets. Line coverage measured on 14 December 2026: 89.7% for `lodemap-core`, 91.4% for `lodemap-pq`.
-- **Web:** 254 unit and component tests (95.8% of `lib/` covered), 69 browser tests on a production build including axe accessibility checks in both themes, and Lighthouse budgets in CI.
+- **Web:** 260 unit and component tests (96.1% of `lib/` covered), 69 browser tests on a production build including axe accessibility checks in both themes, and Lighthouse budgets in CI.
 - **Contracts:** the JSON Schema and the OpenAPI document are generated from the Rust types. A test fails if the committed copy drifts, and the TypeScript types are generated from them.
 - **CI:** format, `clippy -D warnings`, tests, docs, `cargo deny`, `cargo audit`, `typos`, `markdownlint` and `actionlint` on every push.
 

@@ -16,7 +16,7 @@ Given an address, Lodemap reads public on-chain data and reports:
 
 A separate lab measures real PQ key and signature sizes from the libraries in ADR 0001, and checks whether they fit Solana's transaction limits under three labelled modelling assumptions, because no public wire format for PQ signatures exists.
 
-Outputs are JSON (schema-versioned), Markdown, HTML and SARIF 2.1.0. A GitHub Action uploads SARIF to code scanning.
+Outputs are JSON (schema-versioned), Markdown, HTML, SARIF 2.1.0 and a CycloneDX 1.6 CBOM. A GitHub Action uploads SARIF to code scanning.
 
 ## Method in brief
 
@@ -59,9 +59,9 @@ The full list is in `docs/limitations.md`. The threat model is in `docs/threat-m
 
 ## Open items
 
-- CycloneDX CBOM export is implemented in the CLI (`--format cbom`, ADR 0005). The website offers it as a download for live scans.
-- Following PDAs and Squads multisigs.
-- Open access to the hosted API. It needs a token today.
-- A published binary release. The tool is built from source today.
-- Coverage of the Rust crates as a CI job. It was measured once on 14 Dec 2026.
-- A first run of the GitHub Action on GitHub.
+- Following PDAs and Squads multisigs. Only the SPL Token multisig layout is decoded.
+- Open access to the hosted API. It needs a token today. The website calls it on the server, so a visitor does not need one.
+- A published binary release. The tool is built from source today (`cargo run -p lodemap-cli`).
+- Coverage of the Rust crates as a CI job. It was measured once on 14 Dec 2026 (89.7% for `lodemap-core`, 91.4% for `lodemap-pq`). Web coverage is a CI gate.
+- A scan of a curated public set, published only as aggregate or consented results.
+- Prices, key age and timelocks, which would sharpen the value factor.

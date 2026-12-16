@@ -2,21 +2,23 @@
 
 Source of truth for tasks: `.kiro/specs/lodemap/tasks.md`. This file records progress and changes of direction.
 
-## Current phase: 8 in progress (web UI on recorded data); Phase 7 waits for the maintainer
+## Status (16 December 2026)
 
-Done:
+| Phase | State | Notes |
+| --- | --- | --- |
+| 0 Verify and set up | Done | Contract pipeline covers the report, the PQ lab and the API (JSON Schema and OpenAPI, TypeScript types generated). |
+| 1 PQ core | Done | Real keygen, sign, verify. Known-answer and cross-implementation tests. |
+| 2 Transaction fit | Done | Legacy, v0, v1 under models A, B and C. |
+| 3 RPC and scanners | Done | Programs, Token and Token-2022 mints, stake accounts, SPL multisigs, wallets. |
+| 4 Scoring and plan | Done | Formula v0.1, integer basis points. |
+| 5 Reporting and CLI | Done | JSON, Markdown, HTML, SARIF, CycloneDX CBOM. |
+| 6 Signature dependencies | Done | Observed and heuristic, never scored. |
+| 7 Integration and packaging | Mostly done | Open: curated public scan (7.3), demo video (7.6). Both need the maintainer. |
+| 8 API and web | Mostly done | Live scans, reports, lab, exports, accessibility and performance gates. Open: partial results, live permalinks, manual screen reader pass. |
+| 8b Deployment | Partial | Open: release workflow, observability, rollback rehearsal. |
+| 9 Growth | Not started | Registry integration waits for a public specification. |
 
-- Specification and engineering standards.
-- Workspace, toolchain pin, lint and format configuration, CI (all jobs green), git hooks.
-- Verified sources and decisions (`docs/sources.md`, `docs/decisions/`).
-- PQ library spike: sizes match the standards, two ML-DSA implementations agree.
-- Solana SDK spike: on-curve check, layouts decoded from real accounts.
-- Real mainnet fixtures recorded.
-- Colour contrast verified for light and dark themes; three tokens changed.
-
-Open:
-
-- Contract pipeline Rust to OpenAPI to TypeScript (0.9), at the start of Phase 1 once domain types exist.
+CI on GitHub passed for commit `4cdacb5` on 16 December 2026: Rust gates, web gates, browser tests, markdown lint and workflow lint. The pixel-baseline job is manual and has not run.
 
 ## Changes of direction
 
@@ -74,7 +76,7 @@ Open:
 
 Done:
 
-- GitHub Action (`action.yml`, `action/run.sh`) that builds from source, scans a list, uploads SARIF and fails with the scan's exit code. The script was run locally against a live endpoint (exit codes 0 and 1, SARIF with a physical location). It has not yet run on GitHub. Example workflow `.github/workflows/lodemap-example.yml`. See `docs/github-action.md`.
+- GitHub Action (`action.yml`, `action/run.sh`) that builds from source, scans a list, uploads SARIF and fails with the scan's exit code. The script was run locally against a live endpoint (exit codes 0 and 1, SARIF with a physical location). Example workflow `.github/workflows/lodemap-example.yml`. See `docs/github-action.md`.
 - `docs/architecture.md`, `docs/threat-model.md`, `docs/limitations.md`, `docs/writeup.md`, `docs/demo.md` and `scripts/demo.sh` (offline, reproducible from recorded fixtures).
   Open (need the maintainer):
 - 7.3 Scan a curated set of public targets. Needs a decision on targets and on how results are shared. Only aggregate or consented results may be published.
@@ -101,17 +103,14 @@ Done (recorded data only, nothing is fetched live):
 - Downloads for live scans: the API takes an optional `format` (json, markdown, html, sarif, cbom), and the site route `GET /scan/live/download` sends the file as an attachment. Each download runs a new scan, and the menu says so. Recorded reports keep the CLI commands.
 - Private RPC endpoint set on the API project on 14 Dec 2026 (`LODEMAP_RPC_URL_MAINNET_BETA`). One timing from the maintainer's machine, through the website: an upgradeable program scan took 4.7 s (27 to 31 s on the public endpoint), and three wallet scans in a row took about 0.8 s each with no 429. These are single measurements, not a benchmark.
 - OpenAPI 3.1 document for `POST /scan` (`docs/schema/openapi.json`), generated from the Rust types and guarded by a drift test. The web request types are generated from it, so `lib/api.ts` no longer hand-writes them. Done: 8.2.
-- Lighthouse run on 14 Dec 2026 against the production site (default mobile emulation, headless Chrome, one run per page, not a CI budget): `/` performance 98, `/scan/token-2022-mint` 100, `/lab` 100; accessibility, best practices and SEO 100 on all three; largest contentful paint 1.0 to 1.2 s; layout shift 0; total blocking time 0 to 10 ms. Lighthouse CI budgets (`web/lighthouserc.json`) passed locally on 15 Dec 2026 (3 runs on 3 pages) and run in CI; the Playwright suite also runs in CI. Neither CI job has run on GitHub yet. Pixel baselines (first screen of home, a report and the lab at 360, 768 and 1440 px, macOS only) run with `pnpm e2e:visual`, and `eslint-plugin-import` ordering is enforced.
+- Lighthouse run on 14 Dec 2026 against the production site (default mobile emulation, headless Chrome, one run per page, not a CI budget): `/` performance 98, `/scan/token-2022-mint` 100, `/lab` 100; accessibility, best practices and SEO 100 on all three; largest contentful paint 1.0 to 1.2 s; layout shift 0; total blocking time 0 to 10 ms. Lighthouse CI budgets (`web/lighthouserc.json`) passed locally on 15 Dec 2026 (3 runs on 3 pages) and run in CI; the Playwright suite also runs in CI. Both CI jobs passed on GitHub on 16 Dec 2026. Pixel baselines (first screen of home, a report and the lab at 360, 768 and 1440 px, macOS only) run with `pnpm e2e:visual`, and `eslint-plugin-import` ordering is enforced.
 - Dashboard redesign (15 Dec 2026, ADR 0011): shadcn/ui on the dark tokens, dark default, scan bar, key figures, filter rail, map and findings in one workspace, panels everywhere, new severity shapes. 171 Vitest and 57 Playwright tests pass; Lighthouse budgets pass locally.
 Changes of direction:
 - shadcn/ui is used since 15 Dec 2026 (ADR 0011). Parts that set inline styles (Tabs, Checkbox) are replaced because of the Content-Security-Policy. Native `<dialog>` and `<select>` stay.
 - Ajv replaces zod and runs on the server only, because the CSP blocks `new Function` in the browser. ESLint forbids client components from importing the parsers.
 - Pages render per request (nonce CSP), so they are not static.
-  Open:
-- 8.1 and 8.2: `lodemap-api` (axum), OpenAPI, generated TypeScript client. Live scans from the website depend on them.
-- 8.7: live integration and all states.
-- 8.8: export menu, print polish, permalinks, finding deep links.
-- 8.9: Playwright end-to-end tests, axe, Lighthouse budgets, visual baselines, `eslint-plugin-import` ordering.
+Still open in Phase 8: partial scan results (`ScanProgress`), permalinks for live scans, a manual screen reader pass, and Linux pixel baselines (`docs/visual-baselines.md`).
+
 - Report page: a notice appears when every authority is revoked (for example a token mint with both authorities set to none), so an empty-looking result reads as a good outcome. Helper `allAuthoritiesRevoked` in `web/lib/report-stats.ts`.
 - Home page clarity (16 Dec 2026): a plain-words hero, a "Four ways to use Lodemap" block (website, command line, GitHub Action, HTTP API, each with its exact state and a copyable example), a how-to-read note on the authority map, a marked current page in the header, hover and press transitions, a spinner while a scan opens, and real elapsed time on the loading page. The About status list was corrected. Spec: `frontend.md` section 11. A page-change fade was tried and removed because it pushed Largest Contentful Paint over the 2.5 s budget.
 - Inspector, calculator and limit switch (16 Dec 2026): on wide screens the report page has a sticky inspector for the selected authority, with the score calculation written out. The method page has a formula calculator that only offers values the engine can produce, and a test keeps it in step with `docs/methodology.md` and the recorded reports. The home size table switches between the legacy (1,232 B) and version 1 (4,096 B) limits. Transitions now wait for the page load, which fixes a light-to-dark fade on every first paint. Spec: `frontend.md` section 12.
@@ -121,6 +120,12 @@ Changes of direction:
 - Audit and polish (16 Dec 2026): production site and live scan checked in a browser. The home page now shows the recorded result and the size table before the four-ways block. Repeated plan actions are written once and later steps say "Same action as step N". The footer has a Source link on small screens. The home pixel baselines were regenerated. A stray Vercel project (`lodemap-6g45`, HTTP 500) was deleted. `docs/operations.md` records the hosted setup; rollback and replay switch are `[VERIFY]` until rehearsed. The website project is now connected to GitHub with root directory `web`; `main` does not auto-deploy and other branches get previews (`[VERIFY]` until a branch is pushed). A firewall rule limits live scans to 12 requests per minute per IP. Linux pixel baselines are generated by a manual run of a `visual` CI job in a pinned Playwright container, so no Docker is needed locally (`docs/visual-baselines.md`, `[VERIFY]` until it runs on GitHub). All four use-case cards on the home page have a copyable example, and the ring labels on the map are small capitals.
 - Text pages (16 Dec 2026): the PQ lab, Method and About pages left a wide empty strip beside narrow text. `PageShell` now takes a `contents` list that shows a sticky "On this page" rail on wide screens and one scrolling row on phones. Method puts the formula beside the worked example and the level and check lists side by side. About uses two balanced columns. PQ lab cards keep their data rows level and put highlight badges at the bottom. Method is about 440 px shorter and About about 770 px shorter at 1440 px.
 
+- Review-first line and one-row scan bar (16 Dec 2026): reports open with a "Review first" sentence computed from the findings (`web/lib/verdict.ts`), and the scan bar on a report is one row, so the result starts about 110 px higher at 1440 px. The workspace version is now 0.1.0, so reports no longer say `0.0.0`. The recorded web fixtures keep the version that produced them.
+
 ## Next
 
-Phase 8: the report API and live scans (8.1, 8.2, 8.7), then end-to-end, accessibility and performance checks (8.9), then Phase 8b deployment. Phase 7 items that need the maintainer are listed above.
+1. Maintainer: demo video (7.6), then publish.
+2. Maintainer: decide targets and consent rules for the curated scan (7.3).
+3. Release v0.1.0 with a changelog (9.5, 8b.2).
+4. Partial scan results and live permalinks (8.7, 8.8).
+5. More multisig layouts, including Squads (9.2).
