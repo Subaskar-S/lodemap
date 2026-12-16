@@ -32,26 +32,25 @@ function SchemeCard({
       >
         <CardHeader className="gap-2">
           <CardTitle className="text-base">{row.name}</CardTitle>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex min-h-[3.25rem] flex-wrap content-start gap-1.5">
             <Badge variant="outline">{isBaseline ? 'Today, not post-quantum' : row.standard}</Badge>
             {isBaseline ? null : (
               <Badge variant="outline" className={row.status === 'draft' ? 'border-dashed' : ''}>
                 {row.status === 'final' ? 'Final standard' : 'Draft standard'}
               </Badge>
             )}
-            {highlights.map((highlight) => (
-              <Badge key={highlight}>{HIGHLIGHT_LABELS[highlight]}</Badge>
-            ))}
           </div>
         </CardHeader>
-        <CardContent className="flex flex-col gap-3">
+        <CardContent className="flex flex-1 flex-col gap-3">
           <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 font-mono tabular-nums">
             <dt className="text-muted-foreground font-sans">Signature</dt>
             <dd className="text-right">
               {formatBytes(row.signature_len)}
-              {baseline && !isBaseline ? (
+              {baseline ? (
                 <span className="text-muted-foreground block text-xs">
-                  {multipleOf(row.signature_len, baseline.signature_len)} Ed25519
+                  {isBaseline
+                    ? 'the baseline'
+                    : `${multipleOf(row.signature_len, baseline.signature_len)} Ed25519`}
                 </span>
               ) : null}
             </dd>
@@ -71,6 +70,13 @@ function SchemeCard({
           {bench ? null : (
             <p className="text-muted-foreground text-xs">Timings unavailable for this scheme.</p>
           )}
+          {highlights.length > 0 ? (
+            <div className="mt-auto flex flex-wrap gap-1.5">
+              {highlights.map((highlight) => (
+                <Badge key={highlight}>{HIGHLIGHT_LABELS[highlight]}</Badge>
+              ))}
+            </div>
+          ) : null}
         </CardContent>
       </Card>
     </li>

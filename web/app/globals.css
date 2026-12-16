@@ -128,3 +128,7 @@ html:not([data-motion]) *::after {
 .map-node {
   animation: map-fade 400ms ease-out both;
 }
+/* Headings reached from the "On this page" list keep some space above them. */
+h2[id] {
+  scroll-margin-top: 1rem;
+}

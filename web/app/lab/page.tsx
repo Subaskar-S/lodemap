@@ -16,7 +16,15 @@ export default function LabPage() {
   const { data, recordedOn } = loadRecordedLab();
 
   return (
-    <PageShell contentClassName="max-w-6xl gap-14">
+    <PageShell
+      contentClassName="gap-14"
+      contents={[
+        { id: 'cards-title', label: 'Schemes at a glance' },
+        { id: 'sizes-title', label: 'Measured sizes' },
+        { id: 'fit-title', label: 'Transaction fit' },
+        { id: 'bench-title', label: 'Timings' },
+      ]}
+    >
       <header className="flex max-w-[68ch] flex-col gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">PQ lab</h1>
         <p className="text-muted-foreground text-lg">
