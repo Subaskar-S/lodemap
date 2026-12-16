@@ -8,6 +8,7 @@ import {
   VALUE_INPUT_LABELS,
   describeControl,
 } from '@/lib/labels';
+import { describeCalculation } from '@/lib/score-model';
 import { formatPercent, formatScore, recomputeScore } from '@/lib/risk';
 import type { Finding } from '@/lib/generated/report';
 import type { ReactNode } from 'react';
@@ -75,28 +76,6 @@ export function FindingDetail({
           </dd>
         </dl>
       </section>
-      {authority.control.class === 'spl-multisig' ? (
-        <section aria-labelledby={`${titleId}-signers`} className="flex flex-col gap-3">
-          <h3 id={`${titleId}-signers`} className="font-semibold">
-            Signers ({authority.control.threshold} of {authority.control.members.length} required)
-          </h3>
-          <ul className="flex flex-col gap-2 text-sm">
-            {authority.control.members.map((member) => (
-              <li
-                key={member.key}
-                className="border-line flex flex-wrap justify-between gap-2 border-b pb-2"
-              >
-                <span className="font-mono break-all">{member.key}</span>
-                <span className="text-muted-foreground">{CONTROL_LABELS[member.class]}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-muted-foreground text-sm">
-            Signer classes use the Ed25519 curve check only. A multisig of Ed25519 keys is still
-            Ed25519.
-          </p>
-        </section>
-      ) : null}
       <section aria-labelledby={`${titleId}-score`} className="flex flex-col gap-3">
         <h3 id={`${titleId}-score`} className="font-semibold">
           Score, formula {formulaVersion}
@@ -123,6 +102,17 @@ export function FindingDetail({
           </tbody>
         </table>
         <p className="text-muted-foreground text-sm">{VALUE_INPUT_LABELS[factors.value_input]}</p>
+        <p className="font-mono text-sm break-words">
+          {describeCalculation(
+            {
+              roleWeight: factors.role_weight,
+              controlFactor: factors.control_factor,
+              valueFactor: factors.value_factor,
+              score: recomputed,
+            },
+            formatScore(recomputed),
+          )}
+        </p>
         <p className="text-sm">
           Recomputed from the factors: <span className="font-mono">{formatScore(recomputed)}</span>.{' '}
           {matches
@@ -130,6 +120,28 @@ export function FindingDetail({
             : 'It does not match the reported score. Do not rely on this report.'}
         </p>
       </section>
+      {authority.control.class === 'spl-multisig' ? (
+        <section aria-labelledby={`${titleId}-signers`} className="flex flex-col gap-3">
+          <h3 id={`${titleId}-signers`} className="font-semibold">
+            Signers ({authority.control.threshold} of {authority.control.members.length} required)
+          </h3>
+          <ul className="flex flex-col gap-2 text-sm">
+            {authority.control.members.map((member) => (
+              <li
+                key={member.key}
+                className="border-line flex flex-wrap justify-between gap-2 border-b pb-2"
+              >
+                <span className="font-mono break-all">{member.key}</span>
+                <span className="text-muted-foreground">{CONTROL_LABELS[member.class]}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-muted-foreground text-sm">
+            Signer classes use the Ed25519 curve check only. A multisig of Ed25519 keys is still
+            Ed25519.
+          </p>
+        </section>
+      ) : null}
       <section aria-labelledby={`${titleId}-evidence`} className="flex flex-col gap-3">
         <h3 id={`${titleId}-evidence`} className="font-semibold">
           Evidence

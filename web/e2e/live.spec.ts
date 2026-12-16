@@ -69,9 +69,8 @@ test('the report can be downloaded as JSON', async ({ page }) => {
   expect((await download).suggestedFilename()).toBe(`lodemap-${TOKEN_2022}-mainnet-beta.json`);
 });
 
-test('an evidence drawer links to the finding page, which shows the same evidence', async ({
-  page,
-}) => {
+test('on a narrow screen an evidence drawer links to the finding page', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
   await page.goto('/scan/token-2022-mint');
   await page
     .getByRole('button', { name: /^Evidence for LODE-MINT-001/ })

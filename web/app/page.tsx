@@ -39,6 +39,7 @@ export default function HomePage() {
   const examples = listExamples();
   const lab = loadRecordedLab().data;
   const legacyLimit = lab.fits[0]?.rows[0]?.legacy.limit;
+  const v1Limit = lab.fits[0]?.rows[0]?.v1.limit;
   const hero = findExample('token-2022-mint') ?? examples[0];
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-3 py-3 sm:px-4">
@@ -119,7 +120,7 @@ export default function HomePage() {
       </div>
       {legacyLimit === undefined ? null : (
         <Panel>
-          <SizeHighlights rows={lab.sizes} legacyLimit={legacyLimit} />
+          <SizeHighlights rows={lab.sizes} legacyLimit={legacyLimit} v1Limit={v1Limit} />
           <p className="text-sm">
             <Link href="/lab" className="text-primary font-medium underline underline-offset-4">
               Open the PQ lab

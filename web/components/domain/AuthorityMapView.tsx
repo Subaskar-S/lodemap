@@ -69,6 +69,8 @@ interface AuthorityMapViewProps {
   readonly findings: readonly Finding[];
   /** Called with a finding id when a marker is activated. Without it the map is a picture only. */
   readonly onSelect?: (findingId: string) => void;
+  /** Id of the marker to show as selected. Leave it out when the page has no selection. */
+  readonly selectedId?: string | undefined;
   /** Heading above the map. Defaults to "Authority map". */
   readonly title?: string;
   /** Set to `false` when the page already shows the heading. The map keeps it for screen readers. */
@@ -85,6 +87,7 @@ export function AuthorityMapView({
   target,
   findings,
   onSelect,
+  selectedId,
   title,
   showTitle = true,
 }: AuthorityMapViewProps) {
@@ -197,9 +200,17 @@ export function AuthorityMapView({
               ))}
               <circle
                 r={node.radius + 7}
-                className="stroke-primary fill-none opacity-0 group-focus-visible:opacity-100"
+                className="stroke-primary fill-none opacity-0 transition-opacity duration-150 group-hover:opacity-60 group-focus-visible:opacity-100"
                 strokeWidth={3}
               />
+              {node.id === selectedId ? (
+                <circle
+                  r={node.radius + 7}
+                  className="stroke-foreground fill-none"
+                  strokeWidth={3}
+                  data-selected="true"
+                />
+              ) : null}
               <circle r={node.radius + 10} className="fill-transparent" />
               <path d={markerPath(node.level, node.radius)} fill="currentColor" />
               <text
@@ -223,7 +234,8 @@ export function AuthorityMapView({
               {...common}
               role="button"
               tabIndex={0}
-              aria-label={`${name}. Open evidence.`}
+              aria-label={`${name}. Show details.`}
+              aria-pressed={selectedId === undefined ? undefined : node.id === selectedId}
               className={`${common.className} cursor-pointer outline-none`}
               onClick={() => {
                 onSelect(node.id);

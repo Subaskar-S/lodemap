@@ -22,10 +22,12 @@ interface FindingsTableProps {
   readonly total: number;
   /** Switches every filter back on. */
   readonly onReset: () => void;
+  /** Id of the finding the inspector shows. Its row is highlighted. Leave it out without one. */
+  readonly selectedId?: string | undefined;
 }
 
 /** Findings with their risk, basis and a button that opens the evidence drawer. */
-export function FindingsTable({ findings, total, onReset }: FindingsTableProps) {
+export function FindingsTable({ findings, total, onReset, selectedId }: FindingsTableProps) {
   const { open } = useEvidence();
   const shown = viewFindings(findings, DEFAULT_VIEW);
   if (total === 0) {
@@ -82,7 +84,10 @@ export function FindingsTable({ findings, total, onReset }: FindingsTableProps) 
           </TableHeader>
           <TableBody>
             {shown.map((finding) => (
-              <TableRow key={finding.id}>
+              <TableRow
+                key={finding.id}
+                data-state={finding.id === selectedId ? 'selected' : undefined}
+              >
                 <TableCell>
                   <RiskBadge scoreBp={finding.score} />
                 </TableCell>

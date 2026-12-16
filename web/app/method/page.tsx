@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageShell } from '@/components/domain/PageShell';
+import { ScoreCalculator } from '@/components/domain/ScoreCalculator';
 import { RiskBadge } from '@/components/domain/RiskBadge';
 import { findExample } from '@/lib/examples';
 import { ROLE_LABELS, VALUE_INPUT_LABELS } from '@/lib/labels';
@@ -144,6 +145,17 @@ export default function MethodPage() {
         </section>
       ) : null}
 
+      <section aria-labelledby="try-title" className="flex flex-col gap-4">
+        <h2 id="try-title" className="text-xl font-semibold">
+          Try the formula
+        </h2>
+        <p className="max-w-[68ch]">
+          Change the role, the control or the balance and watch the score move. Every choice is a
+          value the engine can produce, and the arithmetic is the same integer calculation the
+          reports use. The weights are judgement calls, not measurements.
+        </p>
+        <ScoreCalculator />
+      </section>
       <section aria-labelledby="levels-title" className="flex flex-col gap-3">
         <h2 id="levels-title" className="text-xl font-semibold">
           Levels and labels
