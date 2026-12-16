@@ -10,6 +10,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Changed
 
+- The home page offers one-click live scans of the three sample accounts, and is about 340 px shorter at 1440 px.
+- Authority map labels are larger (ring labels 13, short marker labels 15 SVG units).
 - The scan bar on a report page is one row. The sample links stay on the home page.
 - The workspace version is 0.1.0, so reports no longer say `Tool version: 0.0.0`.
 
