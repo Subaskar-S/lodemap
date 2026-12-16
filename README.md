@@ -71,7 +71,7 @@ For example, the mint authority of a recorded Token-2022 mint is held by a 1-of-
 ## How it is verified
 
 - **Rust:** 201 tests run offline on recorded mainnet responses: unit, property (`proptest`), snapshot (`insta`), known-answer tests for the PQ schemes (NIST ACVP and RFC 8032), and a cross-check of two ML-DSA implementations. Decoders that parse untrusted bytes have fuzz targets. Line coverage measured with `cargo llvm-cov`: 89.7% for `lodemap-core`, 91.4% for `lodemap-pq`.
-- **Web:** 260 unit and component tests (96.1% of `lib/` covered), 69 browser tests on a production build including axe accessibility checks in both themes, and Lighthouse budgets in CI.
+- **Web:** 264 unit and component tests (97.0% of `lib/` covered), 71 browser tests on a production build including axe accessibility checks in both themes, and Lighthouse budgets in CI.
 - **Contracts:** the JSON Schema and the OpenAPI document are generated from the Rust types. A test fails if the committed copy drifts, and the TypeScript types are generated from them.
 - **CI:** format, `clippy -D warnings`, tests, docs, `cargo deny`, `cargo audit`, `typos`, `markdownlint` and `actionlint` on every push.
 
