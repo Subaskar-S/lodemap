@@ -5,7 +5,7 @@ expression: stdout(&out)
 [
   {
     "schema_version": "0.1.0",
-    "tool_version": "0.0.0",
+    "tool_version": "0.1.0",
     "formula_version": "v0.1",
     "target": {
       "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
@@ -70,7 +70,7 @@ expression: stdout(&out)
   },
   {
     "schema_version": "0.1.0",
-    "tool_version": "0.0.0",
+    "tool_version": "0.1.0",
     "formula_version": "v0.1",
     "target": {
       "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",

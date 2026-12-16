@@ -7,7 +7,7 @@ expression: text
 - Target kind: upgradeable-program
 - Cluster: mainnet-beta
 - Slot: 481387702
-- Tool version: 0.0.0
+- Tool version: 0.1.0
 - Formula version: v0.1
 - Schema version: 0.1.0
 

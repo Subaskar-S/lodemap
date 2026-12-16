@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 # Equals the pinned toolchain until an MSRV job proves a lower value.
 rust-version = "1.100"
@@ -12,9 +12,9 @@ publish = false
 
 [workspace.dependencies]
 # Internal crates
-lodemap-core = { path = "crates/lodemap-core", version = "0.0.0" }
-lodemap-pq = { path = "crates/lodemap-pq", version = "0.0.0" }
-lodemap-report = { path = "crates/lodemap-report", version = "0.0.0" }
+lodemap-core = { path = "crates/lodemap-core", version = "0.1.0" }
+lodemap-pq = { path = "crates/lodemap-pq", version = "0.1.0" }
+lodemap-report = { path = "crates/lodemap-report", version = "0.1.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
