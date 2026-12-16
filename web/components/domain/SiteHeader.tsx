@@ -1,14 +1,9 @@
 import Link from 'next/link';
+import { NavLinks } from '@/components/domain/NavLinks';
 import { ThemeToggle } from '@/components/domain/ThemeToggle';
+import { REPO_URL } from '@/lib/links';
 
-const LINKS = [
-  { href: '/', label: 'Scan' },
-  { href: '/lab', label: 'PQ lab' },
-  { href: '/method', label: 'Method' },
-  { href: '/about', label: 'About' },
-] as const;
-
-/** Top bar: the wordmark, the four routes on one row, and the theme button. */
+/** Top bar: the wordmark, the four routes on one row, the source link and the theme button. */
 export function SiteHeader() {
   return (
     <header className="border-border bg-card no-print border-b">
@@ -17,20 +12,16 @@ export function SiteHeader() {
           Lodemap
         </Link>
         <div className="flex items-center gap-0.5 sm:gap-4">
-          <nav aria-label="Main">
-            <ul className="text-muted-foreground flex items-center gap-x-0 text-sm sm:gap-x-3">
-              {LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-foreground inline-flex min-h-11 items-center px-1 whitespace-nowrap underline-offset-4 hover:underline sm:min-h-9 sm:px-2"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <NavLinks />
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground hover:text-foreground hidden min-h-9 items-center px-2 text-sm sm:inline-flex"
+          >
+            Source
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <ThemeToggle />
         </div>
       </div>

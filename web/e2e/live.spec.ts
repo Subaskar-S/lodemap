@@ -56,8 +56,9 @@ test('a slow scan shows the loading state with a cancel link, then fails honestl
   await page.goto('/');
   await page.getByLabel('Solana address').fill(SLOW);
   await page.getByRole('button', { name: 'Scan address' }).click();
-  await expect(page.getByRole('status')).toContainText('Scanning');
+  await expect(page.getByRole('heading', { name: 'Scanning' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Cancel and go back' })).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveAttribute('max', '60');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('No account at this address');
 });
 

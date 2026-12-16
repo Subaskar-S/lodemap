@@ -1,7 +1,8 @@
 'use client';
 
+import { LoaderCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useId, useState } from 'react';
+import { useId, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { checkAddress } from '@/lib/address';
@@ -28,6 +29,7 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
   const [value, setValue] = useState('');
   const [touched, setTouched] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
   const [cluster, setCluster] = useState<(typeof CLUSTER_CHOICES)[number]>('mainnet-beta');
   const clusterId = useId();
 
@@ -40,12 +42,17 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
     setNotice(null);
     if (!check.ok) return;
     if (liveEnabled) {
-      router.push(`/scan/live?address=${encodeURIComponent(check.address)}&cluster=${cluster}`);
+      const href = `/scan/live?address=${encodeURIComponent(check.address)}&cluster=${cluster}`;
+      startTransition(() => {
+        router.push(href);
+      });
       return;
     }
     const path = recordedPaths[check.address];
     if (path) {
-      router.push(path);
+      startTransition(() => {
+        router.push(path);
+      });
       return;
     }
     setNotice(
@@ -53,7 +60,12 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
     );
   }
 
-  const message = error ?? notice;
+  const message =
+    error ??
+    notice ??
+    (pending
+      ? 'Scan started. A wallet or mint takes a few seconds. An upgradeable program can take about 30 seconds.'
+      : null);
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-2">
@@ -103,8 +115,15 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
             </select>
           </>
         ) : null}
-        <Button type="submit" size="lg" className="h-11 px-5 sm:h-10">
-          Scan address
+        <Button type="submit" size="lg" disabled={pending} className="h-11 min-w-36 px-5 sm:h-10">
+          {pending ? (
+            <>
+              <LoaderCircle aria-hidden="true" className="animate-spin" />
+              Opening scan
+            </>
+          ) : (
+            'Scan address'
+          )}
         </Button>
       </div>
       <p

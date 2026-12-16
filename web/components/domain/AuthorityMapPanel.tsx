@@ -2,6 +2,7 @@
 import { AuthorityMapView } from '@/components/domain/AuthorityMapView';
 import { AuthorityTable } from '@/components/domain/AuthorityTable';
 import { useEvidence } from '@/components/domain/EvidenceProvider';
+import { MapReadingNote } from '@/components/domain/MapReadingNote';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Finding, Report } from '@/lib/generated/report';
@@ -25,7 +26,8 @@ export function AuthorityMapPanel({ target, findings }: AuthorityMapPanelProps) 
             <TabsTrigger value="table">Table view</TabsTrigger>
           </TabsList>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-3">
+          <MapReadingNote />
           <TabsContent value="ring">
             <AuthorityMapView
               target={target}

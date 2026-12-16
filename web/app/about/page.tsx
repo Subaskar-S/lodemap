@@ -30,15 +30,19 @@ const LIMITS = [
 const STATUS = [
   [
     'Working',
-    'Command-line scanner, scoring, JSON, Markdown, HTML, SARIF and CBOM reports, a GitHub Action, and the PQ lab.',
+    'Command-line scanner, scoring, JSON, Markdown, HTML, SARIF and CBOM reports, the PQ lab, and the website with live scans of mainnet-beta and devnet addresses.',
   ],
   [
     'Working, recorded',
-    'This website shows recorded reports and recorded PQ lab data. Nothing here is fetched live.',
+    'The sample reports and the PQ lab figures on this website are recordings, and each page says so. A scan you start yourself is read live and is labelled live.',
+  ],
+  [
+    'Tested locally',
+    'The GitHub Action ran on a developer machine with a live RPC endpoint. It has not yet run on GitHub.',
   ],
   [
     'Not built yet',
-    'The hosted API and live scans from the website. The command-line tool already scans live.',
+    'Open access to the hosted API (it needs a token today), a published binary release (build from source today), and scanning of Squads multisigs.',
   ],
 ] as const;
 

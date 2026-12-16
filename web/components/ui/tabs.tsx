@@ -116,7 +116,7 @@ function TabsContent({ value, className, ...props }: TabsContentProps) {
       aria-labelledby={`${tabs.baseId}-tab-${value}`}
       hidden={tabs.value !== value}
       data-slot="tabs-content"
-      className={cn('min-w-0', className)}
+      className={cn('animate-in fade-in min-w-0 duration-200', className)}
       {...props}
     />
   );

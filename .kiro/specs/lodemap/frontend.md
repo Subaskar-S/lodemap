@@ -200,3 +200,16 @@ Decided with the maintainer after the first review. This section changes section
 - Report layout: scan bar, four key figures (top risk score, authorities found, smallest measured PQ signature, snapshot slot), a 260 px filter rail (severity and basis with counts), the authority map (7 of 12 columns, with a ring and table switch) and the findings table (5 of 12). The zones stack below 1280 px.
 - Severity shapes: triangle (high), diamond (elevated), square (low). The label "High" is the engine's word and stays.
 - Components come from shadcn/ui, restyled to the tokens. Parts that need inline styles are replaced (ADR 0011).
+
+## 11. Clarity and feedback revision (16 Dec 2026)
+
+Decided after a review that found the home page hard to read for a newcomer. Changes sections 3 and 5 where they differ.
+
+- The home page opens with a hero that says in plain words what Lodemap does, then the scan field, then recorded samples, then three things you get (which keys control it, how exposed each is, what to migrate first).
+- A "Four ways to use Lodemap" block follows: website, command line, GitHub Action, HTTP API. Each card has a state badge in exact words (Live, Works today, Tested locally and not yet run on GitHub, Hosted API needs a token), a copyable example where one exists, and links to the guide. The text lives in `lib/use-cases.ts` and a test keeps the hosting vendor out of it. Update the badge when the state changes.
+- The key-figure tiles were removed from the home page. The PQ size table already shows the measured figures.
+- Every authority map has a short "how to read it" paragraph.
+- Header: the current page is marked (`aria-current`, weight, underline), and a Source link opens the repository.
+- Feedback: a 150 ms colour transition on links, buttons, tabs and inputs (reduced motion switches it off), a fade when a tab panel opens, a spinner on the scan button while the scan page opens, and on the loading page the real elapsed seconds against the time limit in a progress bar. There is no step-by-step progress because the scan runs on the server and reports none, and none is invented.
+- A fade on every page change was tried and removed: it raised Largest Contentful Paint from about 0.9 s to above 2.5 s in Lighthouse.
+- The About status list was out of date (it said live scans were not built) and now matches reality.
