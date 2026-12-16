@@ -27,7 +27,7 @@ A measuring instrument, not a crypto landing page. Light-first, because reports 
 | `line` | `#C5CFD2` | Decorative dividers and gridlines only |
 | `line-strong` | `#74888D` | Input and control borders (needs 3:1) |
 
-Contrast verified on 12 Dec 2026 with a WCAG 2.x script (relative luminance): `kelp` on `fog` 13.24, on `paper` 14.52; `tide` on `fog` 5.17, on `paper` 5.67; `flare` on `fog` 4.85, on `paper` 5.32; `beacon-ink` on `fog` 4.63, on `paper` 5.08 (changed from `#A8650A` on 14 Dec 2026: it measured 4.11 on `fog`, and axe flagged it as body text); `line-strong` on `fog` 3.30, on `paper` 3.62; `paper` on `tide` 5.67; `kelp` on `beacon` 7.90. The first palette failed three checks (`flare` 4.31 on `fog`; `beacon` 1.68 to 1.84 as a marker; `line` 1.54 as a control border), so those tokens were changed. Re-run after any colour change.
+Contrast verified with a WCAG 2.x script (relative luminance): `kelp` on `fog` 13.24, on `paper` 14.52; `tide` on `fog` 5.17, on `paper` 5.67; `flare` on `fog` 4.85, on `paper` 5.32; `beacon-ink` on `fog` 4.63, on `paper` 5.08 (changed from `#A8650A`: it measured 4.11 on `fog`, and axe flagged it as body text); `line-strong` on `fog` 3.30, on `paper` 3.62; `paper` on `tide` 5.67; `kelp` on `beacon` 7.90. The first palette failed three checks (`flare` 4.31 on `fog`; `beacon` 1.68 to 1.84 as a marker; `line` 1.54 as a control border), so those tokens were changed. Re-run after any colour change.
 
 Risk scale is a single ordered ramp (low, elevated, high; the highest level is called "High" in the UI because the engine, the CLI and SARIF use `high`; the colour token keeps the name `risk-critical`) paired with text labels and distinct marker shapes, so it works for colour-blind users and in grayscale print. No gradients as decoration. No Solana-brand gradient imitation.
 
@@ -44,7 +44,7 @@ Risk scale is a single ordered ramp (low, elevated, high; the highest level is c
 | `line-dark` | `#284347` | Decorative dividers and gridlines only |
 | `line-strong-dark` | `#60808A` | Input and control borders (needs 3:1) |
 
-Dark contrast verified on 12 Dec 2026: `mist` on `abyss` 14.74, on `deck` 12.70; `tide-lit` on `abyss` 7.39, on `deck` 6.36; `flare-lit` on `abyss` 6.95, on `deck` 5.99; `beacon` on `deck` 8.05; `line-strong-dark` on `deck` 3.59, on `abyss` 4.16; `abyss` on `tide-lit` 7.39 and on `beacon` 9.34. `line-dark` (1.44 on `deck`) is decorative only.
+Dark contrast verified: `mist` on `abyss` 14.74, on `deck` 12.70; `tide-lit` on `abyss` 7.39, on `deck` 6.36; `flare-lit` on `abyss` 6.95, on `deck` 5.99; `beacon` on `deck` 8.05; `line-strong-dark` on `deck` 3.59, on `abyss` 4.16; `abyss` on `tide-lit` 7.39 and on `beacon` 9.34. `line-dark` (1.44 on `deck`) is decorative only.
 
 Theme behaviour:
 
@@ -59,7 +59,7 @@ Theme behaviour:
 
 | Role | Face (self-hosted) | Notes |
 | --- | --- | --- |
-| Interface and headings | Schibsted Grotesk (SIL OFL 1.1, verified in the google/fonts repository 12 Dec 2026) | Humanist grotesque, readable at small sizes, distinct from the usual defaults |
+| Interface and headings | Schibsted Grotesk (SIL OFL 1.1, verified in the google/fonts repository) | Humanist grotesque, readable at small sizes, distinct from the usual defaults |
 | Addresses, hashes, byte counts | JetBrains Mono (SIL OFL 1.1, verified the same way) | Tabular figures, clear 0/O and 1/l/I |
 
 Both licences permit self-hosting. Availability through `next/font/google` and Tamil or other script coverage are not needed for the English UI and not verified.
@@ -191,39 +191,16 @@ Checked the plan against common templated outputs: not cream-and-terracotta, not
 - Works fully with keyboard only. Works in print and grayscale.
 - Recorded and live data are never confusable.
 
-## 10. Dashboard revision (15 Dec 2026)
+## 10. Current design decisions
 
-Decided with the maintainer after the first review. This section changes sections 2 and 4 where they differ.
+These change sections 2 to 5 where they differ.
 
-- Dark is the default theme, with the tokens in section 2. A single icon button cycles dark, light and system. Print stays light.
-- Every block sits in a framed panel (`--panel` fill, `--border` line, 1 px). Controls use `--border-strong`. Spacing between panels is `gap-3`. The page is full width up to 1440 px.
-- Report layout: scan bar, four key figures (top risk score, authorities found, smallest measured PQ signature, snapshot slot), a 260 px filter rail (severity and basis with counts), the authority map (7 of 12 columns, with a ring and table switch) and the findings table (5 of 12). The zones stack below 1280 px.
-- Severity shapes: triangle (high), diamond (elevated), square (low). The label "High" is the engine's word and stays.
-- Components come from shadcn/ui, restyled to the tokens. Parts that need inline styles are replaced (ADR 0011).
-
-## 11. Clarity and feedback revision (16 Dec 2026)
-
-Decided after a review that found the home page hard to read for a newcomer. Changes sections 3 and 5 where they differ.
-
-- The home page opens with a hero that says in plain words what Lodemap does, then the scan field, then recorded samples, then three things you get (which keys control it, how exposed each is, what to migrate first).
-- A "Four ways to use Lodemap" block follows: website, command line, GitHub Action, HTTP API. Each card has a state badge in exact words (Live, Works today, Tested locally and not yet run on GitHub, Hosted API needs a token), a copyable example where one exists, and links to the guide. The text lives in `lib/use-cases.ts` and a test keeps the hosting vendor out of it. Update the badge when the state changes.
-- The key-figure tiles were removed from the home page. The PQ size table already shows the measured figures.
-- Every authority map has a short "how to read it" paragraph.
-- Header: the current page is marked (`aria-current`, weight, underline), and a Source link opens the repository.
-- Feedback: a 150 ms colour transition on links, buttons, tabs and inputs (reduced motion switches it off), a fade when a tab panel opens, a spinner on the scan button while the scan page opens, and on the loading page the real elapsed seconds against the time limit in a progress bar. There is no step-by-step progress because the scan runs on the server and reports none, and none is invented.
-- A fade on every page change was tried and removed: it raised Largest Contentful Paint from about 0.9 s to above 2.5 s in Lighthouse.
-- The About status list was out of date (it said live scans were not built) and now matches reality.
-
-## 12. Inspector, calculator and limit switch (16 Dec 2026)
-
-Built after a review of an outside design suggestion. Only the parts that fit the data and the honesty rules were taken. Changes sections 4 and 10 where they differ.
-
-- Report page, wide screens (the `xl` breakpoint, 80 rem): the map and the findings table stack in the middle column. A sticky inspector on the right always shows one authority: role, control, basis, score calculation (for example `9,000 × 8,500 × 10,000 ÷ 10,000² = 76.5`), signers and evidence. It starts on the highest score. A click on a marker or a table row changes it, and the selected marker and row are highlighted. No drawer opens on a wide screen.
-- Report page, narrow screens: no inspector. The same content opens in the evidence drawer, as before. The detail view now lists the score before the signers.
-- Method page: "Try the formula". Selects offer only values the engine can produce (role, control, signatures required, Ed25519 signers, balance tier). The arithmetic is the same `recomputeScore` the reports use. `lib/score-model.ts` repeats the tables of `docs/methodology.md`, and `score-model.test.ts` reads that document and the recorded reports to fail when they differ. A new formula version needs a change in the Rust table, the document and this file.
-- Home page: the size table has a switch between the legacy limit (1,232 B) and the version 1 limit (4,096 B), both from the recorded lab data. It compares one signature with the limit. A whole transaction carries more, and the text says so. The scale stays fixed so only the tick moves.
-- PQ lab: a card per scheme (Ed25519 as the baseline, then ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512) with the measured sizes, the standard and its status, and the median timings. A highlight badge (smallest signature, smallest public key, fastest to verify, fastest to sign) is computed by `schemeHighlights` in `lib/pq-lab.ts` from the recorded data. It needs one clear winner among the post-quantum schemes, so a tie gives none, and timing badges need a timing for every scheme and a release build. In the recorded data Falcon-512 verifies fastest, not ML-DSA-44.
-- PQ lab, transaction fit: tabs for model A, B and C show one model at a time under the Ed25519 baseline. The table behind the chart still lists every model.
-- Transitions are off until the page has loaded. `public/theme-init.js` sets `data-motion` after the load event, and `globals.css` turns every transition off without it. Without this gate every control faded from the light theme to the dark one on each page load.
-
-Not taken from the suggestion: sample tabs that replace the page in place (reports keep stable URLs), "fastest verify" or similar badges not computed from measured data, a hosted-explorer "recorded preview" label (live scans work), `cargo install --git` (it ignores the pinned toolchain and fails), and raw colour classes (tokens only).
+- **Theme:** dark by default. One icon button cycles dark, light and system. Print stays light.
+- **Layout:** every block is a framed panel (`--panel` fill, `--border` line). The page is full width up to 1440 px. Text pages (PQ lab, Method, About) use a sticky "On this page" rail on wide screens.
+- **Report page:** one-row scan bar, identity panel with a "Review first" line (the top finding, how it is controlled, its score), four key figures, a filter rail (severity, basis), the authority map (ring or table), the findings table, then plan, signature dependencies, export and limitations. On wide screens a sticky inspector shows one authority with its score calculation. On narrow screens the evidence drawer shows the same content.
+- **Severity:** triangle (high), diamond (elevated), square (low), always with the word. "High" is the engine's word.
+- **Home page:** a plain-words hero, the scan field, recorded samples, a recorded result with its map, the size table with a switch between the legacy (1,232 B) and version 1 (4,096 B) limits, and a block on the four ways to use Lodemap. Each way shows an exact state badge. The text is in `lib/use-cases.ts`. Update a badge when its state changes.
+- **PQ lab:** a card per scheme, measured sizes, transaction fit with tabs for model A, B and C, and timings with their machine, build, runs and library versions. Highlight badges are computed from the data and need one clear winner.
+- **Method page:** a formula calculator that offers only values the engine can produce. `lib/score-model.ts` repeats the tables of `docs/methodology.md`, and a test fails if they differ.
+- **Feedback:** a short colour transition on controls (off for reduced motion and until the page has loaded), a spinner on the scan button, and on the loading page the real elapsed time against the limit. No step-by-step progress is shown because the server reports none.
+- **Components:** shadcn/ui restyled to the tokens. Parts that need inline styles are replaced because of the Content-Security-Policy (ADR 0011).

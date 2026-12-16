@@ -9,13 +9,13 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 - [x] 0.3 Choose Solana crates and RPC approach (ADR 0002). Spike: on-curve check and layouts decoded from real accounts.
 - [x] 0.4 Cargo workspace, toolchain pin, `rustfmt.toml`, `deny.toml`, `LICENSE`, `SECURITY.md`, `README.md`, `ROADMAP.md`.
 - [x] 0.5 CI workflow: format, clippy `-D warnings`, test, doc, `cargo deny`, `cargo audit`, web gates, and `actionlint`. All jobs green on GitHub.
-- [x] 0.6 Probe RPC feasibility and record fixtures: program, programdata, authority owner, USDC and PYUSD mints, SPL multisig (2026-12-12); stake account, wallet with token holdings, Squads v4 multisig (2026-12-13).
+- [x] 0.6 Probe RPC feasibility and record fixtures for a program, its data account, authority owner, mints, an SPL multisig, a stake account, a wallet and a Squads v4 multisig.
 - [x] 0.7 Tooling config: workspace lints, `taplo`, `.editorconfig`, `typos`, `markdownlint`, `lefthook`, PR template, CODEOWNERS, Conventional Commits check.
 - [x] 0.8 Web tooling: pinned Node and pnpm, strict `tsconfig`, ESLint flat config, Prettier, Vitest. Playwright, axe and Lighthouse CI are added in Phase 8.
-- [x] 0.9 Contract pipeline. Done: JSON Schema generated from Rust (`docs/schema/report.schema.json`, drift test), TypeScript types generated from it (`web/lib/generated/report.ts`, `pnpm gen:types:check` in CI). OpenAPI 3.1 for `POST /scan` is generated from the Rust types with a drift test (`docs/schema/openapi.json`, done with 8.1).
+- [x] 0.9 Contract pipeline: JSON Schema and OpenAPI 3.1 generated from the Rust types, with drift tests; TypeScript types generated and checked in CI.
 - [x] 0.10 Editor hooks for format and lint on save (local configuration, not committed).
 - [x] 0.11 Colour contrast checked for light and dark tokens (three tokens changed); fonts are SIL OFL.
-- [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005). CBOM renderer and `--format cbom` done on 14 Dec 2026; the website download is open under 8.8.
+- [x] 0.12 CycloneDX 1.6 CBOM mapping (ADR 0005), `--format cbom`, and the website download for live scans.
 - **Exit:** workspace builds, CI green, all VERIFY items answered or explicitly parked, a trivial change passes every gate locally and in CI.
 
 ## Phase 1: PQ core (`lodemap-pq`, `lodemap-model`)
@@ -92,24 +92,24 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 
 ## Phase 8: API and web dashboard (follows `frontend.md` build order; starts after Phase 5 passes, in parallel with Phase 6 and 7 if time allows)
 
-- [~] 8.1 `lodemap-api`: endpoints, typed errors, rate limit, input limits, RPC allowlist, replay mode, OpenAPI. Done (ADR 0010): `POST /scan` function with typed errors (400, 401, 404, 422, 429, 502, 503, 504), bearer token, 1 KiB body limit, server-chosen RPC endpoints, two scans at a time per instance, 55 s deadline, 15 offline tests. OpenAPI 3.1 document `docs/schema/openapi.json` generated from the Rust types with a drift test. Open: per-visitor rate limit (belongs in the platform firewall), replay mode.
-- [x] 8.2 Generate TypeScript client; contract drift check in CI. Done: `lib/generated/api.ts` is generated from the OpenAPI document by `pnpm gen:types`, `gen:types:check` runs in CI, and a compile-time check ties the web cluster and format lists to it.
+- [~] 8.1 `lodemap-api` (ADR 0010): `POST /scan` with typed errors, bearer token, input and time limits, server-chosen RPC endpoints, OpenAPI. Open: per-visitor rate limit (set in the platform firewall), replay mode.
+- [x] 8.2 TypeScript client generated from OpenAPI; drift check in CI.
 - [x] 8.3 Tokens, type scale, layout, `AddressInput`, badges. Also theme toggle, CSP with nonces, `/method` and `/about`.
 - [x] 8.4 Report page from recorded JSON; `FindingsTable`, `EvidenceDrawer`, `LimitationsPanel`. Five recorded reports; signature-dependency section for programs.
 - [x] 8.5 `AuthorityMap` with table alternative and keyboard support. Signer dots for multisigs.
 - [x] 8.6 PQ lab: `SizeTable`, `ByteBudget`, benchmark results page. Data from `lodemap pq lab`, with a committed JSON Schema.
-- [~] 8.7 Live integration, all states (loading, partial, error, recorded, not found, rate limited). Done and checked against the deployed API on 14 Dec 2026: a wallet scan, an upgradeable program scan (27 s, with signature dependencies) and a missing account. Open: `ScanProgress` and partial results (one request today).
-- [~] 8.8 Export, print stylesheet, permalinks. Done: JSON download, print button, CLI commands for Markdown, HTML and SARIF, finding pages for recorded reports. Markdown, HTML, SARIF and CBOM downloads for live scans (API `format` option, `GET /scan/live/download`, ADR 0009 addendum). Open: permalinks for live scans (need stored snapshots).
-- [~] 8.9 Accessibility pass (axe + manual keyboard and screen reader), performance pass, visual baselines. Done: Playwright on a production build with axe (WCAG A and AA, 10 routes, light and dark), no sideways scroll at 360, 768 and 1440 px, clean console. Lighthouse measured once on production (scores in `ROADMAP.md`). Lighthouse CI budgets (`web/lighthouserc.json`: performance 0.9, accessibility 1, best practices and SEO 0.95, LCP 2.5 s, CLS 0.1, TBT 200 ms on `/`, `/scan/token-2022-mint`, `/lab`) pass locally and run in the CI `web` job; the Playwright tests (60 behaviour tests, plus 9 pixel tests that stay local) run in the CI `e2e` job. Both jobs passed on GitHub on 16 Dec 2026. Pixel baselines at 360, 768 and 1440 px (macOS, local only: `pnpm e2e:visual`) and `eslint-plugin-import` ordering are done. Open: manual screen reader pass, baselines in CI (need a Linux baseline set).
+- [~] 8.7 Live integration with all states (loading, error, recorded, not found, rate limited). Open: partial results (one request today).
+- [~] 8.8 Export, print stylesheet, permalinks. Done: JSON, Markdown, HTML, SARIF and CBOM downloads, print, finding pages for recorded reports. Open: permalinks for live scans (need stored snapshots).
+- [~] 8.9 Accessibility, performance and visual checks. Done: axe in Playwright (light and dark), no sideways scroll at 360, 768 and 1440 px, Lighthouse CI budgets, macOS pixel baselines, import ordering. Open: manual screen reader pass, Linux pixel baselines in CI.
 - **Exit:** acceptance criteria in `frontend.md` section 9 pass.
 
 ## Phase 8b: Deployment
 
-- [~] 8b.1 Preview deploys per pull request; staging on merge; production on signed tag. Done 16 Dec 2026: website connected to GitHub, previews for non-`main` branches, no auto deploy of `main` (not yet seen on a pushed branch). Open: staging, production on a signed tag.
+- [~] 8b.1 Previews for branches other than `main`; no auto deploy of `main`. Open: staging, production on a signed tag.
 - [ ] 8b.2 Release workflow: binaries, SBOM, build attestations, checksums, crates.io dry run.
 - [ ] 8b.3 Publish through trusted publishing (no stored registry tokens) after the first manual publish.
 - [ ] 8b.4 Observability: logs, metrics, uptime and synthetic checks, alerts.
-- [~] 8b.5 `docs/operations.md` runbook; rehearse rollback. Done: runbook written, rollback rehearsed (about 6 s per command, 7 s until served), replay fallback page checked locally. Open: run the replay switch on the production project.
+- [~] 8b.5 `docs/operations.md` runbook, rollback rehearsed. Open: run the replay switch on the production project.
 - [ ] 8b.6 Container image (distroless, non-root) only if a container host is needed.
 - **Exit:** public site and release artifacts reachable; rollback rehearsed; replay fallback verified.
 
