@@ -40,4 +40,4 @@ No quantum computer is known to break Ed25519 today. Lodemap does not claim othe
 - Public RPC endpoints rate limit. A scan with the default endpoint can slow down or lose optional checks.
 - The reports record the cluster and slot but not the endpoint used.
 - Coverage of the Rust crates was measured once, on 14 Dec 2026, and is not a CI job yet. Coverage of the web `lib/` code is a CI gate with an 80% minimum. `markdownlint` runs in CI.
-- The GitHub Action has been tested locally with its script but has not yet run on GitHub.
+- The GitHub Action has run once on GitHub (16 December 2026, manual run, public RPC endpoint). It has not run on a schedule.

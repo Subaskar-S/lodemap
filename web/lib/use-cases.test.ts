@@ -15,9 +15,9 @@ describe('USE_CASES', () => {
     expect(action?.code).toContain('addresses-file:');
     expect(action?.code).toContain('fail-on:');
   });
-  it('says plainly that the Action has not run on GitHub and the API needs a token', () => {
+  it('says when the Action last ran on GitHub and that the API needs a token', () => {
     const labels = Object.fromEntries(USE_CASES.map((useCase) => [useCase.id, useCase.stateLabel]));
-    expect(labels.action).toMatch(/not yet run on GitHub/);
+    expect(labels.action).toMatch(/Ran on GitHub, 16 Dec 2026/);
     expect(labels.api).toMatch(/needs a token/);
   });
   it('keeps the hosting vendor out of public copy', () => {

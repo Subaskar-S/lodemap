@@ -37,8 +37,8 @@ const STATUS = [
     'The sample reports and the PQ lab figures on this website are recordings, and each page says so. A scan you start yourself is read live and is labelled live.',
   ],
   [
-    'Tested locally',
-    'The GitHub Action ran on a developer machine with a live RPC endpoint. It has not yet run on GitHub.',
+    'Ran once on GitHub',
+    'The GitHub Action built from source, scanned the example list and uploaded SARIF to code scanning on 16 December 2026, with the public RPC endpoint. It has run once.',
   ],
   [
     'Not built yet',

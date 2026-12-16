@@ -52,4 +52,5 @@ Outputs: `exit-code` (0 ok, 1 a finding reached `fail-on`, 2 error) and `sarif-f
 ## Notes
 
 - Results appear in the repository's security tab. Results about addresses you do not control are visible to everyone who can read that tab. Do not publish results about third-party projects without a disclosure process.
-- The script was tested locally with a live RPC endpoint. It has not yet run on GitHub.
+- The action ran on GitHub once, on 16 December 2026 (manual run of `lodemap-example.yml`, public RPC endpoint): it built from source, scanned `examples/addresses.txt` and uploaded SARIF to code scanning. The first attempt the same day failed because an unset `rpc-url` reached the CLI as an empty string. That is fixed and covered by `action/run.test.sh`.
+- Uploaded results appear as open alerts in the repository's security tab. Delete the analysis if the addresses are not yours to publish.
