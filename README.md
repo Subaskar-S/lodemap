@@ -58,7 +58,7 @@ cargo run --release -p lodemap-cli -- pq fit --example sol-transfer
 
 **3. Offline demo.** `scripts/demo.sh` replays recorded mainnet responses. It needs no network, no key and no RPC account, and it runs in about ten seconds after the first build. See [docs/demo.md](docs/demo.md).
 
-**4. CI.** The GitHub Action scans a list of addresses and uploads SARIF to code scanning. It built and ran on GitHub on 16 December 2026 ([docs/github-action.md](docs/github-action.md)). The scan exits with 1 when a score reaches `--fail-on`.
+**4. CI.** The GitHub Action scans a list of addresses and uploads SARIF to code scanning. It has run on GitHub ([docs/github-action.md](docs/github-action.md)). The scan exits with 1 when a score reaches `--fail-on`.
 
 ## How a score is built
 
@@ -70,7 +70,7 @@ For example, the mint authority of a recorded Token-2022 mint is held by a 1-of-
 
 ## How it is verified
 
-- **Rust:** 201 tests run offline on recorded mainnet responses: unit, property (`proptest`), snapshot (`insta`), known-answer tests for the PQ schemes (NIST ACVP and RFC 8032), and a cross-check of two ML-DSA implementations. Decoders that parse untrusted bytes have fuzz targets. Line coverage measured on 14 December 2026: 89.7% for `lodemap-core`, 91.4% for `lodemap-pq`.
+- **Rust:** 201 tests run offline on recorded mainnet responses: unit, property (`proptest`), snapshot (`insta`), known-answer tests for the PQ schemes (NIST ACVP and RFC 8032), and a cross-check of two ML-DSA implementations. Decoders that parse untrusted bytes have fuzz targets. Line coverage measured with `cargo llvm-cov`: 89.7% for `lodemap-core`, 91.4% for `lodemap-pq`.
 - **Web:** 260 unit and component tests (96.1% of `lib/` covered), 69 browser tests on a production build including axe accessibility checks in both themes, and Lighthouse budgets in CI.
 - **Contracts:** the JSON Schema and the OpenAPI document are generated from the Rust types. A test fails if the committed copy drifts, and the TypeScript types are generated from them.
 - **CI:** format, `clippy -D warnings`, tests, docs, `cargo deny`, `cargo audit`, `typos`, `markdownlint` and `actionlint` on every push.

@@ -18,8 +18,8 @@ The first run compiles the workspace. Later runs take seconds.
 
 1. `lodemap pq sizes`: key and signature sizes measured from real keys for Ed25519, ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512 (draft).
 2. `lodemap pq fit --example sol-transfer`: whether each scheme fits a simple transfer in the legacy, v0 and v1 formats, under three labelled modelling assumptions. These are models. No public wire format for PQ signatures exists.
-3. `lodemap scan` of a token mint (recorded 12 Dec 2026): its mint and freeze authorities are SPL multisigs. Each finding shows its score, the three factors behind it, its evidence (RPC method, account, slot) and a migration plan step. `--fail-on 90` does not trigger, so the exit code is 0.
-4. `lodemap scan` of an upgradeable program (recorded 14 Dec 2026): the upgrade authority is a PDA, scored below a direct key and flagged unresolved. Two signature-dependency results appear: an observed sample of transactions and a heuristic binary search, each labelled.
+3. `lodemap scan` of a token mint: its mint and freeze authorities are SPL multisigs. Each finding shows its score, the three factors behind it, its evidence (RPC method, account, slot) and a migration plan step. `--fail-on 90` does not trigger, so the exit code is 0.
+4. `lodemap scan` of an upgradeable program: the upgrade authority is a PDA, scored below a direct key and flagged unresolved. Two signature-dependency results appear: an observed sample of transactions and a heuristic binary search, each labelled.
 5. The same scan as SARIF.
 
 Every report from this demo begins its limitations with "Offline replay", because a recording is never live data.

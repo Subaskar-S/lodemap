@@ -45,7 +45,7 @@ These come from the recorded fixtures in this repository and can be reproduced w
 
 **An upgradeable program** (`JUP6Lkb...aV4`). Its upgrade authority is a system-owned account with no data that is off the Ed25519 curve, a PDA. No private key exists for it, so control passes to whichever program can sign for it. Lodemap scores it 40.0 of 100, below a direct key and above zero, flagged as unresolved, and does not try to find the controlling program.
 
-**Signature dependencies of another program** (`DoVEsk76...97e`, recorded 14 Dec 2026). All 20 of its 20 most recent successful transactions also contain an Ed25519 precompile instruction (observed co-occurrence, slots 481,387,651 to 481,387,704). Its binary (381,201 bytes without padding) contains the 32 bytes of the Instructions sysvar id once and none of the other patterns (heuristic). Of three programs examined while building the check, the binaries of two contained none of the text patterns, so the binary check can find little, and the report says so.
+**Signature dependencies of another program** (`DoVEsk76...97e`). All 20 of its 20 most recent successful transactions also contain an Ed25519 precompile instruction (observed co-occurrence, slots 481,387,651 to 481,387,704). Its binary (381,201 bytes without padding) contains the 32 bytes of the Instructions sysvar id once and none of the other patterns (heuristic). Of three programs examined while building the check, the binaries of two contained none of the text patterns, so the binary check can find little, and the report says so.
 
 ## What this does not show
 
@@ -62,6 +62,6 @@ The full list is in `docs/limitations.md`. The threat model is in `docs/threat-m
 - Following PDAs and Squads multisigs. Only the SPL Token multisig layout is decoded.
 - Open access to the hosted API. It needs a token today. The website calls it on the server, so a visitor does not need one.
 - A published binary release. The tool is built from source today (`cargo run -p lodemap-cli`).
-- Coverage of the Rust crates as a CI job. It was measured once on 14 Dec 2026 (89.7% for `lodemap-core`, 91.4% for `lodemap-pq`). Web coverage is a CI gate.
+- Coverage of the Rust crates as a CI job. It was measured once (89.7% for `lodemap-core`, 91.4% for `lodemap-pq`). Web coverage is a CI gate.
 - A scan of a curated public set, published only as aggregate or consented results.
 - Prices, key age and timelocks, which would sharpen the value factor.
