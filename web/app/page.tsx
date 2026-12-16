@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { HomeHero } from '@/components/domain/HomeHero';
 import { MapReadingNote } from '@/components/domain/MapReadingNote';
 import { Panel } from '@/components/domain/Panel';
+import { Verdict } from '@/components/domain/Verdict';
 import { UseCases } from '@/components/domain/UseCases';
 import { loadCommandData } from '@/lib/page-context';
 import { AuthorityMapView } from '@/components/domain/AuthorityMapView';
@@ -48,6 +49,7 @@ export default function HomePage() {
         {hero ? (
           <Panel className="min-w-0 xl:col-span-7">
             <h2 className="text-base font-semibold">What a result looks like (recorded example)</h2>
+            <Verdict findings={hero.report.findings} />
             <MapReadingNote />
             <AuthorityMapView
               target={hero.report.target}

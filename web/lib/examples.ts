@@ -26,7 +26,8 @@ const EXAMPLES: readonly RecordedExample[] = [
     id: 'token-2022-mint',
     shortTitle: 'Token-2022 mint',
     title: 'Token-2022 mint with extension authorities',
-    lookAt: 'Many authorities on one mint. Count how few distinct keys hold them.',
+    lookAt:
+      'Many authorities share one key here, so moving that one key to a PQ scheme covers all of them.',
     report: parseReport(token2022),
     recordedOn: '12 and 13 Dec 2026',
   },

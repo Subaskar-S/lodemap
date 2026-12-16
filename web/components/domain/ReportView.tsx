@@ -8,6 +8,7 @@ import { Panel } from '@/components/domain/Panel';
 import { PlanList } from '@/components/domain/PlanList';
 import { ReportMeta } from '@/components/domain/ReportMeta';
 import { ReportWorkspace } from '@/components/domain/ReportWorkspace';
+import { Verdict } from '@/components/domain/Verdict';
 import { SignatureDependencies } from '@/components/domain/SignatureDependencies';
 import { Button } from '@/components/ui/button';
 import { explorerAddressUrl } from '@/lib/explorer';
@@ -80,6 +81,7 @@ export function ReportView({
               </Button>
             ) : null}
           </div>
+          <Verdict findings={report.findings} />
           <KeySummary keys={keys} />
           {lookAt ? <p className="text-muted-foreground max-w-[80ch] text-sm">{lookAt}</p> : null}
         </Panel>
