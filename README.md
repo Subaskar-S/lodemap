@@ -2,7 +2,7 @@
 
 Open, verifiable post-quantum key inventory for Solana.
 
-> Status: phases 0 to 6 are done, phase 7 is partly done, and phase 8 is in progress. The website at <https://lodemap-nine.vercel.app> shows recorded reports, the authority map and the PQ lab, and runs live scans of mainnet-beta and devnet addresses through a small API (`crates/lodemap-api`, ADR 0010). A CycloneDX CBOM export exists in the CLI (`--format cbom`). Nothing here is a security product.
+> Status: phases 0 to 6 are done, phase 7 is partly done, and phase 8 is in progress. The website at <https://lodemap-pq.vercel.app> shows recorded reports, the authority map and the PQ lab, and runs live scans of mainnet-beta and devnet addresses through a small API (`crates/lodemap-api`, ADR 0010). A CycloneDX CBOM export exists in the CLI (`--format cbom`). Nothing here is a security product.
 
 ## What it will do
 

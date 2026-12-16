@@ -6,7 +6,7 @@ Runbook for the hosted Lodemap site and API. It records what was checked on 16 D
 
 | Part | Vercel project | URL | Deployed from |
 |---|---|---|---|
-| Website (Next.js) | `lodemap` | `https://lodemap-nine.vercel.app` | `web/` with the Vercel CLI |
+| Website (Next.js) | `lodemap` | `https://lodemap-pq.vercel.app` | `web/` with the Vercel CLI |
 | API (`POST /scan`, Rust function) | `lodemap-api` | `https://lodemap-api.vercel.app` | repository root with the Vercel CLI |
 
 Team: `subaskars-projects`. The website project `lodemap` has its root directory set to `web` and is connected to the GitHub repository. The API project `lodemap-api` has the root directory `crates/lodemap-api` and is not connected, so a Rust build never starts from a push.
