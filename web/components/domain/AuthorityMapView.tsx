@@ -133,8 +133,8 @@ export function AuthorityMapView({
                 x={label.x}
                 y={label.y + 5}
                 textAnchor="middle"
-                className="fill-muted-foreground stroke-background stroke-4 [paint-order:stroke]"
-                fontSize={15}
+                className="fill-muted-foreground stroke-background stroke-4 tracking-widest uppercase [paint-order:stroke]"
+                fontSize={11}
                 aria-hidden="true"
               >
                 {riskLabel(level)}

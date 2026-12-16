@@ -68,16 +68,14 @@ function UseCaseCard({ useCase }: { readonly useCase: UseCase }) {
         </CardHeader>
         <CardContent className="flex flex-1 flex-col gap-3">
           <p>{useCase.summary}</p>
-          {useCase.code === null ? null : (
-            <div className="flex flex-col gap-2">
-              <pre className="bg-background border-border rounded-md border p-3 font-mono text-xs break-words whitespace-pre-wrap">
-                <code>{useCase.code}</code>
-              </pre>
-              <div>
-                <CopyButton value={useCase.code} label={`Copy ${useCase.title} example`} />
-              </div>
+          <div className="flex flex-col gap-2">
+            <pre className="bg-background border-border rounded-md border p-3 font-mono text-xs break-words whitespace-pre-wrap">
+              <code>{useCase.code}</code>
+            </pre>
+            <div>
+              <CopyButton value={useCase.code} label={`Copy ${useCase.title} example`} />
             </div>
-          )}
+          </div>
           <p className="text-muted-foreground text-xs">{useCase.note}</p>
           <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {useCase.links.map((link) => (
