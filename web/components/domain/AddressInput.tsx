@@ -129,7 +129,7 @@ export function AddressInput({ recordedPaths, liveEnabled = false }: AddressInpu
       <p
         id={messageId}
         role={error ? 'alert' : 'status'}
-        className={`min-h-5 text-sm ${error ? 'text-risk-critical' : 'text-muted-foreground'}`}
+        className={`min-h-5 text-sm empty:min-h-0 ${error ? 'text-risk-critical' : 'text-muted-foreground'}`}
       >
         {message}
       </p>
