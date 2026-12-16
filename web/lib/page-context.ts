@@ -11,6 +11,18 @@ export interface CommandData {
   readonly recordedPaths: Readonly<Record<string, string>>;
   /** Recorded reports offered as one-click samples. */
   readonly samples: readonly { readonly id: string; readonly label: string }[];
+  /**
+   * The same accounts as the samples, offered as one-click live scans. Empty when the server has no
+   * Lodemap API, so no button leads to a scan that cannot run.
+   */
+  readonly liveExamples: readonly LiveExample[];
+}
+
+/** An account a visitor can scan live with one click. */
+export interface LiveExample {
+  readonly label: string;
+  /** Path of the live scan page, with the address and cluster already encoded. */
+  readonly href: string;
 }
 
 /** How many recorded reports are offered as one-click samples. */
@@ -19,14 +31,21 @@ const SAMPLE_COUNT = 3;
 /** Loads what the scan bar needs. Server only. */
 export function loadCommandData(): CommandData {
   const examples = listExamples();
+  const liveEnabled = apiBaseUrl() !== undefined;
   return {
-    liveEnabled: apiBaseUrl() !== undefined,
+    liveEnabled,
     recordedPaths: Object.fromEntries(
       examples.map((example) => [example.report.target.address, `/scan/${example.id}`]),
     ),
     samples: examples
       .slice(0, SAMPLE_COUNT)
       .map((example) => ({ id: example.id, label: example.shortTitle })),
+    liveExamples: liveEnabled
+      ? examples.slice(0, SAMPLE_COUNT).map((example) => ({
+          label: `Scan ${example.shortTitle.toLowerCase()} live`,
+          href: `/scan/live?address=${encodeURIComponent(example.report.target.address)}&cluster=${example.report.target.cluster}`,
+        }))
+      : [],
   };
 }
 

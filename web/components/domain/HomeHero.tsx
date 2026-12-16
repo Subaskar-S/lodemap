@@ -37,7 +37,7 @@ interface HomeHeroProps {
  * scan field. Samples are recordings, never live scans.
  */
 export function HomeHero({ data }: HomeHeroProps) {
-  const { liveEnabled, recordedPaths, samples } = data;
+  const { liveEnabled, recordedPaths, samples, liveExamples } = data;
   return (
     <Card className="border-primary/40 no-print">
       <CardContent className="flex flex-col gap-5 sm:p-2">
@@ -52,9 +52,24 @@ export function HomeHero({ data }: HomeHeroProps) {
           </p>
         </div>
         <AddressInput recordedPaths={recordedPaths} liveEnabled={liveEnabled} />
+        {liveExamples.length > 0 ? (
+          <nav aria-label="Live example scans" className="flex flex-wrap items-center gap-2">
+            <span className="text-muted-foreground text-sm">
+              No address at hand? Scan one live now:
+            </span>
+            {liveExamples.map((example) => (
+              <Button key={example.href} asChild size="sm" className="h-9 sm:h-7">
+                <Link href={example.href}>{example.label}</Link>
+              </Button>
+            ))}
+            <span className="text-muted-foreground text-xs">
+              Reads mainnet-beta. A program can take up to 30 seconds.
+            </span>
+          </nav>
+        ) : null}
         <nav aria-label="Recorded sample reports" className="flex flex-wrap items-center gap-2">
           <span className="text-muted-foreground text-sm">
-            No address at hand? Open a recorded one:
+            {liveExamples.length > 0 ? 'Or open a recorded report:' : 'Open a recorded report:'}
           </span>
           {samples.map((sample) => (
             <Button key={sample.id} asChild variant="outline" size="sm" className="h-9 sm:h-7">
