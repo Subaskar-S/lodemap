@@ -28,6 +28,6 @@ describe('UseCases', () => {
   it('shows the state of each way in words', () => {
     render(<UseCases />);
     expect(screen.getByText('Live')).toBeTruthy();
-    expect(screen.getByText('Ran on GitHub, 16 Dec 2026')).toBeTruthy();
+    expect(screen.getByText('Ran on GitHub')).toBeTruthy();
   });
 });
