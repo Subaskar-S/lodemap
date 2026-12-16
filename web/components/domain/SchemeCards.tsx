@@ -6,8 +6,6 @@ import type { LabData, SizeRow } from '@/lib/generated/pq-lab';
 
 interface SchemeCardsProps {
   readonly data: LabData;
-  /** Date the data was recorded, shown with the timings. */
-  readonly recordedOn: string;
 }
 
 function SchemeCard({
@@ -87,7 +85,7 @@ function SchemeCard({
  * One card per scheme with its measured sizes and timings. A highlight badge appears only where
  * the recorded data shows one clear winner among the post-quantum schemes. Nothing is hand-written.
  */
-export function SchemeCards({ data, recordedOn }: SchemeCardsProps) {
+export function SchemeCards({ data }: SchemeCardsProps) {
   const highlights = schemeHighlights(data);
   const baseline = data.sizes.find((row) => row.scheme === 'ed25519');
   const ordered = [
@@ -111,7 +109,7 @@ export function SchemeCards({ data, recordedOn }: SchemeCardsProps) {
         Badges compare the three post-quantum schemes with each other, and only where one scheme is
         clearly ahead.
         {data.bench
-          ? ` Timings are medians of ${String(data.bench.iterations)} runs on ${data.bench.machine}, ${data.bench.build} build, recorded ${recordedOn}. They compare schemes on one machine and are not Solana validator performance.`
+          ? ` Timings are medians of ${String(data.bench.iterations)} runs on one machine, ${data.bench.build} build. The machine and library versions are listed under Timings. They compare schemes with each other and are not Solana validator performance.`
           : ' Timings are unavailable.'}
       </p>
     </div>

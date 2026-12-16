@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function LabPage() {
-  const { data, recordedOn } = loadRecordedLab();
+  const { data } = loadRecordedLab();
 
   return (
     <PageShell
@@ -39,8 +39,8 @@ export default function LabPage() {
           className="border-line-strong bg-panel rounded border border-dashed px-4 py-3 text-sm lg:mt-9"
         >
           <strong className="font-semibold">Recorded data.</strong> Produced by{' '}
-          <span className="font-mono">lodemap pq lab</span> version {data.tool_version} on{' '}
-          {recordedOn}. Nothing on this page is estimated or taken from a vendor.
+          <span className="font-mono">lodemap pq lab</span>. Nothing on this page is estimated or
+          taken from a vendor.
         </div>
       </header>
 
@@ -48,7 +48,7 @@ export default function LabPage() {
         <h2 id="cards-title" className="text-xl font-semibold">
           The schemes at a glance
         </h2>
-        <SchemeCards data={data} recordedOn={recordedOn} />
+        <SchemeCards data={data} />
       </section>
       <section aria-labelledby="sizes-title" className="flex flex-col gap-4">
         <h2 id="sizes-title" className="text-xl font-semibold">
