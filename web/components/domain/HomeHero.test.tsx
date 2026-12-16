@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { HomeHero } from '@/components/domain/HomeHero';
 
@@ -9,6 +9,12 @@ const data = {
   liveEnabled: true,
   recordedPaths: {},
   samples: [{ id: 'token-2022-mint', label: 'Token-2022 mint' }],
+  liveExamples: [
+    {
+      label: 'Scan token-2022 mint live',
+      href: '/scan/live?address=2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo&cluster=mainnet-beta',
+    },
+  ],
 };
 
 describe('HomeHero', () => {
@@ -30,6 +36,19 @@ describe('HomeHero', () => {
       '/scan/token-2022-mint',
     );
   });
+  it('offers a one-click live scan that opens the live page for that address', () => {
+    render(<HomeHero data={data} />);
+    const nav = screen.getByRole('navigation', { name: 'Live example scans' });
+    const link = within(nav).getByRole('link', { name: 'Scan token-2022 mint live' });
+    expect(link.getAttribute('href')).toContain('/scan/live?address=2b1kV6Dk');
+    expect(link.getAttribute('href')).toContain('cluster=mainnet-beta');
+  });
+
+  it('shows no live buttons when the server cannot scan', () => {
+    render(<HomeHero data={{ ...data, liveEnabled: false, liveExamples: [] }} />);
+    expect(screen.queryByRole('navigation', { name: 'Live example scans' })).toBeNull();
+  });
+
   it('does not claim a quantum computer breaks Ed25519', () => {
     render(<HomeHero data={data} />);
     expect(document.body.textContent.toLowerCase()).not.toMatch(
