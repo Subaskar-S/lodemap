@@ -105,7 +105,7 @@ Rules for every phase: build, test, document, update `ROADMAP.md`, commit with a
 
 ## Phase 8b: Deployment
 
-- [ ] 8b.1 Preview deploys per pull request; staging on merge; production on signed tag.
+- [ ] 8b.1 Preview deploys per pull request; staging on merge; production on signed tag. Done 16 Dec 2026: website connected to GitHub, previews for non-`main` branches, no auto deploy of `main` (not yet seen on a pushed branch). Open: staging, production on a signed tag.
 - [ ] 8b.2 Release workflow: binaries, SBOM, build attestations, checksums, crates.io dry run.
 - [ ] 8b.3 Publish through trusted publishing (no stored registry tokens) after the first manual publish.
 - [ ] 8b.4 Observability: logs, metrics, uptime and synthetic checks, alerts.
