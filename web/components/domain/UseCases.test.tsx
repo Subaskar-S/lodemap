@@ -10,11 +10,12 @@ describe('UseCases', () => {
       expect(screen.getByRole('group', { name })).toBeTruthy();
     }
   });
-  it('gives the command line and the action a copy button', () => {
+  it('gives every way a copy button', () => {
     render(<UseCases />);
     expect(screen.getByRole('button', { name: 'Copy Command line example' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy GitHub Action example' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Copy Website example' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Copy Website example' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copy HTTP API example' })).toBeTruthy();
   });
   it('opens links outside the site in a new tab and says so', () => {
     render(<UseCases />);

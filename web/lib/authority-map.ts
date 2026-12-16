@@ -190,7 +190,7 @@ export function ringPoint(level: RiskLevel, degrees: number): Point {
   };
 }
 
-/** Size of the text box of a ring label, in SVG units. "Elevated" at 15 units is about 62 wide. */
+/** Size of the text box of a ring label, in SVG units. "ELEVATED" at 11 units with letter spacing is about 70 wide. */
 export const RING_LABEL_BOX = { width: 70, height: 20 } as const;
 
 interface Box {

@@ -31,4 +31,21 @@ describe('USE_CASES', () => {
       }
     }
   });
+  it('gives every way a copyable example', () => {
+    for (const useCase of USE_CASES) {
+      expect(useCase.code).not.toBe('');
+    }
+  });
+  it('shows a website link that the live scan route accepts', () => {
+    const web = USE_CASES.find((useCase) => useCase.id === 'web');
+    expect(web?.code).toBe(`/scan/live?address=${ADDRESS_PLACEHOLDER}&cluster=mainnet-beta`);
+  });
+  it('shows an API request with only the fields the contract defines', () => {
+    const api = USE_CASES.find((useCase) => useCase.id === 'api');
+    expect(api?.code).toContain('POST');
+    expect(api?.code).toContain('authorization: Bearer');
+    const body = /-d '(.*)'/.exec(api?.code ?? '')?.[1] ?? '';
+    const keys = Object.keys(JSON.parse(body.replace(ADDRESS_PLACEHOLDER, 'x')) as object);
+    expect(keys.sort()).toEqual(['address', 'cluster']);
+  });
 });
