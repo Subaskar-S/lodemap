@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { SizeHighlights, multipleOf } from '@/components/domain/SizeHighlights';
 import { loadRecordedLab } from '@/lib/pq-lab-data';
@@ -29,5 +30,19 @@ describe('SizeHighlights', () => {
       <SizeHighlights rows={data.sizes.filter((r) => r.scheme !== 'ed25519')} legacyLimit={1232} />,
     );
     expect(container.innerHTML).toBe('');
+  });
+  it('switches the comparison between the legacy and the version 1 limit', async () => {
+    const user = userEvent.setup();
+    render(<SizeHighlights rows={data.sizes} legacyLimit={1232} v1Limit={4096} />);
+    expect(screen.getByRole('status').textContent).toContain('1 of 3 post-quantum');
+    expect(screen.getByRole('status').textContent).toContain('1,232 B');
+    await user.click(screen.getByRole('radio', { name: /Transaction v1 limit/ }));
+    expect(screen.getByRole('status').textContent).toContain('2 of 3 post-quantum');
+    expect(screen.getByRole('status').textContent).toContain('4,096 B');
+    expect(screen.getAllByText('Larger than the limit').length).toBe(1);
+  });
+  it('shows no switch without a version 1 limit', () => {
+    render(<SizeHighlights rows={data.sizes} legacyLimit={1232} />);
+    expect(screen.queryByRole('radio')).toBeNull();
   });
 });

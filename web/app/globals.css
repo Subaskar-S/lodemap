@@ -72,6 +72,13 @@ body {
   background: rgb(10 27 31 / 55%);
 }
 
+/* No transition runs before the page has loaded (see public/theme-init.js), so the first paint
+   never fades from the wrong theme. */
+html:not([data-motion]) *,
+html:not([data-motion]) *::before,
+html:not([data-motion]) *::after {
+  transition: none !important;
+}
 /* Every control answers a hover, focus or press with a short change, never a jump. */
 @layer base {
   a,

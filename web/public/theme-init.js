@@ -15,3 +15,10 @@
   }
   document.documentElement.setAttribute('data-theme', theme);
 })();
+// Transitions stay off until the page has loaded, so the first paint never fades from the wrong
+// theme. After that, `html[data-motion]` lets the transition rules in globals.css apply.
+window.addEventListener('load', function () {
+  window.requestAnimationFrame(function () {
+    document.documentElement.setAttribute('data-motion', 'on');
+  });
+});

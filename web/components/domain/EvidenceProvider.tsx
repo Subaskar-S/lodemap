@@ -2,12 +2,21 @@
 
 import { createContext, useContext, useMemo, useState } from 'react';
 import { EvidenceDrawer } from '@/components/domain/EvidenceDrawer';
+import { useWideScreen } from '@/lib/use-wide-screen';
 import type { ReactNode } from 'react';
 import type { Finding } from '@/lib/generated/report';
 
 interface EvidenceContextValue {
-  /** Opens the evidence drawer for the finding with this id. Unknown ids are ignored. */
+  /**
+   * Selects the finding with this id. On a narrow screen it also opens the evidence drawer. On a
+   * wide screen the inspector beside the map shows it, so no drawer opens. Unknown ids are ignored.
+   */
   readonly open: (findingId: string) => void;
+  /** Id of the finding the reader selected, or `null` before any choice. */
+  readonly selectedId: string | null;
+  readonly formulaVersion: string;
+  /** Path of the report page when its findings have pages of their own. */
+  readonly findingBasePath: string | undefined;
 }
 
 const EvidenceContext = createContext<EvidenceContextValue | null>(null);
@@ -27,25 +36,31 @@ export function EvidenceProvider({
   findingBasePath,
   children,
 }: EvidenceProviderProps) {
+  const wide = useWideScreen();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const selected = findings.find((finding) => finding.id === selectedId) ?? null;
   const value = useMemo<EvidenceContextValue>(
     () => ({
       open: (findingId) => {
         setSelectedId(findingId);
+        setDrawerOpen(!wide);
       },
+      selectedId,
+      formulaVersion,
+      findingBasePath,
     }),
-    [],
+    [wide, selectedId, formulaVersion, findingBasePath],
   );
   return (
     <EvidenceContext.Provider value={value}>
       {children}
       <EvidenceDrawer
-        finding={selected}
+        finding={drawerOpen && !wide ? selected : null}
         formulaVersion={formulaVersion}
         findingBasePath={findingBasePath}
         onClose={() => {
-          setSelectedId(null);
+          setDrawerOpen(false);
         }}
       />
     </EvidenceContext.Provider>

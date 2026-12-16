@@ -213,3 +213,15 @@ Decided after a review that found the home page hard to read for a newcomer. Cha
 - Feedback: a 150 ms colour transition on links, buttons, tabs and inputs (reduced motion switches it off), a fade when a tab panel opens, a spinner on the scan button while the scan page opens, and on the loading page the real elapsed seconds against the time limit in a progress bar. There is no step-by-step progress because the scan runs on the server and reports none, and none is invented.
 - A fade on every page change was tried and removed: it raised Largest Contentful Paint from about 0.9 s to above 2.5 s in Lighthouse.
 - The About status list was out of date (it said live scans were not built) and now matches reality.
+
+## 12. Inspector, calculator and limit switch (16 Dec 2026)
+
+Built after a review of an outside design suggestion. Only the parts that fit the data and the honesty rules were taken. Changes sections 4 and 10 where they differ.
+
+- Report page, wide screens (the `xl` breakpoint, 80 rem): the map and the findings table stack in the middle column. A sticky inspector on the right always shows one authority: role, control, basis, score calculation (for example `9,000 × 8,500 × 10,000 ÷ 10,000² = 76.5`), signers and evidence. It starts on the highest score. A click on a marker or a table row changes it, and the selected marker and row are highlighted. No drawer opens on a wide screen.
+- Report page, narrow screens: no inspector. The same content opens in the evidence drawer, as before. The detail view now lists the score before the signers.
+- Method page: "Try the formula". Selects offer only values the engine can produce (role, control, signatures required, Ed25519 signers, balance tier). The arithmetic is the same `recomputeScore` the reports use. `lib/score-model.ts` repeats the tables of `docs/methodology.md`, and `score-model.test.ts` reads that document and the recorded reports to fail when they differ. A new formula version needs a change in the Rust table, the document and this file.
+- Home page: the size table has a switch between the legacy limit (1,232 B) and the version 1 limit (4,096 B), both from the recorded lab data. It compares one signature with the limit. A whole transaction carries more, and the text says so. The scale stays fixed so only the tick moves.
+- Transitions are off until the page has loaded. `public/theme-init.js` sets `data-motion` after the load event, and `globals.css` turns every transition off without it. Without this gate every control faded from the light theme to the dark one on each page load.
+
+Not taken from the suggestion: sample tabs that replace the page in place (reports keep stable URLs), "fastest verify" or similar badges not computed from measured data, a hosted-explorer "recorded preview" label (live scans work), `cargo install --git` (it ignores the pinned toolchain and fails), and raw colour classes (tokens only).

@@ -1,6 +1,6 @@
 import type { Authority, Finding, Report } from '@/lib/generated/report';
 
-type Role = Authority['role'];
+export type Role = Authority['role'];
 type ControlClass = Authority['control']['class'];
 type TargetKind = Report['target']['kind'];
 type ValueInput = Finding['factors']['value_input'];
